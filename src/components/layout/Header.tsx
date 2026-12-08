@@ -2,11 +2,15 @@ import React, { useState } from 'react';
 import { useI18n } from '../../context/I18nContext';
 import { useTheme } from '../../context/ThemeContext';
 import { Sun, Moon, Globe, Menu, X, ArrowUpRight } from 'lucide-react';
+import { usePathname } from '../../lib/router';
 
 export const Header: React.FC = () => {
   const { t, locale, setLocale } = useI18n();
   const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // Fuera de la portada, las anclas apuntan a la portada (/#seccion).
+  const isHome = usePathname() === '/';
+  const anchorBase = isHome ? '' : '/';
 
   const toggleLanguage = () => {
     setLocale(locale === 'es' ? 'en' : 'es');
@@ -16,7 +20,7 @@ export const Header: React.FC = () => {
     <header className="sticky top-0 z-50 w-full border-b border-black/[0.08] dark:border-white/[0.08] liquid-glass">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Brand */}
-        <a href="#" className="flex items-center gap-3 group">
+        <a href={isHome ? '#' : '/'} className="flex items-center gap-3 group">
           <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pacho-greenDark to-pacho-green flex items-center justify-center shadow-lg shadow-pacho-green/20 group-hover:scale-105 transition-transform">
             <span className="text-xl font-black text-black">P</span>
           </div>
@@ -33,25 +37,25 @@ export const Header: React.FC = () => {
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
           <a
-            href="#audiencia"
+            href={`${anchorBase}#audiencia`}
             className="text-sm font-medium text-slate-600 hover:text-pacho-green dark:text-zinc-400 dark:hover:text-pacho-green transition-colors"
           >
             {t('nav.useCases')}
           </a>
           <a
-            href="#emulador"
+            href={`${anchorBase}#emulador`}
             className="text-sm font-medium text-slate-600 hover:text-pacho-green dark:text-zinc-400 dark:hover:text-pacho-green transition-colors"
           >
             {t('nav.emulator')}
           </a>
           <a
-            href="#pacho-guia"
+            href={`${anchorBase}#pacho-guia`}
             className="text-sm font-medium text-slate-600 hover:text-pacho-green dark:text-zinc-400 dark:hover:text-pacho-green transition-colors"
           >
             {t('nav.pachoGuide')}
           </a>
           <a
-            href="#arquitectura"
+            href={`${anchorBase}#arquitectura`}
             className="text-sm font-medium text-slate-600 hover:text-pacho-green dark:text-zinc-400 dark:hover:text-pacho-green transition-colors"
           >
             {t('nav.architecture')}
@@ -118,28 +122,28 @@ export const Header: React.FC = () => {
       {mobileMenuOpen && (
         <div className="sm:hidden px-4 pt-3 pb-6 border-t border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#0c100e] flex flex-col gap-4">
           <a
-            href="#audiencia"
+            href={`${anchorBase}#audiencia`}
             onClick={() => setMobileMenuOpen(false)}
             className="text-base font-medium text-slate-700 dark:text-zinc-300 py-2 border-b border-black/5 dark:border-white/5"
           >
             {t('nav.useCases')}
           </a>
           <a
-            href="#emulador"
+            href={`${anchorBase}#emulador`}
             onClick={() => setMobileMenuOpen(false)}
             className="text-base font-medium text-slate-700 dark:text-zinc-300 py-2 border-b border-black/5 dark:border-white/5"
           >
             {t('nav.emulator')}
           </a>
           <a
-            href="#pacho-guia"
+            href={`${anchorBase}#pacho-guia`}
             onClick={() => setMobileMenuOpen(false)}
             className="text-base font-medium text-slate-700 dark:text-zinc-300 py-2 border-b border-black/5 dark:border-white/5"
           >
             {t('nav.pachoGuide')}
           </a>
           <a
-            href="#arquitectura"
+            href={`${anchorBase}#arquitectura`}
             onClick={() => setMobileMenuOpen(false)}
             className="text-base font-medium text-slate-700 dark:text-zinc-300 py-2 border-b border-black/5 dark:border-white/5"
           >

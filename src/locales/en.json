@@ -201,6 +201,41 @@
     "tagline": "Shared and personal finances with zero headaches.",
     "madeWith": "Crafted with care, clean code, and Spanish soul.",
     "rights": "All rights reserved.",
-    "disclaimer": "Pacho is not a bank and does not store banking credentials. Your money and accounts always stay under your control."
+    "disclaimer": "Pacho is not a bank and does not store banking credentials. Your money and accounts always stay under your control.",
+    "legal": {
+      "label": "Legal",
+      "privacy": "Privacy",
+      "cookies": "Cookies",
+      "terms": "Terms"
+    }
+  },
+  "legal": {
+    "kicker": "Legal",
+    "backHome": "Back to home",
+    "spanishOnly": "Our legal texts are available in Spanish.",
+    "inForce": "In force",
+    "updated": "Last updated",
+    "unclearTitle": "Anything unclear?",
+    "unclearBody": "The same address works for legal questions and for support.",
+    "writeUs": "Write to Pacho",
+    "keepReading": "Keep reading",
+    "backToTop": "Back to top",
+    "docs": {
+      "privacy": {
+        "title": "Privacy policy",
+        "lede": "What data Pacho uses, what for, and what you can do about it.",
+        "description": "Pacho privacy policy: what data we process, on what legal basis, how long we keep it and how to exercise your rights."
+      },
+      "cookies": {
+        "title": "Cookie policy",
+        "lede": "What Pacho stores in your browser and how to change your mind.",
+        "description": "Pacho cookie policy: what is stored in your browser, what needs your consent and how to change your choice."
+      },
+      "terms": {
+        "title": "Terms of use",
+        "lede": "Terms and conditions of the Pacho service.",
+        "description": "Pacho terms of use: requirements, permitted use, liability, account closure and applicable law."
+      }
+    }
   }
 }

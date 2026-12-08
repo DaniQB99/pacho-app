@@ -201,6 +201,41 @@
     "tagline": "Finanzas compartidas y personales sin dolores de cabeza.",
     "madeWith": "Hecho con dedicación, buen código y alma extremeña.",
     "rights": "Todos los derechos reservados.",
-    "disclaimer": "Pacho no es un banco ni almacena credenciales bancarias. Tu dinero y tus cuentas permanecen siempre bajo tu control."
+    "disclaimer": "Pacho no es un banco ni almacena credenciales bancarias. Tu dinero y tus cuentas permanecen siempre bajo tu control.",
+    "legal": {
+      "label": "Legal",
+      "privacy": "Privacidad",
+      "cookies": "Cookies",
+      "terms": "Términos"
+    }
+  },
+  "legal": {
+    "kicker": "Legal",
+    "backHome": "Volver al inicio",
+    "spanishOnly": "Los textos legales están disponibles en español.",
+    "inForce": "Vigente",
+    "updated": "Última actualización",
+    "unclearTitle": "¿Algo no está claro?",
+    "unclearBody": "El mismo correo sirve para dudas legales y para soporte.",
+    "writeUs": "Escribir a Pacho",
+    "keepReading": "Sigue leyendo",
+    "backToTop": "Volver arriba",
+    "docs": {
+      "privacy": {
+        "title": "Política de privacidad",
+        "lede": "Qué datos usa Pacho, para qué y qué puedes hacer con ellos.",
+        "description": "Política de privacidad de Pacho: qué datos tratamos, con qué base legal, cuánto tiempo los guardamos y cómo ejercer tus derechos."
+      },
+      "cookies": {
+        "title": "Política de cookies",
+        "lede": "Qué guarda Pacho en tu navegador y cómo cambiar de opinión.",
+        "description": "Política de cookies de Pacho: qué se guarda en tu navegador, qué necesita tu permiso y cómo cambiar tu decisión."
+      },
+      "terms": {
+        "title": "Términos de uso",
+        "lede": "Términos y condiciones del servicio Pacho.",
+        "description": "Términos de uso de Pacho: requisitos, uso permitido, responsabilidad, baja y legislación aplicable."
+      }
+    }
   }
 }

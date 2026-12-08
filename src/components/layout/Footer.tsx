@@ -2,6 +2,8 @@ import React from 'react';
 import { useI18n } from '../../context/I18nContext';
 import { Heart, Sparkles } from 'lucide-react';
 import { GithubIcon } from '../ui/GithubIcon';
+import { Link } from '../ui/Link';
+import { LEGAL_KEYS, LEGAL_ROUTES } from '../../config/site';
 
 export const Footer: React.FC = () => {
   const { t } = useI18n();
@@ -52,6 +54,18 @@ export const Footer: React.FC = () => {
               <span>GitHub Web</span>
             </a>
           </div>
+
+          <nav aria-label={t('footer.legal.label')} className="flex items-center gap-x-4">
+            {LEGAL_KEYS.map((key) => (
+              <Link
+                key={key}
+                href={LEGAL_ROUTES[key]}
+                className="inline-flex min-h-11 items-center text-xs text-slate-600 hover:text-pacho-green dark:text-zinc-400 dark:hover:text-pacho-green transition-colors"
+              >
+                {t(`footer.legal.${key}`)}
+              </Link>
+            ))}
+          </nav>
 
           <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-zinc-400">
             <span>{t('footer.madeWith')}</span>

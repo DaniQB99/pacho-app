@@ -73,6 +73,13 @@ html:not(.dark) .pacho-card,
   transform: translateY(-2px);
 }
 
+/* Sin desplazamiento suave (clase scroll-smooth de <html>) si se pide menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 /* Hide scrollbar for Chrome, Safari and Opera */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
