@@ -44,11 +44,15 @@ export const Footer: React.FC = () => {
               href="/"
               className="inline-flex min-h-11 w-fit items-center gap-3 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pacho-green"
             >
-              <span
-                aria-hidden="true"
-                className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pacho-greenDark to-pacho-green flex items-center justify-center text-xl font-black text-black"
-              >
-                P
+              <span className="w-10 h-10 rounded-2xl overflow-hidden">
+                <img
+              src="/pacho-icon-192.png"
+              alt=""
+              width={40}
+              height={40}
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
               </span>
               <span className="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">{brand}</span>
             </Link>

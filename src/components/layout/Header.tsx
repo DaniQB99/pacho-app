@@ -33,8 +33,15 @@ export const Header: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Brand */}
         <a href={isHome ? '#' : '/'} className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pacho-greenDark to-pacho-green flex items-center justify-center shadow-lg shadow-pacho-green/20 group-hover:scale-105 transition-transform">
-            <span className="text-xl font-black text-black">P</span>
+          <div className="w-10 h-10 rounded-2xl overflow-hidden shadow-lg shadow-pacho-green/20 group-hover:scale-105 transition-transform">
+            <img
+              src="/pacho-icon-192.png"
+              alt=""
+              width={40}
+              height={40}
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
           </div>
           <div className="flex flex-col">
             <span className="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white group-hover:text-pacho-green transition-colors">
