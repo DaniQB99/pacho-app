@@ -264,6 +264,17 @@
     "comingSoon": "Available soon"
   },
   "footer": {
+    "brand": "Pacho",
+    "newTab": "(opens in a new tab)",
+    "product": {
+      "label": "Product",
+      "privacy": "Your data"
+    },
+    "project": {
+      "label": "Project",
+      "app": "GitHub App",
+      "web": "GitHub Web"
+    },
     "tagline": "Shared and personal finances with zero headaches.",
     "madeWith": "Crafted with care, clean code, and Spanish soul.",
     "rights": "All rights reserved.",

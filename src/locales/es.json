@@ -264,6 +264,17 @@
     "comingSoon": "Próximamente disponible"
   },
   "footer": {
+    "brand": "Pacho",
+    "newTab": "(se abre en una pestaña nueva)",
+    "product": {
+      "label": "Producto",
+      "privacy": "Tus datos"
+    },
+    "project": {
+      "label": "Proyecto",
+      "app": "GitHub App",
+      "web": "GitHub Web"
+    },
     "tagline": "Finanzas compartidas y personales sin dolores de cabeza.",
     "madeWith": "Hecho con dedicación, buen código y alma extremeña.",
     "rights": "Todos los derechos reservados.",
