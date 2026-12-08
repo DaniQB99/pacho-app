@@ -17,78 +17,74 @@ export const AnalyticsView: React.FC = () => {
     <div className="flex flex-col gap-3.5">
       {/* 1. Selector de Año */}
       <div className="flex items-center justify-center gap-4 py-0.5">
-        <button className="text-zinc-400 hover:text-white transition-colors">
+        <button className="text-pacho-phone-textSecondary hover:text-pacho-phone-textPrimary transition-colors">
           <ChevronLeft className="w-4 h-4" />
         </button>
         <div className="flex items-center gap-1.5 cursor-pointer">
-          <span className="text-sm font-bold text-white">2026</span>
-          <ChevronDown className="w-3.5 h-3.5 text-zinc-400" />
+          <span className="text-sm font-bold text-pacho-phone-textPrimary">2026</span>
+          <ChevronDown className="w-3.5 h-3.5 text-pacho-phone-textSecondary" />
         </div>
-        <button className="text-zinc-400 hover:text-white transition-colors">
+        <button className="text-pacho-phone-textSecondary hover:text-pacho-phone-textPrimary transition-colors">
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
 
       {/* 2. Gran Saldo Neto */}
       <div className="text-center py-1">
-        <h2 className="text-4xl font-black text-white tracking-tight">
+        <h2 className="text-4xl font-black text-pacho-phone-textPrimary tracking-tight">
           -232,00 €
         </h2>
       </div>
 
-      {/* 3. Selector de Cuenta */}
-      <div>
-        <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-1.5">
+      {/* 3. Selector de Cuenta (.ui-field con su título encima) */}
+      <div className="flex flex-col gap-2">
+        <span className="text-[11px] font-semibold text-pacho-phone-textSecondary uppercase tracking-[0.06em] block">
           CUENTA
         </span>
-        <div className="p-3 rounded-2xl bg-[#13151c] border border-white/[0.08] flex items-center justify-between cursor-pointer">
+        <div className="ui-field p-3 rounded-[14px] flex items-center justify-between cursor-pointer">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-pacho-phone-infoBg text-pacho-phone-info flex items-center justify-center shrink-0">
               <CreditCard className="w-4 h-4" />
             </div>
             <div className="text-left">
-              <span className="text-xs font-bold text-white block">
+              <span className="text-xs font-semibold text-pacho-phone-textPrimary block">
                 {t('emulator.allAccounts')}
               </span>
-              <span className="text-[10px] text-zinc-400 block">
+              <span className="text-[10px] text-pacho-phone-textSecondary block">
                 Balance: 3904,77 €
               </span>
             </div>
           </div>
-          <ChevronDown className="w-4 h-4 text-zinc-400" />
+          <ChevronDown className="w-4 h-4 text-pacho-phone-textSecondary" />
         </div>
       </div>
 
-      {/* 4. Selector Dual: Gastos / Ingresos */}
+      {/* 4. Selector Dual: Gastos / Ingresos (.goal-segmented-btn) */}
       <div className="grid grid-cols-2 gap-2">
         <button
           onClick={() => setMetricTab('expenses')}
-          className={`p-3 rounded-2xl text-center transition-all ${
-            metricTab === 'expenses'
-              ? 'bg-[#181a24] border-2 border-rose-500/80 shadow-lg'
-              : 'bg-[#13151c] border border-white/[0.08]'
+          className={`goal-segmented-btn p-3 rounded-[14px] text-center transition-colors ${
+            metricTab === 'expenses' ? 'is-active' : ''
           }`}
         >
-          <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">
+          <span className="text-[11px] font-semibold text-pacho-phone-textSecondary uppercase tracking-[0.06em] block">
             {t('emulator.expenses')}
           </span>
-          <span className="text-sm font-black text-[#ef4444] block mt-1">
+          <span className="text-sm font-extrabold text-pacho-phone-danger block mt-1">
             252,00 €
           </span>
         </button>
 
         <button
           onClick={() => setMetricTab('incomes')}
-          className={`p-3 rounded-2xl text-center transition-all ${
-            metricTab === 'incomes'
-              ? 'bg-[#181a24] border-2 border-[#00DF89]/80 shadow-lg'
-              : 'bg-[#13151c] border border-white/[0.08]'
+          className={`goal-segmented-btn p-3 rounded-[14px] text-center transition-colors ${
+            metricTab === 'incomes' ? 'is-active' : ''
           }`}
         >
-          <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">
+          <span className="text-[11px] font-semibold text-pacho-phone-textSecondary uppercase tracking-[0.06em] block">
             {t('emulator.incomes')}
           </span>
-          <span className="text-sm font-black text-[#00DF89] block mt-1">
+          <span className="text-sm font-extrabold text-pacho-phone-success block mt-1">
             20,00 €
           </span>
         </button>
@@ -103,28 +99,28 @@ export const AnalyticsView: React.FC = () => {
               cx="80"
               cy="80"
               r="62"
-              stroke="rgba(255,255,255,0.06)"
+              className="stroke-pacho-phone-border"
               strokeWidth="14"
               fill="none"
             />
-            {/* Coche / Violet Arc */}
+            {/* Coche */}
             <circle
               cx="80"
               cy="80"
               r="62"
-              stroke="#6366f1"
+              className="stroke-pacho-phone-info"
               strokeWidth="14"
               strokeDasharray="389"
               strokeDashoffset="180"
               strokeLinecap="round"
               fill="none"
             />
-            {/* Piso / Emerald Arc */}
+            {/* Piso */}
             <circle
               cx="80"
               cy="80"
               r="62"
-              stroke="#00DF89"
+              className="stroke-pacho-phone-warning"
               strokeWidth="14"
               strokeDasharray="389"
               strokeDashoffset="340"
@@ -133,40 +129,40 @@ export const AnalyticsView: React.FC = () => {
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-base font-black text-white">252,00 €</span>
-            <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest mt-0.5">
+            <span className="text-base font-black text-pacho-phone-textPrimary">252,00 €</span>
+            <span className="text-[9px] font-bold text-pacho-phone-textSecondary uppercase tracking-widest mt-0.5">
               GASTOS
             </span>
           </div>
         </div>
       </div>
 
-      {/* 6. Desglose de Categorías */}
-      <div className="rounded-2xl bg-[#13151c] border border-white/[0.08] p-3 flex flex-col gap-2.5 shadow">
-        <div className="flex items-center justify-between py-1 border-b border-white/[0.04]">
+      {/* 6. Desglose de Categorías (.card) */}
+      <div className="card p-3 flex flex-col gap-2.5">
+        <div className="flex items-center justify-between py-1 border-b border-pacho-phone-border">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-pacho-phone-infoBg text-pacho-phone-info flex items-center justify-center shrink-0">
               <Car className="w-4 h-4" />
             </div>
             <div className="text-left">
-              <span className="text-xs font-bold text-white block">Coche</span>
-              <span className="text-[10px] text-zinc-400 block">2 transacciones</span>
+              <span className="text-xs font-semibold text-pacho-phone-textPrimary block">Coche</span>
+              <span className="text-[10px] text-pacho-phone-textTertiary block">2 transacciones</span>
             </div>
           </div>
-          <span className="text-xs font-bold text-white">102,00 €</span>
+          <span className="text-xs font-bold text-pacho-phone-textPrimary">102,00 €</span>
         </div>
 
         <div className="flex items-center justify-between py-1">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-pacho-phone-warningBg text-pacho-phone-warning flex items-center justify-center shrink-0">
               <Home className="w-4 h-4" />
             </div>
             <div className="text-left">
-              <span className="text-xs font-bold text-white block">Piso</span>
-              <span className="text-[10px] text-zinc-400 block">1 transacción</span>
+              <span className="text-xs font-semibold text-pacho-phone-textPrimary block">Piso</span>
+              <span className="text-[10px] text-pacho-phone-textTertiary block">1 transacción</span>
             </div>
           </div>
-          <span className="text-xs font-bold text-white">100,00 €</span>
+          <span className="text-xs font-bold text-pacho-phone-textPrimary">100,00 €</span>
         </div>
       </div>
     </div>

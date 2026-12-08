@@ -6,30 +6,95 @@
     "pachoGuide": "Conoce a Pacho",
     "architecture": "Para Devs",
     "openApp": "Abrir Pacho App",
+    "howItWorks": "Cómo funciona",
+    "privacy": "Privacidad",
+    "mainLabel": "Navegación principal",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
     "themeLight": "Modo claro",
     "themeDark": "Modo oscuro",
     "langEs": "Español",
     "langEn": "English"
   },
   "hero": {
-    "badge": "✨ La app de finanzas a pachas con alma",
+    "badge": "Finanzas personales y a pachas",
     "titleLine1": "Cuentas claras,",
     "titleLine2": "cero rollos.",
-    "subtitle": "La forma más fresca y visual de llevar gastos compartidos y personales. Sin peleas por el ticket, sin hojas de cálculo infumables.",
-    "ctaPrimary": "Probar en el móvil",
-    "ctaSecondary": "Explorar simulador",
-    "stat1Value": "10 seg",
-    "stat1Label": "en registrar y cuadrar",
-    "stat2Value": "100%",
-    "stat2Label": "privacidad y sin bancos",
-    "stat3Value": "0 €",
-    "stat3Label": "gratis para empezar",
-    "cardTitle": "Cuenta Compartida",
-    "cardSavings": "+12% este mes",
-    "cardDailySafe": "Margen seguro hoy: 632,46 €",
-    "recentMovement": "Compra semanal Mercadona",
-    "recentMovementSubtitle": "Registrado en cuenta compartida",
-    "privacyBadge": "Tus finanzas personales siguen 100% privadas"
+    "subtitle": "Lleva tus gastos personales y los que compartes en una sola app. Sin discusiones por el ticket ni hojas de cálculo.",
+    "ctaPrimary": "Abrir Pacho",
+    "ctaSecondary": "Ver cómo funciona",
+    "scrollCue": "Desliza para descubrirla",
+    "phoneLabel": "Vista previa de la pantalla de inicio de Pacho",
+    "mascotAlt": "Pacho, con boina y zurrón, levanta el pulgar"
+  },
+  "landing": {
+    "stepOf": "Paso {current} de {total}",
+    "goToStep": "Ir al paso: {title}",
+    "story": {
+      "label": "Cómo funciona",
+      "title": "Todo tu dinero en una sola app",
+      "screenLabel": "Pantalla de ejemplo de Pacho: {title}",
+      "steps": {
+        "movements": {
+          "label": "Movimientos",
+          "title": "Apunta cada gasto en un momento",
+          "body": "Registra gastos, ingresos y transferencias y elige la cuenta. Filtra lo personal y lo compartido cuando quieras."
+        },
+        "safeToSpend": {
+          "label": "Margen diario",
+          "title": "Sabe cuánto puedes gastar hoy",
+          "body": "En la pantalla de inicio ves tu margen seguro para hoy y tus próximos pagos."
+        },
+        "goals": {
+          "label": "Metas",
+          "title": "Ahorra para lo que de verdad quieres",
+          "body": "Crea metas personales o compartidas y mira cuánto te falta para cada una."
+        },
+        "analytics": {
+          "label": "Analítica",
+          "title": "Descubre en qué se va tu dinero",
+          "body": "Revisa tus gastos e ingresos por categoría y por cuenta a lo largo del año."
+        }
+      }
+    },
+    "audience": {
+      "label": "Para quién",
+      "title": "Para tu pareja, tu piso o tu grupo",
+      "body": "Vincula tu cuenta con tu pareja o crea grupos a pachas con amigos y familia. Ellos ven solo lo que compartes.",
+      "imageAlt": "Dos Pachos se dan la mano"
+    },
+    "capture": {
+      "label": "Captura automática",
+      "title": "Tus pagos con el móvil llegan solos",
+      "body": "Con Atajos en iPhone o las notificaciones en Android, cada pago aparece como borrador. Tú decides si lo guardas.",
+      "imageAlt": "Pacho atrapa billetes con un cazamariposas"
+    },
+    "guide": {
+      "label": "Tu guía",
+      "title": "Pacho te acompaña en cada paso",
+      "body": "Un personaje con boina y zurrón que pone cara amable a tus números.",
+      "imageAlt": "Pacho, con gafas, señala unos gráficos"
+    },
+    "privacy": {
+      "label": "Privacidad",
+      "title": "Tus datos son tuyos",
+      "body": "Lo esencial de nuestra política de privacidad, en cuatro puntos.",
+      "points": {
+        "p1": "No vendemos tus datos ni los usamos para publicidad.",
+        "p2": "Nunca te pedimos el IBAN, el número completo de tu tarjeta ni acceso a tu banco.",
+        "p3": "Solo accedes a tus datos y a los que te comparten, y las conexiones van cifradas.",
+        "p4": "Descarga tus datos o elimina tu cuenta desde Ajustes cuando quieras."
+      },
+      "policyLink": "Lee la política de privacidad",
+      "imageAlt": "Pacho sostiene un escudo con un candado"
+    },
+    "cta": {
+      "label": "Empieza hoy",
+      "title": "Pon tus cuentas claras hoy",
+      "body": "Abre Pacho en tu navegador o prueba la demo sin registrarte.",
+      "primary": "Abrir Pacho",
+      "secondary": "Probar la demo"
+    }
   },
   "audience": {
     "badge": "Versatilidad total",
@@ -122,6 +187,7 @@
     "partnerLinkedDesc": "Vincula tu cuenta con tu compañero/a de piso, pareja o familia para llevar los gastos a pachas.",
     "appearance": "APARIENCIA",
     "darkMode": "Modo oscuro",
+    "lightMode": "Modo claro",
     "edit": "Editar",
     "newExpense": "Nuevo gasto",
     "newIncome": "Nuevo ingreso",

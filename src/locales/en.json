@@ -6,30 +6,95 @@
     "pachoGuide": "Meet Pacho",
     "architecture": "For Devs",
     "openApp": "Open Pacho App",
+    "howItWorks": "How it works",
+    "privacy": "Privacy",
+    "mainLabel": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
     "themeLight": "Light mode",
     "themeDark": "Dark mode",
     "langEs": "Español",
     "langEn": "English"
   },
   "hero": {
-    "badge": "✨ Shared & personal finances with soul",
+    "badge": "Personal and shared finances",
     "titleLine1": "Clear accounts,",
     "titleLine2": "zero drama.",
-    "subtitle": "The freshest and most visual way to manage shared and personal expenses. No receipts arguments, no annoying spreadsheets.",
-    "ctaPrimary": "Try on mobile",
-    "ctaSecondary": "Explore simulator",
-    "stat1Value": "10 sec",
-    "stat1Label": "to log and balance",
-    "stat2Value": "100%",
-    "stat2Label": "privacy and no banks",
-    "stat3Value": "0 €",
-    "stat3Label": "free to get started",
-    "cardTitle": "Shared Account",
-    "cardSavings": "+12% this month",
-    "cardDailySafe": "Daily safe margin: €632.46",
-    "recentMovement": "Weekly groceries Mercadona",
-    "recentMovementSubtitle": "Logged in shared account",
-    "privacyBadge": "Your personal finances remain 100% private"
+    "subtitle": "Keep your personal expenses and the ones you share in a single app. No arguments over the receipt, no spreadsheets.",
+    "ctaPrimary": "Open Pacho",
+    "ctaSecondary": "See how it works",
+    "scrollCue": "Scroll to discover it",
+    "phoneLabel": "Preview of the Pacho home screen",
+    "mascotAlt": "Pacho, wearing a beret and satchel, gives a thumbs up"
+  },
+  "landing": {
+    "stepOf": "Step {current} of {total}",
+    "goToStep": "Go to step: {title}",
+    "story": {
+      "label": "How it works",
+      "title": "All your money in a single app",
+      "screenLabel": "Sample Pacho screen: {title}",
+      "steps": {
+        "movements": {
+          "label": "Transactions",
+          "title": "Log every expense in a moment",
+          "body": "Record expenses, income and transfers and pick the account. Filter personal and shared whenever you like."
+        },
+        "safeToSpend": {
+          "label": "Daily margin",
+          "title": "Know how much you can spend today",
+          "body": "The home screen shows your safe margin for today and your upcoming payments."
+        },
+        "goals": {
+          "label": "Goals",
+          "title": "Save for what you really want",
+          "body": "Create personal or shared goals and see how much is left for each one."
+        },
+        "analytics": {
+          "label": "Analytics",
+          "title": "Find out where your money goes",
+          "body": "Review your expenses and income by category and by account throughout the year."
+        }
+      }
+    },
+    "audience": {
+      "label": "Who it's for",
+      "title": "For your partner, flatmates or group",
+      "body": "Link your account with your partner or create shared groups with friends and family. They only see what you share.",
+      "imageAlt": "Two Pachos shake hands"
+    },
+    "capture": {
+      "label": "Automatic capture",
+      "title": "Your phone payments log themselves",
+      "body": "With Shortcuts on iPhone or notifications on Android, each payment shows up as a draft. You decide whether to save it.",
+      "imageAlt": "Pacho catches banknotes with a butterfly net"
+    },
+    "guide": {
+      "label": "Your guide",
+      "title": "Pacho walks with you every step",
+      "body": "A character with a beret and satchel who puts a friendly face on your numbers.",
+      "imageAlt": "Pacho, wearing glasses, points at some charts"
+    },
+    "privacy": {
+      "label": "Privacy",
+      "title": "Your data is yours",
+      "body": "The essentials of our privacy policy, in four points.",
+      "points": {
+        "p1": "We don't sell your data or use it for advertising.",
+        "p2": "We never ask for your IBAN, your full card number or access to your bank.",
+        "p3": "You only access your data and what others share with you, and connections are encrypted.",
+        "p4": "Download your data or delete your account from Settings whenever you want."
+      },
+      "policyLink": "Read the privacy policy",
+      "imageAlt": "Pacho holds a shield with a padlock"
+    },
+    "cta": {
+      "label": "Start today",
+      "title": "Get your accounts clear today",
+      "body": "Open Pacho in your browser or try the demo without signing up.",
+      "primary": "Open Pacho",
+      "secondary": "Try the demo"
+    }
   },
   "audience": {
     "badge": "Total Versatility",
@@ -122,6 +187,7 @@
     "partnerLinkedDesc": "Link your account with your roommate, partner or family to split expenses.",
     "appearance": "APPEARANCE",
     "darkMode": "Dark mode",
+    "lightMode": "Light mode",
     "edit": "Edit",
     "newExpense": "New expense",
     "newIncome": "New income",

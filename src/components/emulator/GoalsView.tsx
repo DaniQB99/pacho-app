@@ -12,22 +12,20 @@ export const GoalsView: React.FC<GoalsViewProps> = ({ onOpenNewModal }) => {
 
   return (
     <div className="flex flex-col gap-3">
-      {/* 1. Botón Principal: Nueva Meta */}
+      {/* 1. Botón principal: Nueva meta (.btn.btn-primary) */}
       <button
         onClick={onOpenNewModal}
-        className="w-full py-3 rounded-2xl bg-[#00DF89] hover:bg-[#00c77a] text-black font-extrabold text-sm shadow-lg shadow-[#00DF89]/20 transition-all hover:scale-[1.01]"
+        className="w-full py-3 rounded-xl bg-phone-accent-gradient text-white font-semibold text-sm shadow-phone-sm transition-transform hover:-translate-y-px active:scale-[0.98]"
       >
         {t('emulator.newGoal')}
       </button>
 
-      {/* 2. Selector de Ámbito: Personales / Compartidas */}
+      {/* 2. Selector de Ámbito: Personales / Compartidas (.goal-segmented-btn) */}
       <div className="grid grid-cols-2 gap-2">
         <button
           onClick={() => setScope('personal')}
-          className={`py-2 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-all ${
-            scope === 'personal'
-              ? 'bg-[#00DF89] text-black shadow-md'
-              : 'bg-white/5 text-zinc-400 hover:text-white border border-white/5'
+          className={`goal-segmented-btn py-2.5 px-3 rounded-[14px] font-semibold text-xs flex items-center justify-center gap-2 transition-colors ${
+            scope === 'personal' ? 'is-active' : ''
           }`}
         >
           <img
@@ -40,10 +38,8 @@ export const GoalsView: React.FC<GoalsViewProps> = ({ onOpenNewModal }) => {
 
         <button
           onClick={() => setScope('shared')}
-          className={`py-2 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-all ${
-            scope === 'shared'
-              ? 'bg-[#00DF89] text-black shadow-md'
-              : 'bg-white/5 text-zinc-400 hover:text-white border border-white/5'
+          className={`goal-segmented-btn py-2.5 px-3 rounded-[14px] font-semibold text-xs flex items-center justify-center gap-2 transition-colors ${
+            scope === 'shared' ? 'is-active' : ''
           }`}
         >
           <img
@@ -55,17 +51,17 @@ export const GoalsView: React.FC<GoalsViewProps> = ({ onOpenNewModal }) => {
         </button>
       </div>
 
-      {/* 3. Tarjeta de Meta (Vacaciones) */}
-      <div className="p-4 rounded-3xl bg-[#13151c] border border-white/[0.08] shadow-lg flex items-center justify-between">
-        <div className="flex items-center gap-3.5">
+      {/* 3. Meta (lista .goal-list con su fila .goal-row) */}
+      <div className="p-3 rounded-[20px] bg-pacho-phone-bgCardBrand border border-pacho-phone-border shadow-phone-sm flex items-center justify-between">
+        <div className="flex items-center gap-3">
           {/* Anillo de Progreso */}
-          <div className="relative w-12 h-12 flex items-center justify-center shrink-0">
-            <svg className="w-12 h-12 -rotate-90">
+          <div className="relative w-11 h-11 flex items-center justify-center shrink-0">
+            <svg className="w-11 h-11 -rotate-90" viewBox="0 0 48 48">
               <circle
                 cx="24"
                 cy="24"
                 r="20"
-                stroke="rgba(255,255,255,0.08)"
+                className="stroke-pacho-phone-border"
                 strokeWidth="4"
                 fill="none"
               />
@@ -73,7 +69,7 @@ export const GoalsView: React.FC<GoalsViewProps> = ({ onOpenNewModal }) => {
                 cx="24"
                 cy="24"
                 r="20"
-                stroke="#f43f5e"
+                className="stroke-pacho-phone-accent"
                 strokeWidth="4"
                 strokeDasharray="125.6"
                 strokeDashoffset="100"
@@ -82,31 +78,31 @@ export const GoalsView: React.FC<GoalsViewProps> = ({ onOpenNewModal }) => {
               />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
-              <Target className="w-4 h-4 text-rose-400" />
+              <Target className="w-4 h-4 text-pacho-phone-textAccent" />
             </div>
           </div>
 
           {/* Info de la Meta */}
-          <div className="text-left">
-            <h3 className="text-sm font-bold text-white capitalize leading-tight">
+          <div className="text-left min-w-0">
+            <h3 className="text-[0.98rem] font-semibold text-pacho-phone-textPrimary capitalize leading-tight truncate">
               vacaciones
             </h3>
-            <p className="text-[10px] text-zinc-400 mt-0.5 flex items-center gap-1">
-              <Calendar className="w-3 h-3 text-zinc-500" />
+            <p className="text-[0.78rem] text-pacho-phone-textSecondary mt-0.5 flex items-center gap-1">
+              <Calendar className="w-3 h-3" />
               <span>19 oct - 19 nov 2026</span>
             </p>
-            <span className="inline-block mt-1.5 px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[9px] text-zinc-300 font-medium">
+            <span className="inline-block mt-1.5 px-2 py-0.5 rounded-full bg-pacho-phone-glassFill border border-pacho-phone-border text-[9px] text-pacho-phone-textSecondary font-medium">
               • Extras
             </span>
           </div>
         </div>
 
-        {/* Cifras de Progreso */}
-        <div className="text-right">
-          <div className="text-sm font-black text-white">
-            40 € <span className="text-xs font-normal text-zinc-400">{t('emulator.remaining')}</span>
+        {/* Cifras de Progreso (.goal-row-amount) */}
+        <div className="text-right grid justify-items-end gap-px shrink-0">
+          <div className="text-[1.08rem] font-extrabold text-pacho-phone-textPrimary whitespace-nowrap">
+            40 € <span className="text-[0.74rem] font-normal text-pacho-phone-textSecondary">{t('emulator.remaining')}</span>
           </div>
-          <p className="text-[11px] text-zinc-400 mt-0.5">
+          <p className="text-[0.74rem] text-pacho-phone-textSecondary">
             10 € {t('emulator.of')} 50 €
           </p>
         </div>

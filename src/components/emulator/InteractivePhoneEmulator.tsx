@@ -40,7 +40,7 @@ export const InteractivePhoneEmulator: React.FC = () => {
   };
 
   return (
-    <section id="emulador" className="py-20 lg:py-28 relative overflow-hidden">
+    <section id="emulador" className="scroll-mt-20 py-20 lg:py-28 relative overflow-hidden">
       {/* Background radial glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-pacho-green/10 blur-[150px] rounded-full pointer-events-none -z-10" />
 
@@ -117,17 +117,18 @@ export const InteractivePhoneEmulator: React.FC = () => {
 
           {/* Interactive Mobile Device Mockup */}
           <div className="lg:col-span-7 flex justify-center order-1 lg:order-2">
-            <div className="w-full max-w-[340px] h-[690px] bg-[#0c100e] border-[8px] border-[#222a26] rounded-[48px] shadow-[0_25px_80px_rgba(0,0,0,0.85)] flex flex-col relative overflow-hidden">
+            {/* Pantalla con las variables de la app (.pacho-phone en src/index.css) */}
+            <div className="pacho-phone w-full max-w-[340px] h-[690px] border-[8px] border-pacho-phone-bezel rounded-[48px] shadow-[0_30px_80px_-20px_rgba(15,23,42,0.45)] dark:shadow-[0_25px_80px_rgba(0,0,0,0.85)] flex flex-col relative overflow-hidden">
               {/* Phone Notch & Status bar */}
-              <div className="pt-3 px-6 pb-1.5 flex items-center justify-between text-[11px] font-mono text-zinc-400">
+              <div className="pt-3 px-6 pb-1.5 flex items-center justify-between text-[11px] font-mono text-pacho-phone-textSecondary">
                 <span>09:41</span>
                 <div className="w-20 h-4 bg-black rounded-full" />
                 <span>5G 100%</span>
               </div>
 
-              {/* Toast Feedback */}
+              {/* Aviso de éxito (aviso de la app: --success-bg, --success) */}
               {feedback && (
-                <div className="absolute top-12 left-4 right-4 z-40 p-2.5 rounded-xl bg-pacho-green text-black text-xs font-bold shadow-xl flex items-center justify-center gap-2 animate-bounce">
+                <div className="absolute top-12 left-4 right-4 z-40 p-2.5 rounded-xl auth-toast-success text-xs font-bold shadow-phone-md backdrop-blur-xl flex items-center justify-center gap-2 animate-bounce">
                   <CheckCircle className="w-4 h-4" />
                   <span>{feedback}</span>
                 </div>
@@ -135,7 +136,7 @@ export const InteractivePhoneEmulator: React.FC = () => {
 
               {/* Scrollable Phone Screen Content */}
               <div className="flex-1 px-4 py-2 overflow-y-auto flex flex-col gap-3 no-scrollbar pb-24">
-                {/* Header Dinámico (según pantalla activa, salvo en Ajustes que tiene el suyo) */}
+                {/* Cabecera de la app (.unified-page-header-*), salvo en Ajustes que tiene la suya */}
                 {activeTab !== 'settings' && (
                   <div className="flex items-center justify-between pt-1 pb-1">
                     <div className="flex items-center gap-3">
@@ -143,11 +144,11 @@ export const InteractivePhoneEmulator: React.FC = () => {
                         <img
                           src={data.currentUser.avatar}
                           alt={data.currentUser.name}
-                          className="w-10 h-10 rounded-full border-2 border-white/20 object-contain bg-zinc-800 shadow"
+                          className="w-10 h-10 rounded-full border border-pacho-phone-border object-contain bg-pacho-phone-bgCard shadow-phone-sm"
                         />
-                        <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#00DF89] border-2 border-[#0c100e]" />
+                        <span className="absolute -bottom-px -right-px w-[9px] h-[9px] rounded-full bg-pacho-phone-success border-2 border-pacho-phone-appGlowColor" />
                       </div>
-                      <h1 className="text-xl font-black text-white tracking-tight">
+                      <h1 className="text-xl font-black text-pacho-phone-textPrimary tracking-tight">
                         {activeTab === 'home' && `¡Hola ${data.currentUser.name}!`}
                         {activeTab === 'transactions' && t('emulator.tabMovements')}
                         {activeTab === 'goals' && t('emulator.tabGoals')}
@@ -158,21 +159,21 @@ export const InteractivePhoneEmulator: React.FC = () => {
                     <div className="flex items-center gap-1.5">
                       {activeTab === 'goals' && (
                         <button
-                          className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
+                          className="w-9 h-9 rounded-full bg-pacho-phone-bgCard border border-pacho-phone-border shadow-phone-sm flex items-center justify-center text-pacho-phone-textPrimary hover:border-pacho-phone-borderHover transition-colors"
                           title="Ayuda"
                         >
                           <HelpCircle className="w-4 h-4" />
                         </button>
                       )}
                       <button
-                        className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
+                        className="w-9 h-9 rounded-full bg-pacho-phone-bgCard border border-pacho-phone-border shadow-phone-sm flex items-center justify-center text-pacho-phone-textPrimary hover:border-pacho-phone-borderHover transition-colors"
                         title="Notificaciones"
                       >
                         <Bell className="w-4 h-4" />
                       </button>
                       <button
                         onClick={openSettings}
-                        className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
+                        className="w-9 h-9 rounded-full bg-pacho-phone-bgCard border border-pacho-phone-border shadow-phone-sm flex items-center justify-center text-pacho-phone-textPrimary hover:border-pacho-phone-borderHover transition-colors"
                         title={t('emulator.tabSettings')}
                       >
                         <Settings className="w-4 h-4" />
@@ -180,7 +181,7 @@ export const InteractivePhoneEmulator: React.FC = () => {
                       {(activeTab === 'transactions' || activeTab === 'goals') && (
                         <button
                           onClick={() => setIsModalOpen(true)}
-                          className="w-8 h-8 rounded-full bg-[#00DF89] text-black flex items-center justify-center hover:scale-105 transition-transform"
+                          className="w-9 h-9 rounded-full bg-pacho-phone-accent text-white shadow-[0_3px_12px_var(--accent-primary-glow)] flex items-center justify-center hover:brightness-110 transition"
                           title="Nuevo"
                         >
                           <Plus className="w-4 h-4 stroke-[3]" />
@@ -198,67 +199,74 @@ export const InteractivePhoneEmulator: React.FC = () => {
                 {activeTab === 'settings' && <SettingsView />}
               </div>
 
-              {/* Barra Flotante de Navegación Inferior (5 ranuras con botón central esmeralda) */}
-              <div className="absolute bottom-2 left-2 right-2 h-14 rounded-full bg-[#121622]/95 backdrop-blur-xl border border-white/10 px-3 flex items-center justify-between text-zinc-400 shadow-2xl z-30">
-                {/* Ranura 1: Inicio */}
-                <button
-                  onClick={() => setActiveTab('home')}
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all ${
-                    activeTab === 'home'
-                      ? 'border border-[#00DF89]/30 bg-[#00DF89]/10 text-[#00DF89]'
-                      : 'text-zinc-400 hover:text-white'
-                  }`}
-                  title={t('emulator.tabHome')}
-                >
-                  <LayoutGrid className="w-4 h-4" />
-                </button>
+              {/* Barra inferior de la app ([SEC-17]): cápsula de cristal con 4 pestañas y botón «+» aparte */}
+              <div className="absolute bottom-2 left-2 right-2 flex items-center gap-1.5 z-30">
+                <div className="bottom-nav flex-1 min-w-0 h-14 p-[3px] rounded-full flex items-stretch">
+                  <button
+                    onClick={() => setActiveTab('home')}
+                    className={`flex-1 min-w-0 rounded-full flex flex-col items-center justify-center gap-0.5 transition-colors ${
+                      activeTab === 'home'
+                        ? 'bg-pacho-phone-navBubbleBg text-pacho-phone-accent'
+                        : 'text-pacho-phone-textPrimary opacity-90'
+                    }`}
+                    title={t('emulator.tabHome')}
+                  >
+                    <LayoutGrid className="w-5 h-5 shrink-0" />
+                    <span className="max-w-full truncate text-[9.5px] font-semibold leading-tight tracking-[-0.03em]">
+                      {t('emulator.tabHome')}
+                    </span>
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('transactions')}
+                    className={`flex-1 min-w-0 rounded-full flex flex-col items-center justify-center gap-0.5 transition-colors ${
+                      activeTab === 'transactions'
+                        ? 'bg-pacho-phone-navBubbleBg text-pacho-phone-accent'
+                        : 'text-pacho-phone-textPrimary opacity-90'
+                    }`}
+                    title={t('emulator.tabMovements')}
+                  >
+                    <ArrowLeftRight className="w-5 h-5 shrink-0" />
+                    <span className="max-w-full truncate text-[9.5px] font-semibold leading-tight tracking-[-0.03em]">
+                      {t('emulator.tabMovements')}
+                    </span>
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('goals')}
+                    className={`flex-1 min-w-0 rounded-full flex flex-col items-center justify-center gap-0.5 transition-colors ${
+                      activeTab === 'goals'
+                        ? 'bg-pacho-phone-navBubbleBg text-pacho-phone-accent'
+                        : 'text-pacho-phone-textPrimary opacity-90'
+                    }`}
+                    title={t('emulator.tabGoals')}
+                  >
+                    <Target className="w-5 h-5 shrink-0" />
+                    <span className="max-w-full truncate text-[9.5px] font-semibold leading-tight tracking-[-0.03em]">
+                      {t('emulator.tabGoals')}
+                    </span>
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('analytics')}
+                    className={`flex-1 min-w-0 rounded-full flex flex-col items-center justify-center gap-0.5 transition-colors ${
+                      activeTab === 'analytics'
+                        ? 'bg-pacho-phone-navBubbleBg text-pacho-phone-accent'
+                        : 'text-pacho-phone-textPrimary opacity-90'
+                    }`}
+                    title={t('emulator.tabAnalytics')}
+                  >
+                    <PieChart className="w-5 h-5 shrink-0" />
+                    <span className="max-w-full truncate text-[9.5px] font-semibold leading-tight tracking-[-0.03em]">
+                      {t('emulator.tabAnalytics')}
+                    </span>
+                  </button>
+                </div>
 
-                {/* Ranura 2: Movimientos */}
-                <button
-                  onClick={() => setActiveTab('transactions')}
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all ${
-                    activeTab === 'transactions'
-                      ? 'border border-[#00DF89]/30 bg-[#00DF89]/10 text-[#00DF89]'
-                      : 'text-zinc-400 hover:text-white'
-                  }`}
-                  title={t('emulator.tabMovements')}
-                >
-                  <ArrowLeftRight className="w-4 h-4" />
-                </button>
-
-                {/* Ranura 3: Botón circular central Esmeralda (+) */}
+                {/* Botón «+» (.bottom-nav-add-btn): --accent-gradient y --on-accent */}
                 <button
                   onClick={() => setIsModalOpen(true)}
-                  className="w-11 h-11 rounded-full bg-[#00DF89] text-black flex items-center justify-center shadow-[0_0_20px_rgba(0,223,137,0.5)] hover:scale-105 transition-transform"
+                  className="w-14 h-14 shrink-0 rounded-full bg-phone-accent-gradient text-pacho-phone-onAccent shadow-phone-nav flex items-center justify-center active:scale-95 transition-transform"
                   title={t('emulator.addExpenseBtn')}
                 >
-                  <Plus className="w-6 h-6 stroke-[3]" />
-                </button>
-
-                {/* Ranura 4: Metas */}
-                <button
-                  onClick={() => setActiveTab('goals')}
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all ${
-                    activeTab === 'goals'
-                      ? 'border border-[#00DF89]/30 bg-[#00DF89]/10 text-[#00DF89]'
-                      : 'text-zinc-400 hover:text-white'
-                  }`}
-                  title={t('emulator.tabGoals')}
-                >
-                  <Target className="w-4 h-4" />
-                </button>
-
-                {/* Ranura 5: Analítica */}
-                <button
-                  onClick={() => setActiveTab('analytics')}
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all ${
-                    activeTab === 'analytics'
-                      ? 'border border-[#00DF89]/30 bg-[#00DF89]/10 text-[#00DF89]'
-                      : 'text-zinc-400 hover:text-white'
-                  }`}
-                  title={t('emulator.tabAnalytics')}
-                >
-                  <PieChart className="w-4 h-4" />
+                  <Plus className="w-7 h-7" />
                 </button>
               </div>
 

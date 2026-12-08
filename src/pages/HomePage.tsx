@@ -1,13 +1,23 @@
 import React, { useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { Hero } from '../components/sections/Hero';
-import { AudienceTabs } from '../components/sections/AudienceTabs';
 import { InteractivePhoneEmulator } from '../components/emulator/InteractivePhoneEmulator';
-import { PachoStories } from '../components/sections/PachoStories';
-import { TechPortal } from '../components/sections/TechPortal';
+import { ScrollStory } from '../components/landing/ScrollStory';
+import { FeatureSection } from '../components/landing/FeatureSection';
+import { CtaSection, PrivacySection } from '../components/landing/ClosingSections';
+import { FEATURE_SCREENSHOTS, POSES } from '../components/landing/landingMedia';
+import { useI18n } from '../context/I18nContext';
 import { usePageMeta } from '../lib/pageMeta';
 import { absoluteUrl } from '../config/site';
 
+/**
+ * Portada por escenas: hero → «Cómo funciona» (escena fija que avanza con el
+ * scroll) → demo en vivo → una idea por sección (lados alternos) →
+ * privacidad → «Empieza hoy». La arquitectura técnica (TechPortal) ya no se
+ * monta aquí.
+ */
 export const HomePage: React.FC = () => {
+  const { t } = useI18n();
   usePageMeta({ canonical: absoluteUrl('/') });
 
   // Al llegar desde otra página con un ancla (/#emulador), baja a la sección.
@@ -17,12 +27,41 @@ export const HomePage: React.FC = () => {
   }, []);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Hero />
-      <AudienceTabs />
+      <ScrollStory />
       <InteractivePhoneEmulator />
-      <PachoStories />
-      <TechPortal />
-    </>
+      <FeatureSection
+        id="audiencia"
+        label={t('landing.audience.label')}
+        title={t('landing.audience.title')}
+        body={t('landing.audience.body')}
+        screenshot={FEATURE_SCREENSHOTS.audience}
+        pose={POSES.companions}
+        imageAlt={t('landing.audience.imageAlt')}
+        muted
+      />
+      <FeatureSection
+        id="captura"
+        label={t('landing.capture.label')}
+        title={t('landing.capture.title')}
+        body={t('landing.capture.body')}
+        screenshot={FEATURE_SCREENSHOTS.capture}
+        pose={POSES.catching}
+        imageAlt={t('landing.capture.imageAlt')}
+        reverse
+      />
+      <FeatureSection
+        id="pacho-guia"
+        label={t('landing.guide.label')}
+        title={t('landing.guide.title')}
+        body={t('landing.guide.body')}
+        screenshot={FEATURE_SCREENSHOTS.guide}
+        pose={POSES.smart}
+        imageAlt={t('landing.guide.imageAlt')}
+      />
+      <PrivacySection />
+      <CtaSection />
+    </MotionConfig>
   );
 };

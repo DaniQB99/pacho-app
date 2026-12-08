@@ -20,31 +20,31 @@ export const SettingsView: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* 1. Header con botón volver */}
+      {/* 1. Cabecera con botón volver (.unified-page-header-back-btn) */}
       <div className="flex items-center justify-between pt-1 pb-1">
         <div className="flex items-center gap-2">
           <button
             onClick={closeSettings}
-            className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
+            className="w-9 h-9 rounded-full bg-pacho-phone-bgCard border border-pacho-phone-border shadow-phone-sm flex items-center justify-center text-pacho-phone-textPrimary hover:border-pacho-phone-borderHover transition-colors"
             title="Volver"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
-          <h2 className="text-xl font-black text-white tracking-tight">
+          <h2 className="text-xl font-black text-pacho-phone-textPrimary tracking-tight">
             {t('emulator.tabSettings')}
           </h2>
         </div>
         <button
-          className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
+          className="w-9 h-9 rounded-full bg-pacho-phone-bgCard border border-pacho-phone-border shadow-phone-sm flex items-center justify-center text-pacho-phone-textPrimary hover:border-pacho-phone-borderHover transition-colors"
         >
           <Bell className="w-4 h-4" />
         </button>
       </div>
 
       {/* 2. Tarjeta de Perfil Ficticio (Pacho) */}
-      <div className="p-4 rounded-3xl bg-[#13151c] border border-white/[0.08] flex items-center justify-between shadow-lg">
+      <div className="card p-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-full border-2 border-white/15 overflow-hidden bg-zinc-800 shrink-0">
+          <div className="w-12 h-12 rounded-full border border-pacho-phone-border overflow-hidden bg-pacho-phone-bgCard shrink-0">
             <img
               src="/pacho/poses/04_ok.png"
               alt="Pacho"
@@ -52,134 +52,146 @@ export const SettingsView: React.FC = () => {
             />
           </div>
           <div className="text-left">
-            <h3 className="text-base font-bold text-white leading-tight">
+            <h3 className="text-base font-bold text-pacho-phone-textPrimary leading-tight">
               {data.currentUser.name}
             </h3>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-pacho-phone-textSecondary mt-0.5">
               {data.currentUser.email}
             </p>
           </div>
         </div>
 
-        <button className="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-white hover:bg-white/10 transition-colors flex items-center gap-1">
+        {/* .btn.btn-secondary.btn-sm */}
+        <button className="px-3.5 py-1.5 rounded-xl bg-pacho-phone-bgGlass border border-pacho-phone-border text-xs font-semibold text-pacho-phone-textPrimary hover:bg-pacho-phone-bgGlassHover hover:border-pacho-phone-borderHover transition-colors flex items-center gap-1">
           <span>{t('emulator.edit')}</span>
-          <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />
+          <ChevronRight className="w-3.5 h-3.5 text-pacho-phone-textSecondary" />
         </button>
       </div>
 
-      {/* 3. Sección: GESTIÓN DE DATOS */}
+      {/* 3. Sección: GESTIÓN DE DATOS (.settings-section con .settings-item) */}
       <div>
-        <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2 px-1">
+        <span className="text-[10px] font-bold text-pacho-phone-textTertiary uppercase tracking-[0.1em] block mb-2 ml-3">
           {t('emulator.dataManagement')}
         </span>
-        <div className="rounded-2xl bg-[#13151c] border border-white/[0.08] divide-y divide-white/[0.05] shadow">
-          {/* Cuentas y Tarjetas */}
-          <div className="p-3.5 flex items-center justify-between cursor-pointer hover:bg-white/[0.02] transition-colors">
+        <div className="card overflow-hidden">
+          <div className="settings-item px-3.5 py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-pacho-phone-bgSecondary transition-colors border-b border-pacho-phone-border">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#00DF89]/15 text-[#00DF89] flex items-center justify-center shrink-0">
-                <Wallet className="w-4 h-4" />
+              <div className="w-8 flex items-center justify-center text-pacho-phone-textSecondary shrink-0">
+                <Wallet className="w-5 h-5" />
               </div>
               <div className="text-left">
-                <span className="text-xs font-bold text-white block">
+                <span className="text-xs font-semibold text-pacho-phone-textPrimary block">
                   {t('emulator.manageAccounts')}
                 </span>
-                <span className="text-[10px] text-zinc-400 block mt-0.5">
+                <span className="text-[10px] text-pacho-phone-textSecondary block mt-0.5">
                   {t('emulator.manageAccountsDesc')}
                 </span>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-zinc-500" />
+            <ChevronRight className="w-4 h-4 text-pacho-phone-textTertiary shrink-0" />
           </div>
 
-          {/* Categorías */}
-          <div className="p-3.5 flex items-center justify-between cursor-pointer hover:bg-white/[0.02] transition-colors">
+          <div className="settings-item px-3.5 py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-pacho-phone-bgSecondary transition-colors border-b border-pacho-phone-border">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
-                <Tag className="w-4 h-4" />
+              <div className="w-8 flex items-center justify-center text-pacho-phone-textSecondary shrink-0">
+                <Tag className="w-5 h-5" />
               </div>
               <div className="text-left">
-                <span className="text-xs font-bold text-white block">
+                <span className="text-xs font-semibold text-pacho-phone-textPrimary block">
                   {t('emulator.manageCategories')}
                 </span>
-                <span className="text-[10px] text-zinc-400 block mt-0.5">
+                <span className="text-[10px] text-pacho-phone-textSecondary block mt-0.5">
                   {t('emulator.manageCategoriesDesc')}
                 </span>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-zinc-500" />
+            <ChevronRight className="w-4 h-4 text-pacho-phone-textTertiary shrink-0" />
           </div>
 
-          {/* Transacciones recurrentes */}
-          <div className="p-3.5 flex items-center justify-between cursor-pointer hover:bg-white/[0.02] transition-colors">
+          <div className="settings-item px-3.5 py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-pacho-phone-bgSecondary transition-colors">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center shrink-0">
-                <RefreshCw className="w-4 h-4" />
+              <div className="w-8 flex items-center justify-center text-pacho-phone-textSecondary shrink-0">
+                <RefreshCw className="w-5 h-5" />
               </div>
               <div className="text-left">
-                <span className="text-xs font-bold text-white block">
+                <span className="text-xs font-semibold text-pacho-phone-textPrimary block">
                   {t('emulator.manageRecurring')}
                 </span>
-                <span className="text-[10px] text-zinc-400 block mt-0.5">
+                <span className="text-[10px] text-pacho-phone-textSecondary block mt-0.5">
                   {t('emulator.manageRecurringDesc')}
                 </span>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-zinc-500" />
+            <ChevronRight className="w-4 h-4 text-pacho-phone-textTertiary shrink-0" />
           </div>
         </div>
       </div>
 
       {/* 4. Sección: COMPAÑERO/A */}
       <div>
-        <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2 px-1">
+        <span className="text-[10px] font-bold text-pacho-phone-textTertiary uppercase tracking-[0.1em] block mb-2 ml-3">
           {t('emulator.partnerSection')}
         </span>
-        <div className="p-3.5 rounded-2xl bg-[#13151c] border border-white/[0.08] flex items-center justify-between shadow cursor-pointer hover:bg-white/[0.02] transition-colors">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-              <img
-                src="/pacho/poses/13_companero.png"
-                alt="Compañero"
-                className="w-5 h-5 object-contain"
-              />
+        <div className="card overflow-hidden">
+          <div className="settings-item px-3.5 py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-pacho-phone-bgSecondary transition-colors">
+            <div className="flex items-center gap-3">
+              <div className="w-8 flex items-center justify-center text-pacho-phone-textSecondary shrink-0">
+                <img
+                  src="/pacho/poses/13_companero.png"
+                  alt="Compañero"
+                  className="w-5 h-5 object-contain"
+                />
+              </div>
+              <div className="text-left">
+                <span className="text-xs font-semibold text-pacho-phone-textPrimary block">
+                  {t('emulator.partnerLinked')}
+                </span>
+                <span className="text-[10px] text-pacho-phone-textSecondary block mt-0.5 line-clamp-2 max-w-[210px]">
+                  {t('emulator.partnerLinkedDesc')}
+                </span>
+              </div>
             </div>
-            <div className="text-left">
-              <span className="text-xs font-bold text-white block">
-                {t('emulator.partnerLinked')}
-              </span>
-              <span className="text-[10px] text-zinc-400 block mt-0.5 line-clamp-2 max-w-[210px]">
-                {t('emulator.partnerLinkedDesc')}
-              </span>
-            </div>
+            <ChevronRight className="w-4 h-4 text-pacho-phone-textTertiary shrink-0" />
           </div>
-          <ChevronRight className="w-4 h-4 text-zinc-500" />
         </div>
       </div>
 
-      {/* 5. Sección: APARIENCIA */}
+      {/* 5. Sección: APARIENCIA (interruptor .ui-switch) */}
       <div>
-        <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2 px-1">
+        <span className="text-[10px] font-bold text-pacho-phone-textTertiary uppercase tracking-[0.1em] block mb-2 ml-3">
           {t('emulator.appearance')}
         </span>
-        <div
-          onClick={toggleTheme}
-          className="p-3.5 rounded-2xl bg-[#13151c] border border-white/[0.08] flex items-center justify-between shadow cursor-pointer hover:bg-white/[0.02] transition-colors"
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#00DF89] shrink-0">
-              {theme === 'dark' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+        <div className="card overflow-hidden">
+          <div
+            onClick={toggleTheme}
+            className="settings-item px-3.5 py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-pacho-phone-bgSecondary transition-colors"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-8 flex items-center justify-center text-pacho-phone-textSecondary shrink-0">
+                {theme === 'dark' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+              </div>
+              <div className="text-left">
+                <span className="text-xs font-semibold text-pacho-phone-textPrimary block">
+                  {theme === 'dark' ? t('emulator.darkMode') : t('emulator.lightMode')}
+                </span>
+                <span className="text-[10px] text-pacho-phone-textSecondary block mt-0.5">
+                  {t('emulator.appearance')}
+                </span>
+              </div>
             </div>
-            <div className="text-left">
-              <span className="text-xs font-bold text-white block">
-                {theme === 'dark' ? 'Modo Oscuro' : 'Modo Claro'}
-              </span>
-              <span className="text-[10px] text-zinc-400 block mt-0.5">
-                {t('emulator.appearance')}
-              </span>
+            <div
+              role="switch"
+              aria-checked={theme === 'dark'}
+              className={`w-[42px] h-6 p-0.5 shrink-0 rounded-full border border-pacho-phone-border flex items-center transition-colors ${
+                theme === 'dark' ? 'bg-pacho-phone-accent' : 'bg-pacho-phone-bgSecondary'
+              }`}
+            >
+              <div
+                className={`w-[18px] h-[18px] rounded-full bg-pacho-phone-textPrimary transition-transform ${
+                  theme === 'dark' ? 'translate-x-[18px]' : ''
+                }`}
+              />
             </div>
-          </div>
-          <div className="w-10 h-5 rounded-full bg-[#00DF89] flex items-center justify-end px-1">
-            <div className="w-3.5 h-3.5 rounded-full bg-black shadow" />
           </div>
         </div>
       </div>
