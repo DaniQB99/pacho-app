@@ -5,7 +5,7 @@
     "emulator": "Try Live Demo",
     "pachoGuide": "Meet Pacho",
     "architecture": "For Devs",
-    "openApp": "Open Pacho App",
+    "openApp": "Start free",
     "howItWorks": "How it works",
     "privacy": "Privacy",
     "mainLabel": "Main navigation",
@@ -21,11 +21,12 @@
     "titleLine1": "Clear accounts,",
     "titleLine2": "zero drama.",
     "subtitle": "Keep your personal expenses and the ones you share in a single app. No arguments over the receipt, no spreadsheets.",
-    "ctaPrimary": "Open Pacho",
-    "ctaSecondary": "See how it works",
+    "ctaPrimary": "Start free",
+    "ctaSecondary": "Try the demo, no sign-up",
     "scrollCue": "Scroll to discover it",
     "phoneLabel": "Preview of the Pacho home screen",
-    "mascotAlt": "Pacho, wearing a beret and satchel, gives a thumbs up"
+    "mascotAlt": "Pacho, wearing a beret and satchel, gives a thumbs up",
+    "microcopy": "In your browser · No bank connection · The essentials, free forever"
   },
   "landing": {
     "stepOf": "Step {current} of {total}",
@@ -60,7 +61,7 @@
     "audience": {
       "label": "Who it's for",
       "title": "For your partner, flatmates or group",
-      "body": "Link your account with your partner or create shared groups with friends and family. They only see what you share.",
+      "body": "Invite your partner or create shared groups with friends and family. They only see what you share.",
       "imageAlt": "Two Pachos shake hands"
     },
     "capture": {
@@ -92,8 +93,28 @@
       "label": "Start today",
       "title": "Get your accounts clear today",
       "body": "Open Pacho in your browser or try the demo without signing up.",
-      "primary": "Open Pacho",
-      "secondary": "Try the demo"
+      "primary": "Start free",
+      "secondary": "Try the demo, no sign-up",
+      "microcopy": "In your browser · No bank connection · The essentials, free forever"
+    },
+    "sectionCta": "Start free in your browser",
+    "emulatorCtaTitle": "Liked trying it? Use it for real",
+    "emulatorCtaBody": "That was sample data. In the real app you keep your personal and shared expenses, in your browser and with no bank connection.",
+    "faq": {
+      "label": "FAQ",
+      "title": "Before you start",
+      "q1": "Is it free?",
+      "a1": "The essentials are free forever: unlimited shared pots, who-owes-who calculations and expense history. Pacho Pro advanced features are announced as coming soon.",
+      "q2": "Do I have to install it?",
+      "a2": "No. Pacho opens in your browser. If you like, you can also install it as a PWA and use it offline.",
+      "q3": "Does it connect to my bank?",
+      "a3": "No. We never ask for your IBAN, your full card number or access to your bank. Phone payments can arrive as drafts via Shortcuts on iPhone or notifications on Android, and you decide whether to save them.",
+      "q4": "How do I share expenses with my partner or flatmates?",
+      "a4": "Invite your partner or create a shared group with friends and family. Each person only sees what is shared with them.",
+      "q5": "Does it work on iPhone and Android?",
+      "a5": "Yes: it runs in your browser, and automatic capture works with Shortcuts on iPhone and notifications on Android.",
+      "q6": "What happens to my data?",
+      "a6": "We do not sell your data or use it for advertising. You only access your data and what others share with you, connections are encrypted, and you can download your data or delete your account from Settings whenever you want."
     }
   },
   "audience": {
@@ -183,8 +204,8 @@
     "manageRecurring": "Recurring transactions",
     "manageRecurringDesc": "Manage fixed expenses, subscriptions and recurring income",
     "partnerSection": "PARTNER",
-    "partnerLinked": "Linked partner",
-    "partnerLinkedDesc": "Link your account with your roommate, partner or family to split expenses.",
+    "partnerLinked": "Invite your partner",
+    "partnerLinkedDesc": "Invite your roommate, partner or family to split expenses.",
     "appearance": "APPEARANCE",
     "darkMode": "Dark mode",
     "lightMode": "Light mode",
@@ -256,11 +277,21 @@
     "freeTier": "Pacho Basic",
     "freePrice": "0 €",
     "freePeriod": "forever",
-    "freeFeatures": ["Unlimited shared pouches", "Instant who-owes-who calculation", "Expense timeline", "Installable offline PWA"],
+    "freeFeatures": [
+      "Unlimited shared pouches",
+      "Instant who-owes-who calculation",
+      "Expense timeline",
+      "Installable offline PWA"
+    ],
     "proTier": "Pacho Pro",
     "proPrice": "€2.99",
     "proPeriod": "per month",
-    "proFeatures": ["Everything in Basic", "Smart budgets & proactive alerts", "Excel / CSV export", "Priority support & custom themes"],
+    "proFeatures": [
+      "Everything in Basic",
+      "Smart budgets & proactive alerts",
+      "Excel / CSV export",
+      "Priority support & custom themes"
+    ],
     "comingSoon": "Available soon"
   },
   "footer": {

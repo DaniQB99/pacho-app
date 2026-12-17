@@ -100,24 +100,17 @@ export const Header: React.FC = () => {
           </a>
         </div>
 
-        {/* Mobile controls */}
+        {/* Mobile controls: CTA siempre visible; idioma y tema viven en el menú */}
         <div className="flex sm:hidden items-center gap-1">
-          <button
-            type="button"
-            onClick={toggleLanguage}
-            aria-label={languageLabel}
-            className="w-11 h-11 flex items-center justify-center rounded-lg text-xs font-bold border border-black/10 dark:border-white/10 text-pacho-green"
+          <a
+            href={APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-11 flex items-center gap-1 px-3.5 rounded-xl bg-pacho-green hover:bg-pacho-greenBright text-black font-bold text-xs shadow-lg shadow-pacho-green/20 transition-colors"
           >
-            {locale.toUpperCase()}
-          </button>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={themeLabel}
-            className="w-11 h-11 flex items-center justify-center rounded-lg text-slate-700 dark:text-zinc-400 border border-black/10 dark:border-white/10"
-          >
-            {theme === 'dark' ? <Sun className="w-4 h-4 text-pacho-gold" /> : <Moon className="w-4 h-4 text-slate-700" />}
-          </button>
+            <span>{t('nav.openApp')}</span>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -156,6 +149,25 @@ export const Header: React.FC = () => {
           >
             {t('nav.openApp')}
           </a>
+          <div className="flex items-center gap-2 mt-2">
+            <button
+              type="button"
+              onClick={toggleLanguage}
+              aria-label={languageLabel}
+              className="min-h-11 flex-1 flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold border border-black/10 dark:border-white/10 text-slate-700 dark:text-zinc-300"
+            >
+              <Globe className="w-3.5 h-3.5 text-pacho-green" aria-hidden="true" />
+              <span className="uppercase">{locale}</span>
+            </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={themeLabel}
+              className="min-h-11 flex-1 flex items-center justify-center rounded-xl text-slate-700 dark:text-zinc-300 border border-black/10 dark:border-white/10"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-pacho-gold" /> : <Moon className="w-4 h-4 text-slate-700" />}
+            </button>
+          </div>
         </nav>
       )}
     </header>

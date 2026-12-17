@@ -76,13 +76,21 @@ export const Hero: React.FC = () => {
                 <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
               </a>
               <a
-                href="#como-funciona"
+                href="#emulador"
                 className="w-full sm:w-auto min-h-12 flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl border border-black/15 bg-black/5 hover:bg-black/10 text-slate-900 dark:border-white/15 dark:bg-white/5 dark:hover:bg-white/10 dark:text-white font-semibold text-sm sm:text-base transition-colors"
               >
                 <span>{t('hero.ctaSecondary')}</span>
                 <ChevronDown className="w-4 h-4 text-pacho-greenDark dark:text-pacho-green" aria-hidden="true" />
               </a>
             </motion.div>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.45 }}
+              className="mt-4 text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400"
+            >
+              {t('hero.microcopy')}
+            </motion.p>
           </motion.div>
 
           <motion.div

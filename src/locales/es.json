@@ -5,7 +5,7 @@
     "emulator": "Pruébala en vivo",
     "pachoGuide": "Conoce a Pacho",
     "architecture": "Para Devs",
-    "openApp": "Abrir Pacho App",
+    "openApp": "Empieza gratis",
     "howItWorks": "Cómo funciona",
     "privacy": "Privacidad",
     "mainLabel": "Navegación principal",
@@ -21,11 +21,12 @@
     "titleLine1": "Cuentas claras,",
     "titleLine2": "cero rollos.",
     "subtitle": "Lleva tus gastos personales y los que compartes en una sola app. Sin discusiones por el ticket ni hojas de cálculo.",
-    "ctaPrimary": "Abrir Pacho",
-    "ctaSecondary": "Ver cómo funciona",
+    "ctaPrimary": "Empieza gratis",
+    "ctaSecondary": "Probar la demo sin registrarme",
     "scrollCue": "Desliza para descubrirla",
     "phoneLabel": "Vista previa de la pantalla de inicio de Pacho",
-    "mascotAlt": "Pacho, con boina y zurrón, levanta el pulgar"
+    "mascotAlt": "Pacho, con boina y zurrón, levanta el pulgar",
+    "microcopy": "En tu navegador · Sin conectar tu banco · Lo esencial, gratis para siempre"
   },
   "landing": {
     "stepOf": "Paso {current} de {total}",
@@ -60,7 +61,7 @@
     "audience": {
       "label": "Para quién",
       "title": "Para tu pareja, tu piso o tu grupo",
-      "body": "Vincula tu cuenta con tu pareja o crea grupos a pachas con amigos y familia. Ellos ven solo lo que compartes.",
+      "body": "Invita a tu pareja o crea grupos a pachas con amigos y familia. Ellos ven solo lo que compartes.",
       "imageAlt": "Dos Pachos se dan la mano"
     },
     "capture": {
@@ -92,8 +93,28 @@
       "label": "Empieza hoy",
       "title": "Pon tus cuentas claras hoy",
       "body": "Abre Pacho en tu navegador o prueba la demo sin registrarte.",
-      "primary": "Abrir Pacho",
-      "secondary": "Probar la demo"
+      "primary": "Empieza gratis",
+      "secondary": "Probar la demo sin registrarme",
+      "microcopy": "En tu navegador · Sin conectar tu banco · Lo esencial, gratis para siempre"
+    },
+    "sectionCta": "Empieza gratis en tu navegador",
+    "emulatorCtaTitle": "¿Te ha gustado tocarla? Úsala de verdad",
+    "emulatorCtaBody": "La demo era de ejemplo. En la app real llevas tus gastos personales y los que compartes, en tu navegador y sin conectar tu banco.",
+    "faq": {
+      "label": "Preguntas frecuentes",
+      "title": "Antes de empezar",
+      "q1": "¿Es gratis?",
+      "a1": "Lo esencial es gratis para siempre: zurrones compartidos ilimitados, cálculo de quién debe a quién e historial de gastos. Las funciones avanzadas de Pacho Pro están anunciadas como próximamente.",
+      "q2": "¿Tengo que instalarla?",
+      "a2": "No. Pacho se abre en tu navegador. Si quieres, también puedes instalarla como PWA y usarla offline.",
+      "q3": "¿Se conecta a mi banco?",
+      "a3": "No. Nunca te pedimos el IBAN, el número completo de tu tarjeta ni acceso a tu banco. Los pagos con el móvil pueden llegar como borrador con Atajos en iPhone o las notificaciones en Android, y tú decides si los guardas.",
+      "q4": "¿Cómo comparto gastos con mi pareja o mi piso?",
+      "a4": "Invita a tu pareja o crea un grupo a pachas con amigos y familia. Cada persona ve solo lo que se comparte con ella.",
+      "q5": "¿Funciona en iPhone y Android?",
+      "a5": "Sí: se usa desde el navegador y la captura automática funciona con Atajos en iPhone y con las notificaciones en Android.",
+      "q6": "¿Qué pasa con mis datos?",
+      "a6": "No vendemos tus datos ni los usamos para publicidad. Solo accedes a tus datos y a los que te comparten, las conexiones van cifradas y puedes descargar tus datos o eliminar tu cuenta desde Ajustes cuando quieras."
     }
   },
   "audience": {
@@ -183,8 +204,8 @@
     "manageRecurring": "Transacciones recurrentes",
     "manageRecurringDesc": "Gestiona tus gastos fijos, suscripciones e ingresos periódicos",
     "partnerSection": "COMPAÑERO/A",
-    "partnerLinked": "Compañero/a vinculado",
-    "partnerLinkedDesc": "Vincula tu cuenta con tu compañero/a de piso, pareja o familia para llevar los gastos a pachas.",
+    "partnerLinked": "Invitar a tu compañero/a",
+    "partnerLinkedDesc": "Invita a tu compañero/a de piso, pareja o familia para llevar los gastos a pachas.",
     "appearance": "APARIENCIA",
     "darkMode": "Modo oscuro",
     "lightMode": "Modo claro",
@@ -256,11 +277,21 @@
     "freeTier": "Pacho Básico",
     "freePrice": "0 €",
     "freePeriod": "para siempre",
-    "freeFeatures": ["Zurrones compartidos ilimitados", "Cálculo instantáneo de quién debe a quién", "Historial de gastos", "PWA instalable offline"],
+    "freeFeatures": [
+      "Zurrones compartidos ilimitados",
+      "Cálculo instantáneo de quién debe a quién",
+      "Historial de gastos",
+      "PWA instalable offline"
+    ],
     "proTier": "Pacho Pro",
     "proPrice": "2,99 €",
     "proPeriod": "al mes",
-    "proFeatures": ["Todo lo de Básico", "Presupuestos inteligentes y alertas automáticas", "Exportación a Excel / CSV", "Soporte prioritario y temas exclusivos"],
+    "proFeatures": [
+      "Todo lo de Básico",
+      "Presupuestos inteligentes y alertas automáticas",
+      "Exportación a Excel / CSV",
+      "Soporte prioritario y temas exclusivos"
+    ],
     "comingSoon": "Próximamente disponible"
   },
   "footer": {
