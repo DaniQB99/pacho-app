@@ -4,7 +4,7 @@ import enTranslations from '../locales/en.json';
 
 type Locale = 'es' | 'en';
 
-type TranslationsDict = Record<string, any>;
+type TranslationsDict = Record<string, unknown>;
 
 const translations: Record<Locale, TranslationsDict> = {
   es: esTranslations,
@@ -37,10 +37,10 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const t = (key: string, fallback?: string): string => {
     const keys = key.split('.');
-    let result: any = currentDict;
+    let result: unknown = currentDict;
     for (const k of keys) {
       if (result && typeof result === 'object' && k in result) {
-        result = result[k];
+        result = (result as TranslationsDict)[k];
       } else {
         return fallback || key;
       }
