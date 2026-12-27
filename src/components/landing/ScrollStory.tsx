@@ -5,10 +5,6 @@ import { useMediaQuery } from '../../lib/useMediaQuery';
 import { useScrollScene } from '../../lib/scroll/useScrollScene';
 import { stepScrollTarget } from '../../lib/scroll/scrollProgress';
 import { fillTemplate } from '../../lib/fillTemplate';
-import { DashboardView } from '../emulator/DashboardView';
-import { TransactionsView } from '../emulator/TransactionsView';
-import { GoalsView } from '../emulator/GoalsView';
-import { AnalyticsView } from '../emulator/AnalyticsView';
 import { PhoneFrame } from './PhoneFrame';
 import { ScrubMedia, type ScrubMediaHandle } from './ScrubMedia';
 import { SectionLabel } from './FeatureSection';
@@ -17,28 +13,20 @@ import { STORY_SCREENSHOTS, STORY_SCRUB, type StoryStepId } from './landingMedia
 
 /** Alto de la cabecera fija (h-20): el contenido de la escena se fija debajo. */
 const HEADER_OFFSET = 80;
-const noop = () => {};
 
-const STEPS: { id: StoryStepId; Screen: React.FC }[] = [
-  { id: 'movements', Screen: TransactionsView },
-  { id: 'safeToSpend', Screen: DashboardView },
-  { id: 'goals', Screen: () => <GoalsView onOpenNewModal={noop} /> },
-  { id: 'analytics', Screen: AnalyticsView },
-];
+const STEPS: { id: StoryStepId }[] = [{ id: 'movements' }, { id: 'safeToSpend' }, { id: 'goals' }, { id: 'analytics' }];
 
 const stepKey = (id: StoryStepId, field: 'label' | 'title' | 'body') => `landing.story.steps.${id}.${field}`;
 
-/** Pantalla de un paso: captura real si existe, si no la vista del emulador. */
-const StepPhone: React.FC<{ id: StoryStepId; Screen: React.FC; size?: 'sm' | 'md' }> = ({ id, Screen, size }) => {
+/** Pantalla de un paso: captura de la app real. */
+const StepPhone: React.FC<{ id: StoryStepId; size?: 'sm' | 'md' }> = ({ id, size }) => {
   const { t } = useI18n();
   return (
     <PhoneFrame
       size={size}
       screenshot={STORY_SCREENSHOTS[id]}
       label={fillTemplate(t('landing.story.screenLabel'), { title: t(stepKey(id, 'title')) })}
-    >
-      <Screen />
-    </PhoneFrame>
+    />
   );
 };
 
@@ -97,7 +85,7 @@ const StickyStory: React.FC = () => {
 
   const screens = (
     <div className="grid">
-      {STEPS.map(({ id, Screen }, i) => (
+      {STEPS.map(({ id }, i) => (
         <div
           key={id}
           aria-hidden={i !== active}
@@ -105,7 +93,7 @@ const StickyStory: React.FC = () => {
             i === active ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-[0.97] pointer-events-none'
           }`}
         >
-          <StepPhone id={id} Screen={Screen} />
+          <StepPhone id={id} />
         </div>
       ))}
     </div>
@@ -203,7 +191,7 @@ const StackedStory: React.FC = () => {
           <StoryHeading center />
         </Reveal>
         <ol className="mt-16 flex flex-col gap-24">
-          {STEPS.map(({ id, Screen }, i) => (
+          {STEPS.map(({ id }, i) => (
             <li key={id} className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
               <Reveal className={i % 2 === 1 ? 'lg:order-2' : ''}>
                 <p className="text-sm font-bold text-pacho-greenDark dark:text-pacho-green">
@@ -217,7 +205,7 @@ const StackedStory: React.FC = () => {
                 </p>
               </Reveal>
               <Parallax className={`flex justify-center ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
-                <StepPhone id={id} Screen={Screen} size="sm" />
+                <StepPhone id={id} size="sm" />
               </Parallax>
             </li>
           ))}

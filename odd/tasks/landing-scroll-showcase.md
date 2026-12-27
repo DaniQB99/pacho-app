@@ -12,7 +12,7 @@ Landing page profesional de Pacho que cambia al deslizar (estilo scroll-world), 
 
 ## Tasks
 
-- [ ] T1 (S3) capturas reales con Maestro es/en claro/oscuro, .webp enmarcadas en móvil — BLOQUEADA por: app ejecutable en emulador — ruta: public/ (capturas) — commit:
+- [x] T1 (S3) capturas reales es/en claro/oscuro, .webp enmarcadas en móvil (hechas con la web de la app a tamaño de móvil y datos inventados, sin Maestro) — ruta: public/screens/ — commit:
 - [ ] T2 (S1,S4,S5) landing por secciones con plantilla común estilo lukas (etiqueta, titular de beneficio, texto, una imagen, lados alternos), quitar cifras del hero y mover TechPortal fuera de la portada — ruta: src/ (landing) — commit:
 - [ ] T3 (S1,S2) motor de scroll ligero (JS puro, scrub de vídeo/frames, respeta prefers-reduced-motion, fallback a imagen) con huecos para vídeo — ruta: src/ (landing) — commit:
 - [ ] T4 (S2) generación de vídeos con scroll-world/Higgsfield — BLOQUEADA por: Monid CLI y Higgsfield CLI no instalados, necesitan cuentas, claves y créditos (~5-27 $) del usuario — ruta: public/ (vídeos) — commit:
