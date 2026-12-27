@@ -13,8 +13,7 @@ import { absoluteUrl } from '../config/site';
 /**
  * Portada por escenas: hero → «Cómo funciona» (escena fija que avanza con el
  * scroll) → demo en vivo → una idea por sección (lados alternos) →
- * privacidad → «Empieza hoy». La arquitectura técnica (TechPortal) ya no se
- * monta aquí.
+ * privacidad → «Empieza hoy».
  */
 export const HomePage: React.FC = () => {
   const { t } = useI18n();

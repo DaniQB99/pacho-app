@@ -62,11 +62,11 @@ export interface PoseImage {
   height: number;
 }
 
-/** Poses de Pacho (public/poses) que hacen de imagen provisional. */
+/** Poses de Pacho (public/pacho/poses) que hacen de imagen provisional. */
 export const POSES = {
-  ok: { src: '/poses/04_ok.png', width: 482, height: 768 },
-  companions: { src: '/poses/13_companero.png', width: 1000, height: 760 },
-  catching: { src: '/poses/12_recogiendo_dinero.png', width: 559, height: 768 },
-  smart: { src: '/poses/19_inteligente.png', width: 765, height: 776 },
-  guardian: { src: '/poses/18_guardian.png', width: 686, height: 899 },
+  ok: { src: '/pacho/poses/04_ok.png', width: 482, height: 768 },
+  companions: { src: '/pacho/poses/13_companero.png', width: 1000, height: 760 },
+  catching: { src: '/pacho/poses/12_recogiendo_dinero.png', width: 559, height: 768 },
+  smart: { src: '/pacho/poses/19_inteligente.png', width: 765, height: 776 },
+  guardian: { src: '/pacho/poses/18_guardian.png', width: 686, height: 899 },
 } satisfies Record<string, PoseImage>;

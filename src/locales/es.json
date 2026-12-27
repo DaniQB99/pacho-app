@@ -117,42 +117,6 @@
       "a6": "No vendemos tus datos ni los usamos para publicidad. Solo accedes a tus datos y a los que te comparten, las conexiones van cifradas y puedes descargar tus datos o eliminar tu cuenta desde Ajustes cuando quieras."
     }
   },
-  "audience": {
-    "badge": "Versatilidad total",
-    "title": "Diseñada para tu día a día, compartas con quien compartas",
-    "subtitle": "No es solo para parejas. Pacho se adapta a tu vida real con espacios y cuentas independientes para cada situación.",
-    "simulatedSpace": "Cuenta Compartida",
-    "registeredExpense": "Gasto compartido registrado",
-    "feature1": "Sin mezclar cuentas personales ni historial privado",
-    "feature2": "Registro directo de transacciones y gastos a medias",
-    "cases": {
-      "couples": {
-        "title": "Parejas",
-        "desc": "Convivencia en paz: alquiler, compras, cenas y metas de ahorro compartidas sin mezclar lo personal.",
-        "tag": "El clásico que salva relaciones"
-      },
-      "roommates": {
-        "title": "Compañeros de piso",
-        "desc": "Luz, internet, papel higiénico y limpieza. Todo registrado y saldado mes a mes con un toque.",
-        "tag": "Cero notas en la nevera"
-      },
-      "friends": {
-        "title": "Grupos de amigos",
-        "desc": "Barbacoas, festivales, viajes de fin de semana y regalos de cumple sin el caos de los grupos de WhatsApp.",
-        "tag": "Cada uno lo que le toca"
-      },
-      "siblings": {
-        "title": "Hermanos",
-        "desc": "El regalo de bodas de mamá, el veterinario del perro familiar o la suscripción compartida.",
-        "tag": "Cuentas transparentes en familia"
-      },
-      "family": {
-        "title": "Padres con hijos",
-        "desc": "Enseña educación financiera práctica asignando gastos escolares o pagas con zurrones visuales.",
-        "tag": "Educación financiera real"
-      }
-    }
-  },
   "emulator": {
     "badge": "Emulador Interactivo",
     "title": "Pruébala tú mismo ahora mismo",
@@ -241,34 +205,6 @@
     "btnCancel": "Cancelar",
     "quickSuccess": "¡Movimiento registrado con éxito!",
     "resetWarning": "💡 Los cambios se ejecutan en la memoria de tu navegador y se reinician al recargar."
-  },
-  "pachoGuide": {
-    "badge": "Tu compañero de viaje",
-    "title": "Conoce a Pacho, tu guía financiero",
-    "subtitle": "Un personaje entrañable con boina y zurrón que traduce números fríos en tranquilidad y buenos hábitos.",
-    "quote": "«Las cuentas claras y el chocolate espeso. Lleva tus finanzas a pachas sin líos.»",
-    "pillar1Title": "Zurrones Claros",
-    "pillar1Desc": "Separa tu dinero personal de lo compartido. Nadie ve en qué te gastas tus caprichos personales.",
-    "pillar2Title": "Liquid Glass & Micro-interacciones",
-    "pillar2Desc": "Una interfaz oscura, placentera y ágil que da gusto abrir cada día.",
-    "pillar3Title": "Pacho te avisa",
-    "pillar3Desc": "Mensajes didácticos y con humor cuando toca saldar deudas o cuando alcanzáis una meta de ahorro."
-  },
-  "techPortal": {
-    "badge": "Para Desarrolladores y Reclutadores",
-    "title": "Ingeniería detrás de Pacho",
-    "subtitle": "Construida con los más altos estándares de arquitectura limpia y rendimiento de última generación.",
-    "toggleOpen": "Ver detalles de ingeniería y arquitectura",
-    "toggleClose": "Ocultar especificaciones técnicas",
-    "card1Title": "React 19 & FSD Architecture",
-    "card1Desc": "Feature-Sliced Design con capas estrictas (app, pages, widgets, features, entities, shared) para modularidad y desacoplamiento extremo.",
-    "card2Title": "Vite & Performance Extrema",
-    "card2Desc": "Tiempos de carga sub-segundo, CSS Variables sin sobrecarga de runtime y animaciones a 60fps con Framer Motion.",
-    "card3Title": "Supabase Realtime & PostgreSQL",
-    "card3Desc": "Sincronización instantánea entre dispositivos con Row Level Security (RLS) estricto para privacidad total de cada usuario.",
-    "card4Title": "Multiplataforma Flutter Mobile",
-    "card4Desc": "Núcleo móvil nativo en Flutter (`mobile/`) que comparte la misma filosofía de zurrones y diseño que la PWA.",
-    "btnGithub": "Ver código en GitHub"
   },
   "pricing": {
     "badge": "Planes Flexibles",
