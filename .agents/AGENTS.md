@@ -31,7 +31,7 @@ src/
 ├── assets/          # Imágenes, logos, avatares e íconos de Pacho
 ├── components/
 │   ├── layout/      # Header (Nav, theme toggle, lang toggle), Footer
-│   ├── sections/    # Hero, AudienceTabs, EmulatorSection, PachoStories, TechPortal
+│   ├── sections/    # Hero
 │   ├── emulator/    # Mini-app espejo interactiva (Pantallas, Zurrón, AddExpense, Balances)
 │   └── ui/          # Botones, tarjetas glassmorphism, modales, badges
 ├── context/         # ThemeContext (light/dark), I18nContext, EmulatorStateContext
