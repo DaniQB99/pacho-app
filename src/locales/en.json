@@ -67,7 +67,7 @@
     "capture": {
       "label": "Automatic capture",
       "title": "Your phone payments log themselves",
-      "body": "With Shortcuts on iPhone or notifications on Android, each payment shows up as a draft. You decide whether to save it.",
+      "body": "On iPhone, with Shortcuts, your payments log themselves and Pacho asks you when in doubt. On Android, coming soon with the app.",
       "imageAlt": "Pacho catches banknotes with a butterfly net"
     },
     "guide": {
@@ -104,15 +104,15 @@
       "label": "FAQ",
       "title": "Before you start",
       "q1": "Is it free?",
-      "a1": "The essentials are free forever: unlimited shared pots, who-owes-who calculations and expense history. Pacho Pro advanced features are announced as coming soon.",
+      "a1": "Logging and sharing are free forever, including groups and automatic capture. Later on there will be an optional paid plan.",
       "q2": "Do I have to install it?",
-      "a2": "No. Pacho opens in your browser. If you like, you can also install it as a PWA and use it offline.",
+      "a2": "No. Pacho opens in your browser. You can also install it. Without a connection you can see what you last loaded and add expenses, which are sent when you are back online.",
       "q3": "Does it connect to my bank?",
-      "a3": "No. We never ask for your IBAN, your full card number or access to your bank. Phone payments can arrive as drafts via Shortcuts on iPhone or notifications on Android, and you decide whether to save them.",
+      "a3": "No. We never ask for your IBAN, your full card number or access to your bank. On iPhone, with Shortcuts, your phone payments log themselves and Pacho asks you when in doubt.",
       "q4": "How do I share expenses with my partner or flatmates?",
       "a4": "Invite your partner or create a shared group with friends and family. Each person only sees what is shared with them.",
       "q5": "Does it work on iPhone and Android?",
-      "a5": "Yes: it runs in your browser, and automatic capture works with Shortcuts on iPhone and notifications on Android.",
+      "a5": "Yes: it runs in your browser on both. Automatic capture works on iPhone with Shortcuts; on Android it is coming soon with the app.",
       "q6": "What happens to my data?",
       "a6": "We do not sell your data or use it for advertising. You only access your data and what others share with you, connections are encrypted, and you can download your data or delete your account from Settings whenever you want."
     }

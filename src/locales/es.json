@@ -67,7 +67,7 @@
     "capture": {
       "label": "Captura automática",
       "title": "Tus pagos con el móvil llegan solos",
-      "body": "Con Atajos en iPhone o las notificaciones en Android, cada pago aparece como borrador. Tú decides si lo guardas.",
+      "body": "En iPhone, con Atajos, tus pagos se apuntan solos y Pacho te pregunta si duda. En Android, próximamente con la app.",
       "imageAlt": "Pacho atrapa billetes con un cazamariposas"
     },
     "guide": {
@@ -104,15 +104,15 @@
       "label": "Preguntas frecuentes",
       "title": "Antes de empezar",
       "q1": "¿Es gratis?",
-      "a1": "Lo esencial es gratis para siempre: zurrones compartidos ilimitados, cálculo de quién debe a quién e historial de gastos. Las funciones avanzadas de Pacho Pro están anunciadas como próximamente.",
+      "a1": "Registrar y compartir es gratis para siempre, con grupos y captura automática. Más adelante habrá un plan de pago opcional.",
       "q2": "¿Tengo que instalarla?",
-      "a2": "No. Pacho se abre en tu navegador. Si quieres, también puedes instalarla como PWA y usarla offline.",
+      "a2": "No. Pacho se abre en tu navegador. También puedes instalarla. Sin conexión ves lo último que cargaste y apuntas gastos, que se envían al volver la red.",
       "q3": "¿Se conecta a mi banco?",
-      "a3": "No. Nunca te pedimos el IBAN, el número completo de tu tarjeta ni acceso a tu banco. Los pagos con el móvil pueden llegar como borrador con Atajos en iPhone o las notificaciones en Android, y tú decides si los guardas.",
+      "a3": "No. Nunca te pedimos el IBAN, el número completo de tu tarjeta ni acceso a tu banco. En iPhone, con Atajos, tus pagos con el móvil se apuntan solos y Pacho te pregunta si duda.",
       "q4": "¿Cómo comparto gastos con mi pareja o mi piso?",
       "a4": "Invita a tu pareja o crea un grupo a pachas con amigos y familia. Cada persona ve solo lo que se comparte con ella.",
       "q5": "¿Funciona en iPhone y Android?",
-      "a5": "Sí: se usa desde el navegador y la captura automática funciona con Atajos en iPhone y con las notificaciones en Android.",
+      "a5": "Sí: se usa desde el navegador en los dos. La captura automática funciona en iPhone con Atajos; en Android llegará próximamente con la app.",
       "q6": "¿Qué pasa con mis datos?",
       "a6": "No vendemos tus datos ni los usamos para publicidad. Solo accedes a tus datos y a los que te comparten, las conexiones van cifradas y puedes descargar tus datos o eliminar tu cuenta desde Ajustes cuando quieras."
     }
