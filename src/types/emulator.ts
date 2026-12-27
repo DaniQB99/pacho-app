@@ -4,28 +4,36 @@ export type EmulatorTab = 'home' | 'transactions' | 'goals' | 'analytics' | 'set
 
 export interface Account {
   id: string;
-  name: string;
+  /** Clave de traducción del nombre. */
+  nameKey: string;
   balance: number;
-  currency: string;
   color: string;
-  gradient: string;
-  icon: string;
   scope: AccountScope;
-  position: number;
-  cardIdentifier: string;
 }
 
 export type TransactionType = 'expense' | 'income' | 'transfer';
 
+/** Categoría de la app: su nombre es la clave `emulator.categories.{id}`. */
+export interface Category {
+  id: string;
+  emoji: string;
+  color: string;
+}
+
 export interface Transaction {
   id: string;
   accountId: string;
-  title: string;
+  /** Descripción que escribe la persona al añadirlo. */
+  title?: string;
+  /** Con signo: negativo si sale dinero de la cuenta. */
   amount: number;
   type: TransactionType;
-  category: string;
+  /** Id de la categoría; las transferencias no tienen. */
+  category?: string;
+  /** Día en formato AAAA-MM-DD. */
   date: string;
-  dayGroup?: string;
+  /** Añadido por la persona en la demo: su fecha se muestra como «Hoy». */
+  isNew?: boolean;
   paidBy: string;
   scope: AccountScope;
   isRecurring?: boolean;
@@ -33,63 +41,38 @@ export interface Transaction {
 
 export interface UpcomingPayment {
   id: string;
-  accountId: string;
-  title: string;
+  titleKey: string;
   amount: number;
+  /** Día en formato AAAA-MM-DD. */
   dueDate: string;
-  periodicity: string;
-  icon: string;
+  periodicityKey: string;
+  emoji: string;
 }
 
-export interface Goal {
+interface GoalBase {
   id: string;
-  title: string;
-  currentAmount: number;
+  nameKey: string;
+  emoji: string;
+  scope: AccountScope;
   targetAmount: number;
+}
+
+export interface SavingsGoal extends GoalBase {
+  kind: 'savings';
+  savedAmount: number;
   startDate: string;
   endDate: string;
-  tag: string;
-  scope: AccountScope;
+  onTrack: boolean;
 }
 
-export interface AnalyticsCategory {
-  name: string;
-  amount: number;
-  count: number;
-  color: string;
+/** Límite de gasto de una categoría: lo restante sale de los movimientos. */
+export interface BudgetGoal extends GoalBase {
+  kind: 'budget';
+  categoryId: string;
+  periodicityKey: string;
 }
 
-export interface AnalyticsData {
-  year: string;
-  netBalance: number;
-  totalIncome: number;
-  totalExpense: number;
-  categories: AnalyticsCategory[];
-}
-
-export interface Category {
-  id: string;
-  name: string;
-  icon: string;
-  color: string;
-}
-
-export interface SafeToSpend {
-  dailyAmount: number;
-  monthlyRemaining: number;
-  daysRemaining: number;
-  status: 'healthy' | 'caution' | 'critical';
-  subtitle: string;
-  badge: string;
-}
-
-export interface CoupleLink {
-  partnerName: string;
-  partnerAvatar: string;
-  syncCode: string;
-  linkedAt: string;
-  isLinked: boolean;
-}
+export type Goal = SavingsGoal | BudgetGoal;
 
 export interface MockDataState {
   currentUser: {
@@ -98,12 +81,14 @@ export interface MockDataState {
     email: string;
     avatar: string;
   };
-  couple: CoupleLink;
+  couple: {
+    partnerName: string;
+    partnerAvatar: string;
+  };
   accounts: Account[];
-  safeToSpend: SafeToSpend;
+  safeToSpend: { dailyAmount: number };
   categories: Category[];
   transactions: Transaction[];
   upcomingPayments: UpcomingPayment[];
   goals: Goal[];
-  analytics: AnalyticsData;
 }

@@ -1,313 +1,280 @@
-import React, { useState } from 'react';
-import { useEmulator } from '../../context/EmulatorContext';
-import { useI18n } from '../../context/I18nContext';
-import { TransactionType } from '../../types/emulator';
+import React, { useEffect, useRef, useState } from 'react';
 import {
-  X,
-  Wallet,
   ArrowDownCircle,
   ArrowLeftRight,
-  Landmark,
-  Tag,
-  Package,
+  ArrowUpCircle,
   Calendar,
-  RefreshCw,
+  Check,
   ChevronDown,
   ChevronRight,
-  Check
+  Delete,
+  RefreshCw,
+  Tag,
+  X,
+  type LucideIcon,
 } from 'lucide-react';
+import { DEMO_TODAY, useEmulator } from '../../context/EmulatorContext';
+import { useI18n } from '../../context/I18nContext';
+import { fillTemplate } from '../../lib/fillTemplate';
+import { formatDate, formatMoney } from '../../lib/localeFormat';
+import type { Account, TransactionType } from '../../types/emulator';
+import { categoryKey, tint } from './phoneParts';
+
+const TYPES: { id: TransactionType; icon: LucideIcon; labelKey: string; titleKey: string; ink: string; fill: string }[] = [
+  { id: 'expense', icon: ArrowDownCircle, labelKey: 'emulator.tabExpense', titleKey: 'emulator.newExpense', ink: 'var(--danger)', fill: 'var(--danger-fill)' },
+  { id: 'income', icon: ArrowUpCircle, labelKey: 'emulator.tabIncome', titleKey: 'emulator.newIncome', ink: 'var(--success)', fill: 'var(--success)' },
+  { id: 'transfer', icon: ArrowLeftRight, labelKey: 'emulator.tabTransfer', titleKey: 'emulator.newTransfer', ink: 'var(--transfer-text)', fill: 'var(--transfer)' },
+];
+
+const INCOME_CATEGORY = 'cat-income';
+const QUICK_CATEGORIES = 3;
+const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+const KEY = 'h-[51px] rounded-[12px] bg-pacho-phone-bgGlass flex items-center justify-center text-[24px] font-medium transition-colors active:bg-pacho-phone-glassFillPressed';
+
+/** Hasta 6 cifras y 2 decimales, con el separador del idioma. */
+const AMOUNT_PATTERN = /^\d{0,6}(?:[.,]\d{0,2})?$/;
 
 interface TransactionModalProps {
-  isOpen: boolean;
   onClose: () => void;
-  onSuccess: (msg: string) => void;
+  onSuccess: (message: string) => void;
 }
 
-export const TransactionModal: React.FC<TransactionModalProps> = ({
-  isOpen,
-  onClose,
-  onSuccess,
-}) => {
-  const { t } = useI18n();
+/** Hoja de nuevo movimiento, con el teclado de importes propio de la app. */
+export const TransactionModal: React.FC<TransactionModalProps> = ({ onClose, onSuccess }) => {
+  const { t, locale } = useI18n();
   const { data, activeAccount, addTransaction } = useEmulator();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const separator = locale === 'es' ? ',' : '.';
 
-  const [txType, setTxType] = useState<TransactionType>('expense');
-  const [amountStr, setAmountStr] = useState<string>('0');
-  const [description, setDescription] = useState<string>('');
-  const [sourceAccountId, setSourceAccountId] = useState<string>(activeAccount.id);
-  const [targetAccountId, setTargetAccountId] = useState<string>('acc-shared');
-  const [selectedCategory, setSelectedCategory] = useState<string>('Supermercado');
+  const [type, setType] = useState<TransactionType>('expense');
+  const [amount, setAmount] = useState('');
+  const [description, setDescription] = useState('');
+  const [accountId, setAccountId] = useState(activeAccount.id);
+  const [targetAccountId, setTargetAccountId] = useState(() => data.accounts.find(a => a.id !== activeAccount.id)?.id ?? '');
+  const [categoryId, setCategoryId] = useState(data.categories[0].id);
 
-  const availableCategories = ['Supermercado', 'Restaurantes', 'Transporte', 'Suscripciones', 'Hogar', 'Luz y Fibra'];
-  const handleCategoryCycle = () => {
-    const idx = availableCategories.indexOf(selectedCategory);
-    const next = availableCategories[(idx + 1) % availableCategories.length];
-    setSelectedCategory(next);
-  };
-
-  if (!isOpen) return null;
-
-  const currentAccount = data.accounts.find(a => a.id === sourceAccountId) || activeAccount;
-
-  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = e.target.value.replace(/[^0-9.,]/g, '');
-    setAmountStr(val || '0');
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const cleanNum = parseFloat(amountStr.replace(',', '.'));
-    if (isNaN(cleanNum) || cleanNum <= 0) return;
-
-    const categoryMapping: Record<string, string> = {
-      'Supermercado': 'cat-super',
-      'Restaurantes': 'cat-dine',
-      'Transporte': 'cat-transport',
-      'Suscripciones': 'cat-subs',
-      'Hogar': 'cat-home',
-      'Luz y Fibra': 'cat-bills',
+  useEffect(() => {
+    const opener = document.activeElement;
+    dialogRef.current?.focus({ preventScroll: true });
+    return () => {
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
     };
+  }, []);
 
-    addTransaction({
-      title: description || (txType === 'expense' ? selectedCategory : txType === 'income' ? 'Nómina / Ingreso' : 'Transferencia'),
-      amount: cleanNum,
-      type: txType,
-      accountId: sourceAccountId,
-      categoryId: txType === 'expense' ? (categoryMapping[selectedCategory] || 'cat-super') : 'cat-income',
-    });
+  const current = TYPES.find(item => item.id === type) ?? TYPES[0];
+  const expenseCategories = data.categories.filter(c => c.id !== INCOME_CATEGORY);
+  const category = data.categories.find(c => c.id === (type === 'income' ? INCOME_CATEGORY : categoryId)) ?? data.categories[0];
+  const quickCategories = type === 'expense' ? expenseCategories.filter(c => c.id !== categoryId).slice(0, QUICK_CATEGORIES) : [];
+  const value = Number(amount.replace(',', '.'));
+  const canSave = value > 0;
 
-    onClose();
-    onSuccess(t('emulator.quickSuccess'));
+  const typeAmount = (next: string) => {
+    if (AMOUNT_PATTERN.test(next)) setAmount(next.replace(/^0+(?=\d)/, '').replace(/^[.,]/, `0${separator}`));
   };
+
+  /** Pasa a la cuenta siguiente sin repetir la otra cuenta de la transferencia. */
+  const nextAccount = (from: string, exclude?: string) => {
+    const options = data.accounts.filter(a => a.id !== exclude);
+    return options[(options.findIndex(a => a.id === from) + 1) % options.length].id;
+  };
+
+  const nextCategory = () => {
+    const index = expenseCategories.findIndex(c => c.id === categoryId);
+    setCategoryId(expenseCategories[(index + 1) % expenseCategories.length].id);
+  };
+
+  const save = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!canSave) return;
+    addTransaction({
+      title: description.trim() || undefined,
+      amount: value,
+      type,
+      accountId,
+      targetAccountId: type === 'transfer' ? targetAccountId : undefined,
+      categoryId: type === 'transfer' ? undefined : category.id,
+    });
+    onSuccess(t('emulator.quickSuccess'));
+    onClose();
+  };
+
+  const isTransfer = type === 'transfer';
 
   return (
-    <div className="modal-overlay absolute inset-0 z-50 flex flex-col justify-end animate-in fade-in duration-200">
-      {/* Hoja inferior de la app (.bs-sheet) con su asa (.bs-handle) */}
-      <div className="bs-sheet w-full max-h-[92%] px-5 pb-5 flex flex-col overflow-y-auto no-scrollbar">
-        <div className="flex justify-center pt-2.5 pb-1.5 mb-1.5 shrink-0">
-          <div className="w-[38px] h-1 rounded-sm bg-pacho-phone-borderHover" />
-        </div>
-
-        {/* Cabecera del Modal */}
-        <div className="flex items-center justify-between mb-3 relative">
-          <button
-            type="button"
-            onClick={onClose}
-            className="w-7 h-7 rounded-full bg-pacho-phone-bgGlass border border-pacho-phone-border flex items-center justify-center text-pacho-phone-textSecondary hover:text-pacho-phone-textPrimary hover:bg-pacho-phone-bgGlassHover transition-colors"
-          >
-            <X className="w-4 h-4" />
-          </button>
-          <h2 className="text-base font-bold text-pacho-phone-textPrimary text-center flex-1 pr-7">
-            {txType === 'expense' && t('emulator.newExpense')}
-            {txType === 'income' && t('emulator.newIncome')}
-            {txType === 'transfer' && t('emulator.newTransfer')}
-          </h2>
-        </div>
-
-        {/* 1. Selector de Tipo (Gasto, Ingreso, Transfer.) */}
-        {/* Selector segmentado de la app (.segmented-control): pista, píldora elegida y texto de acento */}
-        <div className="grid grid-cols-3 p-1 mb-2 rounded-2xl border border-pacho-phone-border bg-pacho-phone-segmentedTrackBg">
-          {/* Gasto */}
-          <button
-            type="button"
-            onClick={() => setTxType('expense')}
-            className={`py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors ${
-              txType === 'expense'
-                ? 'segmented-pill text-pacho-phone-accent'
-                : 'text-pacho-phone-textSecondary'
-            }`}
-          >
-            <Wallet className="w-3.5 h-3.5" />
-            <span>{t('emulator.tabExpense')}</span>
-          </button>
-
-          {/* Ingreso */}
-          <button
-            type="button"
-            onClick={() => setTxType('income')}
-            className={`py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors ${
-              txType === 'income'
-                ? 'segmented-pill text-pacho-phone-accent'
-                : 'text-pacho-phone-textSecondary'
-            }`}
-          >
-            <ArrowDownCircle className="w-3.5 h-3.5" />
-            <span>{t('emulator.tabIncome')}</span>
-          </button>
-
-          {/* Transfer */}
-          <button
-            type="button"
-            onClick={() => setTxType('transfer')}
-            className={`py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors ${
-              txType === 'transfer'
-                ? 'segmented-pill text-pacho-phone-accent'
-                : 'text-pacho-phone-textSecondary'
-            }`}
-          >
-            <ArrowLeftRight className="w-3.5 h-3.5" />
-            <span>{t('emulator.tabTransfer')}</span>
-          </button>
-        </div>
-
-        {/* 2. Gran Monto Central Interactivo */}
-        <div className="py-2 flex flex-col items-center justify-center relative">
-          <div className="flex items-baseline justify-center gap-1 text-center">
-            <input
-              type="text"
-              value={amountStr === '0' ? '' : amountStr}
-              placeholder="0"
-              onChange={handleAmountChange}
-              autoFocus
-              className="text-5xl font-black text-pacho-phone-textPrimary bg-transparent text-right w-44 focus:outline-none placeholder-pacho-phone-textPrimary tracking-tight"
-            />
-            <span className="text-4xl font-black text-pacho-phone-textPrimary">€</span>
-          </div>
-        </div>
-
-        {/* 3. Formulario de Campos */}
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3 mt-1">
-          {/* CUENTA o CUENTA ORIGEN */}
-          <div>
-            <span className="text-[11px] font-semibold text-pacho-phone-textSecondary uppercase tracking-[0.06em] block mb-1">
-              {txType === 'transfer' ? t('emulator.accountSource') : 'CUENTA'}
-            </span>
-            <div
-              onClick={() => {
-                const nextIdx = (data.accounts.findIndex(a => a.id === sourceAccountId) + 1) % data.accounts.length;
-                setSourceAccountId(data.accounts[nextIdx].id);
-              }}
-              className="p-3 ui-field rounded-[14px] flex items-center justify-between cursor-pointer transition-colors"
+    <div className="modal-overlay absolute inset-0 z-50 flex flex-col justify-end">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t(current.titleKey)}
+        tabIndex={-1}
+        onKeyDown={e => e.key === 'Escape' && onClose()}
+        className="bs-sheet h-[calc(100%-51px)] focus:outline-none"
+      >
+        <form onSubmit={save} className="h-full flex flex-col">
+          {/* Cerrar y tipo de movimiento */}
+          <div className="flex items-center gap-1 px-4 pt-2.5">
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={t('emulator.close')}
+              className="w-11 h-11 shrink-0 flex items-center justify-center text-pacho-phone-textTertiary"
             >
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-pacho-phone-glassFill border border-pacho-phone-border flex items-center justify-center text-pacho-phone-textPrimary shrink-0">
-                  <Landmark className="w-4 h-4 text-pacho-phone-textSecondary" />
-                </div>
-                <div className="text-left">
-                  <span className="text-xs font-bold text-pacho-phone-textPrimary block">
-                    {currentAccount.name}
-                  </span>
-                  <span className="text-[10px] text-pacho-phone-textSecondary block mt-0.5">
-                    Balance: {currentAccount.balance.toFixed(2)} €
-                  </span>
-                </div>
-              </div>
-              <ChevronDown className="w-4 h-4 text-pacho-phone-textSecondary" />
+              <X size={20} />
+            </button>
+            <div className="flex-1 flex gap-1.5">
+              {TYPES.map(({ id, icon: Icon, labelKey, ink, fill }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={type === id}
+                  onClick={() => setType(id)}
+                  className={`flex-auto h-[34px] px-1.5 rounded-[20px] border flex items-center justify-center gap-1.5 text-[13.1px] ${
+                    type === id ? 'font-semibold' : 'font-medium border-transparent bg-[color:var(--field-card-bg)] text-pacho-phone-textSecondary'
+                  }`}
+                  style={type === id ? { color: ink, backgroundColor: tint(fill, 14), borderColor: tint(fill, 40) } : undefined}
+                >
+                  <Icon size={15} aria-hidden="true" />
+                  {t(labelKey)}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* CUENTA DESTINO (Solo en Transferencia) */}
-          {txType === 'transfer' && (
-            <div>
-              <span className="text-[11px] font-semibold text-pacho-phone-textSecondary uppercase tracking-[0.06em] block mb-1">
-                {t('emulator.accountTarget')}
-              </span>
-              <div
-                onClick={() => setTargetAccountId(targetAccountId === 'acc-shared' ? 'acc-savings' : 'acc-shared')}
-                className="p-3 ui-field rounded-[14px] flex items-center justify-between cursor-pointer"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-pacho-phone-glassFill border border-pacho-phone-border flex items-center justify-center text-pacho-phone-textPrimary shrink-0">
-                    <Landmark className="w-4 h-4 text-pacho-phone-info" />
-                  </div>
-                  <div className="text-left">
-                    <span className="text-xs font-bold text-pacho-phone-textPrimary block">
-                      {targetAccountId === 'acc-shared' ? 'Cuenta Compartida' : 'Ahorro Vacaciones'}
-                    </span>
-                    <span className="text-[10px] text-pacho-phone-textSecondary block mt-0.5">
-                      Balance: {targetAccountId === 'acc-shared' ? '1840,50 €' : '620,00 €'}
-                    </span>
-                  </div>
-                </div>
-                <ChevronDown className="w-4 h-4 text-pacho-phone-textSecondary" />
-              </div>
-            </div>
-          )}
+          {/* Importe: se escribe con el teclado de la hoja o con el del ordenador */}
+          <label className="flex-1 min-h-0 flex items-center justify-center gap-2">
+            <span className="sr-only">{t('emulator.amountLabel')}</span>
+            <input
+              inputMode="none"
+              autoComplete="off"
+              value={amount}
+              onChange={e => typeAmount(e.target.value)}
+              placeholder="0"
+              style={{ width: `${Math.max(1, amount.length) * 0.64}em` }}
+              className="bg-transparent text-right text-[57px] leading-none font-bold tracking-[-1px] text-pacho-phone-textPrimary placeholder:text-pacho-phone-textSecondary focus:outline-none"
+            />
+            <span className="text-[33.8px] font-semibold text-pacho-phone-textSecondary" aria-hidden="true">€</span>
+          </label>
 
-          {/* DESCRIPCIÓN */}
-          <div>
-            <span className="text-[11px] font-semibold text-pacho-phone-textSecondary uppercase tracking-[0.06em] block mb-1">
-              {t('emulator.descriptionLabel')}
-            </span>
-            <div className="px-3.5 py-3 ui-field rounded-[14px] flex items-center gap-2.5">
-              <Tag className="w-4 h-4 text-pacho-phone-textTertiary shrink-0" />
+          <div className="flex flex-col gap-3 px-4 pb-3">
+            <AccountField
+              label={t(isTransfer ? 'emulator.accountSource' : 'emulator.account')}
+              account={data.accounts.find(a => a.id === accountId) ?? activeAccount}
+              onClick={() => setAccountId(nextAccount(accountId, isTransfer ? targetAccountId : undefined))}
+            />
+            {isTransfer && (
+              <AccountField
+                label={t('emulator.accountTarget')}
+                account={data.accounts.find(a => a.id === targetAccountId) ?? activeAccount}
+                onClick={() => setTargetAccountId(nextAccount(targetAccountId, accountId))}
+              />
+            )}
+
+            <label className="field-card h-[46px] px-3.5 flex items-center gap-3">
+              <Tag size={17} className="shrink-0" aria-hidden="true" />
+              <span className="sr-only">{t('emulator.descriptionLabel')}</span>
               <input
-                type="text"
-                placeholder={t('emulator.descriptionPlaceholder')}
                 value={description}
                 onChange={e => setDescription(e.target.value)}
-                className="bg-transparent text-xs text-pacho-phone-textPrimary placeholder-pacho-phone-textTertiary w-full focus:outline-none"
+                placeholder={t('emulator.descriptionPlaceholder')}
+                maxLength={40}
+                className="flex-1 min-w-0 bg-transparent text-[14.7px] text-pacho-phone-textPrimary placeholder:text-pacho-phone-textTertiary focus:outline-none"
               />
-            </div>
-          </div>
+            </label>
 
-          {/* CATEGORÍA (Para Gasto e Ingreso) */}
-          {txType !== 'transfer' && (
-            <div>
-              <span className="text-[11px] font-semibold text-pacho-phone-textSecondary uppercase tracking-[0.06em] block mb-1">
-                {t('emulator.categoryLabel')}
+            {!isTransfer && (
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={nextCategory}
+                  disabled={type === 'income'}
+                  aria-label={`${t('emulator.categoryLabel')}: ${t(categoryKey(category.id))}`}
+                  className="field-card flex-1 min-w-0 h-[46px] px-2.5 flex items-center gap-2 text-[14.7px] font-medium"
+                >
+                  <span className="text-[20px]" aria-hidden="true">{category.emoji}</span>
+                  <span className="flex-1 truncate text-left">{t(categoryKey(category.id))}</span>
+                  {type === 'expense' && <ChevronDown size={16} className="text-pacho-phone-textTertiary" aria-hidden="true" />}
+                </button>
+                {quickCategories.map(quick => (
+                  <button
+                    key={quick.id}
+                    type="button"
+                    onClick={() => setCategoryId(quick.id)}
+                    aria-label={t(categoryKey(quick.id))}
+                    className="field-card w-11 h-[46px] shrink-0 text-[20px]"
+                  >
+                    {quick.emoji}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Fecha y repetición: fijas en la demo */}
+            <div className="grid grid-cols-2 gap-2 text-[14px]">
+              <span className="field-card h-[46px] px-3.5 flex items-center gap-2">
+                <Calendar size={17} aria-hidden="true" />
+                <span className="flex-1">{formatDate(locale, DEMO_TODAY, 'weekdayShort')}</span>
+                <ChevronRight size={15} aria-hidden="true" />
               </span>
-              <div
-                onClick={handleCategoryCycle}
-                className="p-3 ui-field rounded-[14px] flex items-center justify-between cursor-pointer transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-pacho-phone-warningBg text-pacho-phone-warning flex items-center justify-center shrink-0">
-                    <Package className="w-4 h-4" />
-                  </div>
-                  <span className="text-xs font-bold text-pacho-phone-textPrimary">
-                    {selectedCategory}
-                  </span>
-                </div>
-                <ChevronDown className="w-4 h-4 text-pacho-phone-textSecondary" />
-              </div>
-            </div>
-          )}
-
-          {/* FECHA: Doble Fila (Lun, 26 oct / Nunca) */}
-          <div>
-            <span className="text-[11px] font-semibold text-pacho-phone-textSecondary uppercase tracking-[0.06em] block mb-1">
-              {t('emulator.dateLabel')}
-            </span>
-            <div className="grid grid-cols-2 gap-2">
-              <div className="p-3 ui-field rounded-[14px] flex items-center justify-between text-xs text-pacho-phone-textPrimary font-medium">
-                <div className="flex items-center gap-2">
-                  <Calendar className="w-3.5 h-3.5 text-pacho-phone-textSecondary" />
-                  <span>Lun, 26 oct</span>
-                </div>
-                <ChevronRight className="w-3.5 h-3.5 text-pacho-phone-textTertiary" />
-              </div>
-
-              <div className="p-3 ui-field rounded-[14px] flex items-center justify-between text-xs text-pacho-phone-textPrimary font-medium">
-                <div className="flex items-center gap-2">
-                  <RefreshCw className="w-3.5 h-3.5 text-pacho-phone-textSecondary" />
-                  <span>{t('emulator.frequencyNever')}</span>
-                </div>
-                <ChevronRight className="w-3.5 h-3.5 text-pacho-phone-textTertiary" />
-              </div>
+              <span className="field-card h-[46px] px-3.5 flex items-center gap-2">
+                <RefreshCw size={15} aria-hidden="true" />
+                <span className="flex-1">{t('emulator.frequencyNever')}</span>
+                <ChevronRight size={15} aria-hidden="true" />
+              </span>
             </div>
           </div>
 
-          {/* Botón Guardar / Realizar */}
-          <button
-            type="submit"
-            className={`w-full py-3.5 rounded-[14px] font-bold text-sm text-pacho-phone-onAccent flex items-center justify-center gap-2 transition-all active:brightness-[0.92] mt-2 ${
-              txType === 'expense'
-                ? 'bg-pacho-phone-danger'
-                : txType === 'income'
-                ? 'bg-pacho-phone-success'
-                : 'bg-pacho-phone-info'
-            }`}
-          >
-            <Check className="w-4 h-4 stroke-[3]" />
-            <span>
-              {txType === 'expense' && t('emulator.saveExpense')}
-              {txType === 'income' && t('emulator.saveIncome')}
-              {txType === 'transfer' && t('emulator.executeTransfer')}
-            </span>
-          </button>
+          {/* Teclado (.ui-keypad) */}
+          <div className="grid grid-cols-6 gap-2.5 px-4 pt-2.5 pb-5 border-t border-pacho-phone-border">
+            {DIGITS.map(digit => (
+              <button key={digit} type="button" onClick={() => typeAmount(amount + digit)} className={`${KEY} col-span-2`}>
+                {digit}
+              </button>
+            ))}
+            <button type="button" onClick={() => typeAmount(amount + separator)} className={`${KEY} col-span-2`}>
+              {separator}
+            </button>
+            <button type="button" onClick={() => typeAmount(`${amount}0`)} className={`${KEY} col-span-2`}>
+              0
+            </button>
+            <button type="button" onClick={() => setAmount(amount.slice(0, -1))} aria-label={t('emulator.deleteDigit')} className={KEY}>
+              <Delete size={22} />
+            </button>
+            <button
+              type="submit"
+              disabled={!canSave}
+              aria-label={t('emulator.btnSave')}
+              className="h-[51px] rounded-[12px] flex items-center justify-center text-white transition-opacity disabled:cursor-not-allowed"
+              style={{ backgroundColor: current.fill }}
+            >
+              <Check size={26} strokeWidth={2.5} />
+            </button>
+          </div>
         </form>
       </div>
     </div>
+  );
+};
+
+const AccountField: React.FC<{ label: string; account: Account; onClick: () => void }> = ({ label, account, onClick }) => {
+  const { t, locale } = useI18n();
+  return (
+    <button type="button" onClick={onClick} className="field-card h-[61px] px-3.5 flex items-center gap-3 text-left">
+      <span
+        className="w-9 h-9 shrink-0 rounded-[10px] border border-[color:var(--field-card-border)] flex items-center justify-center text-[19.2px]"
+        style={{ backgroundColor: tint(account.color, 14.5) }}
+        aria-hidden="true"
+      >
+        💳
+      </span>
+      <span className="flex-1 min-w-0">
+        <span className="sr-only">{label}: </span>
+        <span className="block text-[14.7px] leading-[24px] font-semibold">{t(account.nameKey)}</span>
+        <span className="block text-[12px] leading-[19px] text-pacho-phone-textSecondary">
+          {fillTemplate(t('emulator.accountBalance'), { amount: formatMoney(locale, account.balance) })}
+        </span>
+      </span>
+      <ChevronDown size={18} aria-hidden="true" />
+    </button>
   );
 };

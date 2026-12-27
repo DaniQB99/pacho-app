@@ -93,8 +93,8 @@ html:not(.dark) .pacho-card,
 
 /* ==========================================================================
    Móvil de la demo: la interfaz de la app de Pacho TAL CUAL.
-   Variables copiadas literalmente de pacho/src/styles/base/01-variables.css
-   ([SEC-01]; copia de referencia en odd/ref-pacho/styles/base/01-variables.css):
+   Variables copiadas literalmente de pacho/src/app/styles/base/01-variables.css
+   y pacho/src/app/tokens.css (diciembre de 2026):
    :root = tema oscuro, [data-theme="light"] = tema claro. Mismos nombres que en
    la app, acotados a .pacho-phone para no pisar las variables de la web.
    No edites los valores aquí: se cambian en la app y se vuelven a copiar.
@@ -110,18 +110,18 @@ html:not(.dark) .pacho-card,
 
   /* Capas de fondo (Obsidiana profunda y Liquid Glass) */
   --bg-primary: #080B0A;
-  --bg-secondary: #0F1312;
-  --bg-tertiary: #171C1A;
-  --bg-card: rgba(18, 23, 21, 0.78);
-  --bg-card-hover: rgba(28, 34, 31, 0.86);
-  --bg-glass: rgba(255, 255, 255, 0.04);
-  --bg-glass-hover: rgba(255, 255, 255, 0.08);
-  --bg-input: rgba(255, 255, 255, 0.06);
+  --bg-secondary: #0E1F18;
+  --bg-tertiary: #1B382C;
+  --bg-card: #142C22;
+  --bg-card-hover: #1B382C;
+  --bg-glass: rgba(120, 255, 200, 0.07);
+  --bg-glass-hover: rgba(120, 255, 200, 0.10);
+  --bg-input: rgba(120, 255, 200, 0.07);
 
   /* Texto */
   --text-primary: #f1f3f9;
-  --text-secondary: #9ca3af;
-  --text-tertiary: #6b7280;
+  --text-secondary: #c2d2ca;
+  --text-tertiary: #a9bcb2;
   --text-accent: #00DF89;
 
   /* Acentos de interfaz (Sincronizados con Verde Esmeralda Pacho) */
@@ -141,8 +141,8 @@ html:not(.dark) .pacho-card,
   --segmented-pill-highlight: rgba(255, 255, 255, 0.08);
   --segmented-pill-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   /* Bottom Nav (tab bar estilo iOS 26): cristal gris neutro y burbuja activa más oscura */
-  --nav-glass-bg: color-mix(in srgb, #2C2C2E 72%, transparent);
-  --nav-glass-border: rgba(255, 255, 255, 0.10);
+  --nav-glass-bg: color-mix(in srgb, #1F3D31 85%, transparent);
+  --nav-glass-border: rgba(0, 223, 137, 0.18);
   --nav-glass-highlight: rgba(255, 255, 255, 0.08);
   --nav-glass-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
   --nav-bubble-bg: rgba(0, 0, 0, 0.38);
@@ -158,21 +158,25 @@ html:not(.dark) .pacho-card,
   --bottom-nav-height: 80px; /* Reserva inferior para no tapar contenido: alto máx. de la barra (64px) + margen (16px) */
 
   /* Colores semánticos */
-  --success: #10b981;
+  --success: #2fd39a;
   --success-bg: rgba(16, 185, 129, 0.12);
   --warning: #f59e0b;
   --warning-bg: rgba(245, 158, 11, 0.12);
-  --danger: #ef4444;
+  --danger: #fb8c8c;
+  --danger-fill: #ef4444;
+  --transfer: #6366f1;
+  --transfer-text: #a5b4fc;
+  --on-flow: #ffffff;
   --danger-bg: rgba(239, 68, 68, 0.12);
-  --info: #3b82f6;
+  --info: #60a5fa;
   --info-bg: rgba(59, 130, 246, 0.12);
   /* Naranja propio de los pagos de deudas de A pachas */
-  --settlement: #f97316;
+  --settlement: #fb923c;
   --settlement-bg: rgba(249, 115, 22, 0.14);
 
   /* Bordes */
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.15);
+  --border: rgba(0, 223, 137, 0.18);
+  --border-hover: rgba(0, 223, 137, 0.45);
   --border-accent: rgba(0, 223, 137, 0.3);
 
   /* Sombras */
@@ -218,14 +222,14 @@ html:not(.dark) .pacho-card,
   --glass-filter-strong: blur(var(--blur-xl)) saturate(var(--glass-saturate));
 
   /* Cristal liquido (oscuro): los --nav-glass-* de arriba tienen los mismos valores */
-  --glass-bg: color-mix(in srgb, #2C2C2E 72%, transparent);
-  --glass-bg-strong: color-mix(in srgb, #1C1C1E 88%, transparent);
-  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-bg: color-mix(in srgb, #1F3D31 85%, transparent);
+  --glass-bg-strong: color-mix(in srgb, #0F211A 95%, transparent);
+  --glass-border: rgba(0, 223, 137, 0.18);
   --glass-highlight: rgba(255, 255, 255, 0.08);
   --glass-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
-  --glass-fill: rgba(255, 255, 255, 0.05);
-  --glass-fill-hover: rgba(255, 255, 255, 0.08);
-  --glass-fill-pressed: rgba(255, 255, 255, 0.11);
+  --glass-fill: rgba(120, 255, 200, 0.07);
+  --glass-fill-hover: rgba(120, 255, 200, 0.10);
+  --glass-fill-pressed: rgba(120, 255, 200, 0.13);
   /* Atajos de forma: el borde de cristal y el anillo de foco (valen en claro y oscuro; ambos temas viven en <html>) */
   --glass-edge: 1px solid var(--glass-border);
   --focus-ring: 2px solid var(--accent-primary);
@@ -263,13 +267,18 @@ html:not(.dark) .pacho-card,
      desde design-tokens/tokens.json › atmosphere.dark (glow, baseTint, surfaceTint, edge) */
   --app-glow: 3%;
   --app-base-tint: 0%;
-  --brand-tint: 3%;
-  --edge-brand-pct: 18%;
+  --brand-tint: 0%;
+  --edge-brand-pct: 30%;
 
   /* Marco del dispositivo (bisel): propio de la web, no es interfaz de la app */
   --phone-bezel: #222a26;
 
   /* Fondo de la pantalla: el mismo de .app-layout en la app (04-contenedores.css) */
+  /* Tarjetas de campo de la hoja de movimiento (.tx-field-card) */
+  --field-card-bg: rgba(255, 255, 255, 0.04);
+  --field-card-border: rgba(255, 255, 255, 0.08);
+
+  font-family: 'Inter', system-ui, sans-serif;
   background: var(--app-bg);
   color: var(--text-primary);
 }
@@ -295,6 +304,12 @@ html:not(.dark) .pacho-phone {
   --text-secondary: #475569;
   --text-tertiary: #64748b;
   --text-accent: #00A865;
+  --success: #10b981;
+  --danger: #ef4444;
+  --info: #3b82f6;
+  --transfer-text: #6366f1;
+  --field-card-bg: rgba(0, 0, 0, 0.03);
+  --field-card-border: rgba(0, 0, 0, 0.08);
   --settlement: #d9480f;
   --settlement-bg: rgba(217, 72, 15, 0.12);
   --accent-primary: #00A865;
@@ -361,7 +376,6 @@ html:not(.dark) .pacho-phone {
   --bank-card-ink: #ffffff;
   position: relative;
   width: 100%;
-  /* Sin aspect-ratio 1.586/1 de la app: en una pantalla de 324 px recortaría el contenido */
   overflow: hidden;
   box-sizing: border-box;
   color: var(--bank-card-ink);
@@ -458,7 +472,7 @@ html:not(.dark) .pacho-phone {
   color: var(--bc-personal);
 }
 
-/* Píldora «Puedes gastar hoy» en estado positivo ([SEC-08] features/08-estadisticas.css) */
+/* Píldora «Puedes gastar hoy» ([SEC-08] features/08-estadisticas.css) */
 .pacho-phone .safe-spend-pill-card {
   --pill-ink: #000000;
   --pill-shine: #ffffff;
@@ -467,14 +481,21 @@ html:not(.dark) .pacho-phone {
   border-radius: 20px;
 }
 
+.pacho-phone .safe-spend-pill-card.negative {
+  --pill-tone: var(--danger);
+}
+
 .pacho-phone .safe-spend-pill-card.positive {
   --pill-tone: var(--success);
+}
+
+.pacho-phone .safe-spend-pill-card {
   background: color-mix(in srgb, var(--pill-tone) 6%, transparent);
   border: 1px solid color-mix(in srgb, var(--pill-tone) 32%, transparent);
   box-shadow: var(--pill-shadow);
 }
 
-.pacho-phone .safe-spend-pill-card.positive :is(.safe-spend-pill-title, .safe-spend-pill-badge) {
+.pacho-phone .safe-spend-pill-card :is(.safe-spend-pill-title, .safe-spend-pill-badge) {
   color: var(--pill-tone);
 }
 
@@ -485,7 +506,7 @@ html:not(.dark) .pacho-phone {
 /* Aviso de éxito ([SEC-21] ui/21-carga-toast.css, .auth-toast-success) */
 .pacho-phone .auth-toast-success {
   --toast-ok-border: rgba(16, 185, 129, 0.25);
-  background: var(--success-bg);
+  background: linear-gradient(var(--success-bg), var(--success-bg)), var(--bg-secondary);
   border: 1px solid var(--toast-ok-border);
   color: var(--success);
 }
@@ -540,7 +561,7 @@ html:not(.dark) .pacho-phone .modal-overlay {
   -webkit-backdrop-filter: var(--glass-filter);
 }
 
-/* Campo y selectores de cristal ([SEC-33] .ui-field y [SEC-11] .goal-segmented-btn) */
+/* Campo de cristal ([SEC-33] .ui-field) */
 .pacho-phone .ui-field {
   border: var(--glass-edge);
   background: var(--glass-fill);
@@ -548,21 +569,11 @@ html:not(.dark) .pacho-phone .modal-overlay {
   color: var(--text-primary);
 }
 
-.pacho-phone .goal-segmented-btn {
-  border: var(--glass-edge);
-  background: var(--glass-fill);
-  color: var(--text-secondary);
-}
-
-.pacho-phone .goal-segmented-btn:hover {
-  background: var(--glass-fill-hover);
-  color: var(--text-primary);
-}
-
-.pacho-phone .goal-segmented-btn.is-active {
-  border-color: var(--accent-primary);
-  color: var(--text-primary);
-  background: var(--glass-fill-hover);
+/* Campo de la hoja de movimiento (.tx-field-card) */
+.pacho-phone .field-card {
+  border: 1px solid var(--field-card-border);
+  border-radius: 16px;
+  background: var(--field-card-bg);
 }
 
 /* Píldora elegida del selector segmentado ([SEC-26] .tx-scope-container .toggle-item.active
@@ -572,4 +583,26 @@ html:not(.dark) .pacho-phone .modal-overlay {
   box-shadow:
     var(--segmented-pill-shadow),
     inset 0 1px 0 var(--edge-brand);
+}
+
+/* La demo se dibuja al ancho real de un móvil (390 px), con las medidas de la
+   app tal cual, y se reduce entera hasta caber en el marco. */
+.phone-demo {
+  --phone-scale: 0.8308;
+  width: 340px;
+  height: 690px;
+}
+
+.phone-demo__screen {
+  width: 390px;
+  height: calc(674px / var(--phone-scale));
+  transform: scale(var(--phone-scale));
+  transform-origin: top left;
+}
+
+@media (max-width: 371px) {
+  .phone-demo {
+    --phone-scale: 0.6975;
+    width: 288px;
+  }
 }
