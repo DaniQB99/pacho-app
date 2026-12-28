@@ -101,24 +101,6 @@ export const FaqSection: React.FC = () => {
   );
 };
 
-/** Barra fija inferior en móvil con CTA a la app; el hueco lo compensa HomePage. */
-export const MobileStickyCta: React.FC = () => {
-  const { t } = useI18n();
-  return (
-    <div className="fixed inset-x-0 bottom-0 z-40 sm:hidden px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 bg-gradient-to-t from-[#f8fafc] via-[#f8fafc]/95 to-transparent dark:from-[#080b0a] dark:via-[#080b0a]/95">
-      <a
-        href={APP_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="min-h-12 w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-pacho-green hover:bg-pacho-greenBright text-black font-extrabold shadow-xl shadow-pacho-green/25 transition-colors"
-      >
-        <span>{t('landing.sectionCta')}</span>
-        <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
-      </a>
-    </div>
-  );
-};
-
 /** Privacidad en 4 puntos, sacados de src/content/legal/privacy-policy.es.md. */
 export const PrivacySection: React.FC = () => {
   const { t } = useI18n();

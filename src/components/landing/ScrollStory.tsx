@@ -19,7 +19,7 @@ const STEPS: { id: StoryStepId }[] = [{ id: 'movements' }, { id: 'safeToSpend' }
 const stepKey = (id: StoryStepId, field: 'label' | 'title' | 'body') => `landing.story.steps.${id}.${field}`;
 
 /** Pantalla de un paso: captura de la app real. */
-const StepPhone: React.FC<{ id: StoryStepId; size?: 'sm' | 'md' }> = ({ id, size }) => {
+const StepPhone: React.FC<{ id: StoryStepId; size?: 'sm' | 'fit' }> = ({ id, size }) => {
   const { t } = useI18n();
   return (
     <PhoneFrame
@@ -32,12 +32,12 @@ const StepPhone: React.FC<{ id: StoryStepId; size?: 'sm' | 'md' }> = ({ id, size
 
 /**
  * «Cómo funciona» como escena fija: el texto y la pantalla del móvil avanzan
- * con el scroll y retroceden al subir. En móvil o con menos movimiento se
- * muestra como secciones normales una tras otra (mismo contenido).
+ * con el scroll y retroceden al subir. En móvil y tablet, en ventanas muy bajas
+ * o con menos movimiento se muestra como secciones normales una tras otra (mismo contenido).
  */
 export const ScrollStory: React.FC = () => {
   const reduced = usePrefersReducedMotion();
-  const isDesktop = useMediaQuery('(min-width: 1024px)');
+  const isDesktop = useMediaQuery('(min-width: 1024px) and (min-height: 560px)');
   return reduced || !isDesktop ? <StackedStory /> : <StickyStory />;
 };
 
@@ -93,7 +93,7 @@ const StickyStory: React.FC = () => {
             i === active ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-[0.97] pointer-events-none'
           }`}
         >
-          <StepPhone id={id} />
+          <StepPhone id={id} size="fit" />
         </div>
       ))}
     </div>
@@ -192,8 +192,8 @@ const StackedStory: React.FC = () => {
         </Reveal>
         <ol className="mt-16 flex flex-col gap-24">
           {STEPS.map(({ id }, i) => (
-            <li key={id} className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
-              <Reveal className={i % 2 === 1 ? 'lg:order-2' : ''}>
+            <li key={id} className="grid md:grid-cols-2 gap-10 lg:gap-20 items-center">
+              <Reveal className={i % 2 === 1 ? 'md:order-2' : ''}>
                 <p className="text-sm font-bold text-pacho-greenDark dark:text-pacho-green">
                   {fillTemplate(t('landing.stepOf'), { current: i + 1, total: STEPS.length })} · {t(stepKey(id, 'label'))}
                 </p>
@@ -204,7 +204,7 @@ const StackedStory: React.FC = () => {
                   {t(stepKey(id, 'body'))}
                 </p>
               </Reveal>
-              <Parallax className={`flex justify-center ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
+              <Parallax className={`flex justify-center ${i % 2 === 1 ? 'md:order-1' : ''}`}>
                 <StepPhone id={id} size="sm" />
               </Parallax>
             </li>

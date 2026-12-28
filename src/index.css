@@ -35,11 +35,12 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Glassmorphism */
+/* Glassmorphism. El prefijo -webkit- va siempre antes: al revés, la compilación borra
+   la propiedad estándar y Chrome se queda sin desenfoque. */
 .liquid-glass {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -47,8 +48,8 @@ html.light .liquid-glass,
 html:not(.dark) .liquid-glass,
 [data-theme="light"] .liquid-glass {
   background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border: 1px solid rgba(15, 23, 42, 0.08);
   box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
 }
@@ -452,8 +453,8 @@ html:not(.dark) .pacho-phone {
   color: inherit;
   background: color-mix(in srgb, currentColor 15%, transparent);
   border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
-  backdrop-filter: blur(var(--blur-sm)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(var(--blur-sm)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--blur-sm)) saturate(var(--glass-saturate));
   box-shadow: var(--bc-action-shadow);
 }
 
@@ -462,8 +463,8 @@ html:not(.dark) .pacho-phone {
   color: inherit;
   background: color-mix(in srgb, currentColor 14%, transparent);
   border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-  backdrop-filter: blur(var(--blur-sm)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(var(--blur-sm)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--blur-sm)) saturate(var(--glass-saturate));
   box-shadow: var(--bc-pill-shadow);
 }
 
@@ -530,8 +531,8 @@ html:not(.dark) .pacho-phone .transaction-amount.expense {
 .pacho-phone .modal-overlay {
   --modal-backdrop: rgba(0, 0, 0, 0.75);
   background: var(--modal-backdrop);
-  backdrop-filter: blur(var(--blur-md));
   -webkit-backdrop-filter: blur(var(--blur-md));
+  backdrop-filter: blur(var(--blur-md));
 }
 
 [data-theme="light"] .pacho-phone .modal-overlay,
@@ -557,8 +558,8 @@ html:not(.dark) .pacho-phone .modal-overlay {
   box-shadow:
     var(--nav-glass-shadow),
     inset 0 1px 0 var(--nav-glass-highlight);
-  backdrop-filter: var(--glass-filter);
   -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
 }
 
 /* Campo de cristal ([SEC-33] .ui-field) */

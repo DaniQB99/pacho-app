@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useEmulator } from '../../context/EmulatorContext';
 import { useI18n } from '../../context/I18nContext';
 import { fillTemplate } from '../../lib/fillTemplate';
+import { usePrefersReducedMotion } from '../../lib/usePrefersReducedMotion';
 import { formatMoney } from '../../lib/localeFormat';
 import type { EmulatorTab } from '../../types/emulator';
 import { DashboardView } from './DashboardView';
@@ -20,6 +21,9 @@ const TABS: { id: EmulatorTab; icon: NavIconName; labelKey: string }[] = [
   { id: 'goals', icon: 'target', labelKey: 'emulator.tabGoals' },
   { id: 'analytics', icon: 'chart', labelKey: 'emulator.tabAnalytics' },
 ];
+
+/** Alto de la cabecera fija de la web (h-20). */
+const HEADER_HEIGHT = 80;
 
 const VIEWS: Record<EmulatorTab, React.FC> = {
   home: DashboardView,
@@ -51,6 +55,19 @@ export const InteractivePhoneEmulator: React.FC = () => {
   const activeTabItem = TABS.find(tab => tab.id === activeTab);
   const openModal = () => setIsModalOpen(true);
 
+  // El botón de fuera puede quedar lejos del móvil: la hoja se abre dentro, así que se lleva a la vista.
+  const phoneRef = useRef<HTMLDivElement>(null);
+  const reduced = usePrefersReducedMotion();
+  const openModalFromPanel = () => {
+    openModal();
+    const phone = phoneRef.current;
+    if (!phone) return;
+    const { top, bottom } = phone.getBoundingClientRect();
+    if (top < HEADER_HEIGHT || bottom > window.innerHeight) {
+      phone.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+    }
+  };
+
   return (
     <section id="emulador" className="scroll-mt-20 py-20 lg:py-28 relative overflow-hidden">
       {/* Background radial glow */}
@@ -71,10 +88,10 @@ export const InteractivePhoneEmulator: React.FC = () => {
         </div>
 
         {/* Emulator Grid: Controls on left / Phone Frame on right */}
-        <div className="grid lg:grid-cols-12 gap-10 items-center max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-12 gap-10 items-center max-w-5xl mx-auto">
           {/* Guide & Quick Controls Panel */}
-          <div className="lg:col-span-5 flex flex-col gap-6 order-2 lg:order-1">
-            <div className="p-6 rounded-3xl pacho-card liquid-glass flex flex-col gap-4">
+          <div className="md:col-span-5 flex flex-col gap-6 order-2 md:order-1">
+            <div className="p-6 md:p-4 lg:p-6 rounded-3xl pacho-card liquid-glass flex flex-col gap-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono uppercase tracking-wider text-pacho-green font-bold">
                   {t('emulator.liveActions')}
@@ -94,7 +111,7 @@ export const InteractivePhoneEmulator: React.FC = () => {
               </p>
 
               <button
-                onClick={openModal}
+                onClick={openModalFromPanel}
                 className="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-pacho-green hover:bg-pacho-greenBright text-black font-extrabold text-sm shadow-lg shadow-pacho-green/25 transition-all hover:scale-[1.02]"
               >
                 <Plus className="w-5 h-5" />
@@ -102,7 +119,7 @@ export const InteractivePhoneEmulator: React.FC = () => {
               </button>
 
               {/* Status Pill Indicator */}
-              <div className="p-4 rounded-2xl bg-black/5 border border-black/10 dark:bg-white/5 dark:border-white/10 flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-black/5 border border-black/10 dark:bg-white/5 dark:border-white/10 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-xl bg-pacho-green/15 flex items-center justify-center text-pacho-green">
                     <ShieldCheck className="w-4 h-4" />
@@ -116,21 +133,21 @@ export const InteractivePhoneEmulator: React.FC = () => {
                     </span>
                   </div>
                 </div>
-                <span className="text-xs font-mono font-bold text-pacho-green">
+                <span className="shrink-0 whitespace-nowrap text-xs font-mono font-bold text-pacho-green">
                   {t(data.safeToSpend.dailyAmount < 0 ? 'emulator.overBudget' : 'emulator.onTrack')}
                 </span>
               </div>
             </div>
 
-            <p className="text-[11px] text-slate-500 dark:text-zinc-500 text-center lg:text-left">
+            <p className="text-[11px] text-slate-500 dark:text-zinc-500 text-center md:text-left">
               {t('emulator.resetWarning')}
             </p>
           </div>
 
           {/* Interactive Mobile Device Mockup */}
-          <div className="lg:col-span-7 flex justify-center order-1 lg:order-2">
+          <div className="md:col-span-7 flex justify-center order-1 md:order-2">
             {/* Se dibuja a 390 px, el ancho real, y se reduce al marco (.phone-demo en src/index.css) */}
-            <div className="pacho-phone phone-demo shrink-0 border-[8px] border-pacho-phone-bezel rounded-[48px] shadow-[0_30px_80px_-20px_rgba(15,23,42,0.45)] dark:shadow-[0_25px_80px_rgba(0,0,0,0.85)] relative overflow-hidden">
+            <div ref={phoneRef} className="scroll-mt-[5.5rem] pacho-phone phone-demo shrink-0 border-[8px] border-pacho-phone-bezel rounded-[48px] shadow-[0_30px_80px_-20px_rgba(15,23,42,0.45)] dark:shadow-[0_25px_80px_rgba(0,0,0,0.85)] relative overflow-hidden">
               <div className="phone-demo__screen relative flex flex-col">
                 <StatusBar />
 

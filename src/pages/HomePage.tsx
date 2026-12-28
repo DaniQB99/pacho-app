@@ -4,7 +4,7 @@ import { Hero } from '../components/sections/Hero';
 import { InteractivePhoneEmulator } from '../components/emulator/InteractivePhoneEmulator';
 import { ScrollStory } from '../components/landing/ScrollStory';
 import { FeatureSection } from '../components/landing/FeatureSection';
-import { AppCtaLink, CtaSection, EmulatorCta, FaqSection, MobileStickyCta, PrivacySection } from '../components/landing/ClosingSections';
+import { AppCtaLink, CtaSection, EmulatorCta, FaqSection, PrivacySection } from '../components/landing/ClosingSections';
 import { FEATURE_SCREENSHOTS, POSES } from '../components/landing/landingMedia';
 import { ArrowRight } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
@@ -75,9 +75,6 @@ export const HomePage: React.FC = () => {
       <PrivacySection />
       <FaqSection />
       <CtaSection />
-      {/* Hueco para que la barra fija móvil no tape el cierre ni el footer */}
-      <div aria-hidden="true" className="h-24 sm:hidden" />
-      <MobileStickyCta />
     </MotionConfig>
   );
 };
