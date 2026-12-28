@@ -59,7 +59,7 @@ export const Header: React.FC = () => {
             <span className="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white group-hover:text-pacho-greenInk dark:group-hover:text-pacho-green transition-colors">
               Pacho
             </span>
-            <span className="hidden min-[360px]:block text-[10px] font-mono uppercase tracking-wider text-pacho-greenInk dark:text-pacho-green -mt-1 font-bold">
+            <span className="hidden min-[390px]:block text-[10px] font-mono uppercase tracking-wider text-pacho-greenInk dark:text-pacho-green -mt-1 font-bold">
               Finanzas a pachas
             </span>
           </div>
