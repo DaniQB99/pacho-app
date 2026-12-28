@@ -14,7 +14,8 @@
     "themeLight": "Light mode",
     "themeDark": "Dark mode",
     "langEs": "Español",
-    "langEn": "English"
+    "langEn": "English",
+    "shortcuts": "Shortcuts"
   },
   "hero": {
     "badge": "Personal and shared finances",
@@ -68,7 +69,8 @@
       "label": "Automatic capture",
       "title": "Your phone payments log themselves",
       "body": "On iPhone, with Shortcuts, your payments log themselves and Pacho asks you when in doubt. On Android, coming soon with the app.",
-      "imageAlt": "Pacho catches banknotes with a butterfly net"
+      "imageAlt": "Pacho catches banknotes with a butterfly net",
+      "cta": "Put the shortcuts on your iPhone"
     },
     "guide": {
       "label": "Your guide",
@@ -308,6 +310,59 @@
         "title": "Terms of use",
         "lede": "Terms and conditions of the Pacho service.",
         "description": "Pacho terms of use: requirements, permitted use, liability, account closure and applicable law."
+      }
+    }
+  },
+  "shortcuts": {
+    "metaTitle": "iPhone shortcuts | Pacho",
+    "metaDescription": "Add the Pacho shortcuts to your iPhone and your payments log themselves. Step-by-step video to add, connect and use them.",
+    "label": "iPhone shortcuts",
+    "title": "Put the shortcuts on your iPhone",
+    "body": "Add them once and stop logging by hand. Choose which one to start with.",
+    "qrAlt": "QR code that opens this page on your phone",
+    "qrCaption": "Open it on your iPhone",
+    "add": "Add to my iPhone",
+    "openCapture": "Create my key in Pacho",
+    "quickNote": "Quick expense and Quick income use the same key. In their list, replace “Tarjeta 1” and “Tarjeta 2” with the names of your accounts in Pacho.",
+    "items": {
+      "auto": {
+        "title": "When you pay with your phone",
+        "body": "It records itself when you pay in a store with Wallet.",
+        "needs": "Needs iOS 27"
+      },
+      "expense": {
+        "title": "Quick expense",
+        "body": "Amount, description and card."
+      },
+      "income": {
+        "title": "Quick income",
+        "body": "The same, for money coming in."
+      }
+    },
+    "guide": {
+      "label": "Step by step",
+      "title": "Add it, connect it, use it",
+      "videoLabel": "Silent video: how to add, connect and use the Pacho shortcut",
+      "watch": "Watch this step"
+    },
+    "steps": {
+      "add": {
+        "title": "Add it",
+        "l1": "Open this page on your iPhone.",
+        "l2": "Tap “Add to my iPhone”.",
+        "l3": "In Shortcuts, tap “Add Shortcut”."
+      },
+      "connect": {
+        "title": "Connect it",
+        "l1": "In Pacho, open Settings › Payment capture › More options. Tap “Create key” and copy it.",
+        "l2": "Open “Automatización Pacho” in Shortcuts and paste the key into the empty box.",
+        "l3": "Turn on “Enabled”: it comes switched off."
+      },
+      "use": {
+        "title": "Use it",
+        "l1": "Pay in a store by holding your iPhone near the reader.",
+        "l2": "The payment shows up in Pacho without typing.",
+        "l3": "If something is unclear, Pacho asks you."
       }
     }
   }

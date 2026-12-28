@@ -18,6 +18,9 @@ export const LEGAL_ROUTES = Object.freeze({
   terms: '/terminos',
 });
 
+/** Página de los atajos de iPhone. Su código QR (public/atajos/qr.svg) lleva la URL completa: si cambia SITE_URL, hay que rehacerlo. */
+export const SHORTCUTS_ROUTE = '/atajos';
+
 /** Orden de presentación de los documentos legales. */
 export const LEGAL_KEYS = Object.freeze(['privacy', 'cookies', 'terms']);
 

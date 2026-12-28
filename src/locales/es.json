@@ -14,7 +14,8 @@
     "themeLight": "Modo claro",
     "themeDark": "Modo oscuro",
     "langEs": "Español",
-    "langEn": "English"
+    "langEn": "English",
+    "shortcuts": "Atajos"
   },
   "hero": {
     "badge": "Finanzas personales y a pachas",
@@ -68,7 +69,8 @@
       "label": "Captura automática",
       "title": "Tus pagos con el móvil llegan solos",
       "body": "En iPhone, con Atajos, tus pagos se apuntan solos y Pacho te pregunta si duda. En Android, próximamente con la app.",
-      "imageAlt": "Pacho atrapa billetes con un cazamariposas"
+      "imageAlt": "Pacho atrapa billetes con un cazamariposas",
+      "cta": "Pon los atajos en tu iPhone"
     },
     "guide": {
       "label": "Tu guía",
@@ -308,6 +310,59 @@
         "title": "Términos de uso",
         "lede": "Términos y condiciones del servicio Pacho.",
         "description": "Términos de uso de Pacho: requisitos, uso permitido, responsabilidad, baja y legislación aplicable."
+      }
+    }
+  },
+  "shortcuts": {
+    "metaTitle": "Atajos de iPhone | Pacho",
+    "metaDescription": "Añade los atajos de Pacho a tu iPhone y tus pagos se apuntan solos. Vídeo paso a paso para añadirlos, conectarlos y usarlos.",
+    "label": "Atajos de iPhone",
+    "title": "Pon los atajos en tu iPhone",
+    "body": "Añádelos una vez y deja de apuntar a mano. Elige con cuál empezar.",
+    "qrAlt": "Código QR que abre esta página en el móvil",
+    "qrCaption": "Ábrela en tu iPhone",
+    "add": "Añadir a mi iPhone",
+    "openCapture": "Crear mi clave en Pacho",
+    "quickNote": "Gasto rápido e Ingreso rápido usan la misma clave. En su lista, cambia «Tarjeta 1» y «Tarjeta 2» por los nombres de tus cuentas en Pacho.",
+    "items": {
+      "auto": {
+        "title": "Al pagar con el móvil",
+        "body": "Se apunta solo cuando pagas en una tienda con Cartera.",
+        "needs": "Necesita iOS 27"
+      },
+      "expense": {
+        "title": "Gasto rápido",
+        "body": "Importe, concepto y tarjeta."
+      },
+      "income": {
+        "title": "Ingreso rápido",
+        "body": "Lo mismo, para lo que entra."
+      }
+    },
+    "guide": {
+      "label": "Paso a paso",
+      "title": "Añádelo, conéctalo y úsalo",
+      "videoLabel": "Vídeo sin sonido: cómo añadir, conectar y usar el atajo de Pacho",
+      "watch": "Ver este paso"
+    },
+    "steps": {
+      "add": {
+        "title": "Añádelo",
+        "l1": "Abre esta página en tu iPhone.",
+        "l2": "Toca «Añadir a mi iPhone».",
+        "l3": "En Atajos, toca «Añadir atajo»."
+      },
+      "connect": {
+        "title": "Conéctalo",
+        "l1": "En Pacho, abre Ajustes › Captura de pagos › Más opciones. Toca «Crear clave» y cópiala.",
+        "l2": "Abre «Automatización Pacho» en Atajos y pega la clave en el recuadro vacío.",
+        "l3": "Enciende «Activación»: al añadirlo viene apagada."
+      },
+      "use": {
+        "title": "Úsalo",
+        "l1": "Paga en la tienda acercando el iPhone.",
+        "l2": "El pago aparece en Pacho sin escribir nada.",
+        "l3": "Si algo no está claro, Pacho te pregunta."
       }
     }
   }
