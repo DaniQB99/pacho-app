@@ -10,6 +10,7 @@ const PRODUCT_LINKS = [
   { href: '/#como-funciona', key: 'nav.howItWorks' },
   { href: '/#emulador', key: 'nav.emulator' },
   { href: '/#audiencia', key: 'nav.useCases' },
+  { href: '/atajos', key: 'nav.shortcuts' },
   { href: '/#privacidad', key: 'footer.product.privacy' },
 ] as const;
 

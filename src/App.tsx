@@ -6,13 +6,15 @@ import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { HomePage } from './pages/HomePage';
 import { usePathname } from './lib/router';
-import { legalKeyForPath } from './config/site';
+import { SHORTCUTS_ROUTE, legalKeyForPath } from './config/site';
 
 // Las páginas legales (texto y parser) van en un trozo aparte: la portada no las descarga.
 const LegalPage = lazy(() => import('./pages/LegalPage'));
+const ShortcutsPage = lazy(() => import('./pages/ShortcutsPage'));
 
 export const App: React.FC = () => {
-  const legalKey = legalKeyForPath(usePathname());
+  const pathname = usePathname();
+  const legalKey = legalKeyForPath(pathname);
 
   return (
     <ThemeProvider>
@@ -24,6 +26,10 @@ export const App: React.FC = () => {
               {legalKey ? (
                 <Suspense fallback={null}>
                   <LegalPage docKey={legalKey} />
+                </Suspense>
+              ) : pathname === SHORTCUTS_ROUTE ? (
+                <Suspense fallback={null}>
+                  <ShortcutsPage />
                 </Suspense>
               ) : (
                 <HomePage />

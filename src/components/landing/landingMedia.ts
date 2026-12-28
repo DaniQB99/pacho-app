@@ -2,11 +2,13 @@
  * Imágenes y vídeos de la portada, en un solo sitio para poder cambiarlos sin
  * tocar los componentes.
  *
- * HUECOS PENDIENTES
- * - Capturas reales (T1): .webp de 860×1869 por idioma y tema en
- *   public/screens/{locale}/{theme}/{id}.webp. Cuando existan, sustituye el
- *   `null` de cada hueco por `screenshotPaths('<id>')`. Mientras sea `null`,
- *   el marco de móvil muestra la pantalla del emulador o la pose de Pacho.
+ * CAPTURAS
+ * Son pantallas de la app real con datos inventados: .webp de 860×1869 por
+ * idioma y tema en public/screens/{locale}/{theme}/{id}.webp. Si la app cambia,
+ * se vuelven a hacer y se sustituyen con el mismo nombre. Con `null`, la
+ * sección enseña la pose de Pacho.
+ *
+ * HUECO PENDIENTE
  * - Vídeo o fotogramas sincronizados con el scroll (T4): sustituye
  *   STORY_SCRUB por p. ej. `{ kind: 'video', src: '/videos/story.mp4', poster: '/videos/story.webp' }`
  *   o `{ kind: 'frames', frames: [...] }`. Con `null`, o si el usuario pide
@@ -24,7 +26,7 @@ export type ScreenshotSet = Record<LandingLocale, Record<LandingTheme, string>>;
 /** Tamaño de las capturas reales (como las de lukas.jotatech.org). */
 export const SCREENSHOT_SIZE = { width: 860, height: 1869 } as const;
 
-/** Rutas previstas de una captura: /screens/{locale}/{theme}/{id}.webp */
+/** Rutas de una captura: /screens/{locale}/{theme}/{id}.webp */
 export function screenshotPaths(id: string): ScreenshotSet {
   const path = (locale: LandingLocale, theme: LandingTheme) => `/screens/${locale}/${theme}/${id}.webp`;
   return {
@@ -35,16 +37,16 @@ export function screenshotPaths(id: string): ScreenshotSet {
 
 export type StoryStepId = 'movements' | 'safeToSpend' | 'goals' | 'analytics';
 
-/** Captura de cada paso de «Cómo funciona» (null = pantalla del emulador). */
-export const STORY_SCREENSHOTS: Record<StoryStepId, ScreenshotSet | null> = {
-  movements: null,
-  safeToSpend: null,
-  goals: null,
-  analytics: null,
+/** Captura de cada paso de «Cómo funciona». */
+export const STORY_SCREENSHOTS: Record<StoryStepId, ScreenshotSet> = {
+  movements: screenshotPaths('movements'),
+  safeToSpend: screenshotPaths('home'),
+  goals: screenshotPaths('goals'),
+  analytics: screenshotPaths('analytics'),
 };
 
-/** Captura del hero (null = pantalla de inicio del emulador). */
-export const HERO_SCREENSHOT: ScreenshotSet | null = null;
+/** Captura del hero. */
+export const HERO_SCREENSHOT: ScreenshotSet = screenshotPaths('home');
 
 /** Captura de las secciones de una idea (null = pose de Pacho). */
 export const FEATURE_SCREENSHOTS: Record<'audience' | 'capture' | 'guide', ScreenshotSet | null> = {

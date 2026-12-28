@@ -1,112 +1,133 @@
 import React, { useState } from 'react';
+import { DEMO_TODAY, useEmulator } from '../../context/EmulatorContext';
 import { useI18n } from '../../context/I18nContext';
-import { Target, Calendar } from 'lucide-react';
+import { formatDate, formatDateRange } from '../../lib/localeFormat';
+import type { AccountScope, Goal } from '../../types/emulator';
+import { useMoney } from './phoneParts';
 
-interface GoalsViewProps {
-  onOpenNewModal: () => void;
-}
+const SCOPES: { id: AccountScope; labelKey: string; image: string }[] = [
+  { id: 'personal', labelKey: 'emulator.goalsPersonal', image: '/pacho/poses/01_busqueda.png' },
+  { id: 'shared', labelKey: 'emulator.goalsShared', image: '/pacho/poses/13_companero.png' },
+];
 
-export const GoalsView: React.FC<GoalsViewProps> = ({ onOpenNewModal }) => {
+const SECTIONS: { kind: Goal['kind']; labelKey: string }[] = [
+  { kind: 'savings', labelKey: 'emulator.goalsSavings' },
+  { kind: 'budget', labelKey: 'emulator.goalsBudgets' },
+];
+
+/** Metas de ahorro y presupuestos. */
+export const GoalsView: React.FC = () => {
   const { t } = useI18n();
-  const [scope, setScope] = useState<'personal' | 'shared'>('personal');
+  const { data } = useEmulator();
+  const [scope, setScope] = useState<AccountScope>('personal');
 
   return (
-    <div className="flex flex-col gap-3">
-      {/* 1. Botón principal: Nueva meta (.btn.btn-primary) */}
-      <button
-        onClick={onOpenNewModal}
-        className="w-full py-3 rounded-xl bg-phone-accent-gradient text-white font-semibold text-sm shadow-phone-sm transition-transform hover:-translate-y-px active:scale-[0.98]"
-      >
-        {t('emulator.newGoal')}
-      </button>
-
-      {/* 2. Selector de Ámbito: Personales / Compartidas (.goal-segmented-btn) */}
-      <div className="grid grid-cols-2 gap-2">
-        <button
-          onClick={() => setScope('personal')}
-          className={`goal-segmented-btn py-2.5 px-3 rounded-[14px] font-semibold text-xs flex items-center justify-center gap-2 transition-colors ${
-            scope === 'personal' ? 'is-active' : ''
-          }`}
-        >
-          <img
-            src="/pacho/poses/01_busqueda.png"
-            alt="Personales"
-            className="w-4 h-4 object-contain"
-          />
-          <span>{t('emulator.goalsPersonal')}</span>
-        </button>
-
-        <button
-          onClick={() => setScope('shared')}
-          className={`goal-segmented-btn py-2.5 px-3 rounded-[14px] font-semibold text-xs flex items-center justify-center gap-2 transition-colors ${
-            scope === 'shared' ? 'is-active' : ''
-          }`}
-        >
-          <img
-            src="/pacho/poses/13_companero.png"
-            alt="Compartidas"
-            className="w-4 h-4 object-contain"
-          />
-          <span>{t('emulator.goalsShared')}</span>
-        </button>
+    <div className="flex flex-col gap-5">
+      <div className="flex gap-2 p-1 rounded-[14px] bg-pacho-phone-bgTertiary">
+        {SCOPES.map(({ id, labelKey, image }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={scope === id}
+            onClick={() => setScope(id)}
+            className={`flex-1 h-11 rounded-[10px] flex items-center justify-center gap-2 text-[14px] font-semibold transition-colors ${
+              scope === id
+                ? 'bg-phone-accent-gradient text-pacho-phone-onAccent shadow-phone-sm'
+                : 'bg-pacho-phone-bgGlass text-pacho-phone-textPrimary'
+            }`}
+          >
+            <img src={image} alt="" className="w-5 h-5 object-contain" />
+            {t(labelKey)}
+          </button>
+        ))}
       </div>
 
-      {/* 3. Meta (lista .goal-list con su fila .goal-row) */}
-      <div className="p-3 rounded-[20px] bg-pacho-phone-bgCardBrand border border-pacho-phone-border shadow-phone-sm flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          {/* Anillo de Progreso */}
-          <div className="relative w-11 h-11 flex items-center justify-center shrink-0">
-            <svg className="w-11 h-11 -rotate-90" viewBox="0 0 48 48">
-              <circle
-                cx="24"
-                cy="24"
-                r="20"
-                className="stroke-pacho-phone-border"
-                strokeWidth="4"
-                fill="none"
-              />
-              <circle
-                cx="24"
-                cy="24"
-                r="20"
-                className="stroke-pacho-phone-accent"
-                strokeWidth="4"
-                strokeDasharray="125.6"
-                strokeDashoffset="100"
-                strokeLinecap="round"
-                fill="none"
-              />
-            </svg>
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Target className="w-4 h-4 text-pacho-phone-textAccent" />
-            </div>
-          </div>
-
-          {/* Info de la Meta */}
-          <div className="text-left min-w-0">
-            <h3 className="text-[0.98rem] font-semibold text-pacho-phone-textPrimary capitalize leading-tight truncate">
-              vacaciones
-            </h3>
-            <p className="text-[0.78rem] text-pacho-phone-textSecondary mt-0.5 flex items-center gap-1">
-              <Calendar className="w-3 h-3" />
-              <span>19 oct - 19 nov 2026</span>
-            </p>
-            <span className="inline-block mt-1.5 px-2 py-0.5 rounded-full bg-pacho-phone-glassFill border border-pacho-phone-border text-[9px] text-pacho-phone-textSecondary font-medium">
-              • Extras
-            </span>
-          </div>
-        </div>
-
-        {/* Cifras de Progreso (.goal-row-amount) */}
-        <div className="text-right grid justify-items-end gap-px shrink-0">
-          <div className="text-[1.08rem] font-extrabold text-pacho-phone-textPrimary whitespace-nowrap">
-            40 € <span className="text-[0.74rem] font-normal text-pacho-phone-textSecondary">{t('emulator.remaining')}</span>
-          </div>
-          <p className="text-[0.74rem] text-pacho-phone-textSecondary">
-            10 € {t('emulator.of')} 50 €
-          </p>
-        </div>
+      <div className="flex flex-col gap-4">
+        {SECTIONS.map(({ kind, labelKey }) => {
+          const goals = data.goals.filter(goal => goal.kind === kind && goal.scope === scope);
+          if (goals.length === 0) return null;
+          return (
+            <section key={kind}>
+              <h2 className="mb-2 px-1 text-[12.5px] leading-[20px] font-semibold text-pacho-phone-textSecondary">{t(labelKey)}</h2>
+              <ul className="card !rounded-[20px]">
+                {goals.map(goal => (
+                  <GoalRow key={goal.id} goal={goal} />
+                ))}
+              </ul>
+            </section>
+          );
+        })}
       </div>
     </div>
+  );
+};
+
+const GoalRow: React.FC<{ goal: Goal }> = ({ goal }) => {
+  const { t, locale } = useI18n();
+  const { data } = useEmulator();
+  const money = useMoney();
+
+  const progress =
+    goal.kind === 'savings'
+      ? goal.savedAmount
+      : -data.transactions
+          .filter(tx => tx.type === 'expense' && tx.category === goal.categoryId)
+          .reduce((total, tx) => total + tx.amount, 0);
+
+  return (
+    <li className="flex items-center gap-3 h-16 pl-3 pr-4 border-b border-pacho-phone-border last:border-b-0">
+      <ProgressRing ratio={progress / goal.targetAmount} emoji={goal.emoji} />
+      <div className="flex-1 min-w-0 -mr-1.5">
+        <p className="truncate text-[15.7px] leading-[25px] font-semibold">{t(goal.nameKey)}</p>
+        <p className="mt-0.5 truncate text-[12.5px] leading-[20px] tracking-[-0.1px] text-pacho-phone-textSecondary">
+          {goal.kind === 'savings' ? (
+            <>
+              <span
+                className={`inline-block w-1.5 h-1.5 mr-1 mb-0.5 rounded-full ${goal.onTrack ? 'bg-pacho-phone-success' : 'bg-pacho-phone-warning'}`}
+                aria-hidden="true"
+              />
+              <span className="font-semibold text-pacho-phone-textPrimary">{t(goal.onTrack ? 'emulator.goalOnTrack' : 'emulator.goalBehind')}</span>
+              {' · '}
+              {formatDateRange(locale, goal.startDate, goal.endDate)}
+            </>
+          ) : (
+            <>
+              {formatDate(locale, DEMO_TODAY, 'monthYear')} · {t(goal.periodicityKey)}
+            </>
+          )}
+        </p>
+      </div>
+      <div className="shrink-0 text-right">
+        <p className="text-[17.3px] leading-[28px] font-extrabold">{money(Math.max(0, goal.targetAmount - progress), 0)}</p>
+        <p className="text-[11.8px] leading-[19px] text-pacho-phone-textSecondary">
+          {t(goal.kind === 'savings' ? 'emulator.goalMissing' : 'emulator.remaining')}
+        </p>
+      </div>
+    </li>
+  );
+};
+
+const RING = { size: 44, stroke: 3.5 };
+const RING_RADIUS = (RING.size - RING.stroke) / 2;
+const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
+
+const ProgressRing: React.FC<{ ratio: number; emoji: string }> = ({ ratio, emoji }) => {
+  const circle = { cx: RING.size / 2, cy: RING.size / 2, r: RING_RADIUS, fill: 'none', strokeWidth: RING.stroke };
+  return (
+    <span className="relative w-11 h-11 shrink-0 flex items-center justify-center text-[20px] leading-none" aria-hidden="true">
+      <svg width={RING.size} height={RING.size} className="absolute inset-0 -rotate-90">
+        <circle {...circle} stroke="var(--border)" />
+        {ratio > 0 && (
+          <circle
+            {...circle}
+            stroke={ratio > 1 ? 'var(--danger)' : 'var(--accent-primary)'}
+            strokeLinecap="round"
+            strokeDasharray={RING_LENGTH}
+            strokeDashoffset={RING_LENGTH * (1 - Math.min(1, ratio))}
+          />
+        )}
+      </svg>
+      {emoji}
+    </span>
   );
 };

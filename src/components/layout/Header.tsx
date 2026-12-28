@@ -3,6 +3,8 @@ import { useI18n } from '../../context/I18nContext';
 import { useTheme } from '../../context/ThemeContext';
 import { Sun, Moon, Globe, Menu, X, ArrowUpRight } from 'lucide-react';
 import { usePathname } from '../../lib/router';
+import { SHORTCUTS_ROUTE } from '../../config/site';
+import { Link } from '../ui/Link';
 
 /** Secciones de la portada enlazadas desde la cabecera (ids de HomePage). */
 const NAV_ITEMS = [
@@ -54,7 +56,7 @@ export const Header: React.FC = () => {
         </a>
 
         {/* Desktop Nav */}
-        <nav aria-label={t('nav.mainLabel')} className="hidden md:flex items-center gap-6">
+        <nav aria-label={t('nav.mainLabel')} className="hidden lg:flex items-center gap-4 xl:gap-6">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.anchor}
@@ -64,10 +66,16 @@ export const Header: React.FC = () => {
               {t(item.key)}
             </a>
           ))}
+          <Link
+            href={SHORTCUTS_ROUTE}
+            className="min-h-11 inline-flex items-center text-sm font-medium text-slate-600 hover:text-pacho-green dark:text-zinc-400 dark:hover:text-pacho-green transition-colors"
+          >
+            {t('nav.shortcuts')}
+          </Link>
         </nav>
 
         {/* Controls & CTA */}
-        <div className="hidden sm:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <button
             type="button"
             onClick={toggleLanguage}
@@ -101,7 +109,7 @@ export const Header: React.FC = () => {
         </div>
 
         {/* Mobile controls: CTA siempre visible; idioma y tema viven en el menú */}
-        <div className="flex sm:hidden items-center gap-1">
+        <div className="flex lg:hidden items-center gap-1">
           <a
             href={APP_URL}
             target="_blank"
@@ -129,7 +137,7 @@ export const Header: React.FC = () => {
         <nav
           id="menu-movil"
           aria-label={t('nav.mainLabel')}
-          className="sm:hidden px-4 pt-3 pb-6 border-t border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#0c100e] flex flex-col gap-2"
+          className="lg:hidden px-4 pt-3 pb-6 border-t border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#0c100e] flex flex-col gap-2"
         >
           {NAV_ITEMS.map((item) => (
             <a
@@ -141,6 +149,13 @@ export const Header: React.FC = () => {
               {t(item.key)}
             </a>
           ))}
+          <Link
+            href={SHORTCUTS_ROUTE}
+            onClick={() => setMobileMenuOpen(false)}
+            className="min-h-11 flex items-center text-base font-medium text-slate-700 dark:text-zinc-300 py-2 border-b border-black/5 dark:border-white/5"
+          >
+            {t('nav.shortcuts')}
+          </Link>
           <a
             href={APP_URL}
             target="_blank"

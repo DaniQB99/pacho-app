@@ -7,124 +7,90 @@
   },
   "couple": {
     "partnerName": "Elena",
-    "partnerAvatar": "/pacho/poses/13_companero.png",
-    "syncCode": "PCH-749",
-    "linkedAt": "Octubre 2026",
-    "isLinked": true
+    "partnerAvatar": "/pacho/poses/13_companero.png"
   },
   "accounts": [
     {
       "id": "acc-principal",
-      "name": "Cuenta Principal",
+      "nameKey": "emulator.accounts.main",
       "balance": 3036.77,
-      "currency": "€",
       "color": "#E13B44",
-      "gradient": "linear-gradient(135deg, rgba(215, 45, 60, 0.95) 0%, rgba(70, 20, 35, 0.85) 45%, rgba(18, 20, 32, 0.98) 100%)",
-      "icon": "landmark",
-      "scope": "personal",
-      "position": 0,
-      "cardIdentifier": "•••• 4291"
-    },
-    {
-      "id": "acc-shared",
-      "name": "Cuenta Compartida",
-      "balance": 1840.50,
-      "currency": "€",
-      "color": "#00DF89",
-      "gradient": "linear-gradient(135deg, rgba(0, 223, 137, 0.95) 0%, rgba(10, 40, 28, 0.85) 45%, rgba(12, 16, 26, 0.98) 100%)",
-      "icon": "wallet",
-      "scope": "shared",
-      "position": 1,
-      "cardIdentifier": "•••• 8821"
+      "scope": "personal"
     },
     {
       "id": "acc-savings",
-      "name": "Ahorro Vacaciones",
-      "balance": 620.00,
-      "currency": "€",
+      "nameKey": "emulator.accounts.savings",
+      "balance": 620.0,
       "color": "#D4AF37",
-      "gradient": "linear-gradient(135deg, rgba(212, 175, 55, 0.95) 0%, rgba(50, 40, 10, 0.85) 45%, rgba(18, 16, 12, 0.98) 100%)",
-      "icon": "piggy-bank",
-      "scope": "shared",
-      "position": 2,
-      "cardIdentifier": "•••• 1055"
+      "scope": "personal"
+    },
+    {
+      "id": "acc-shared",
+      "nameKey": "emulator.accounts.shared",
+      "balance": 1840.5,
+      "color": "#00DF89",
+      "scope": "shared"
     }
   ],
   "safeToSpend": {
-    "dailyAmount": 632.46,
-    "monthlyRemaining": 1264.92,
-    "daysRemaining": 20,
-    "status": "healthy",
-    "subtitle": "632,46 € disponibles sin estrés",
-    "badge": "Al día ✓"
+    "dailyAmount": 50.8
   },
   "categories": [
     {
       "id": "cat-super",
-      "name": "Supermercado",
-      "icon": "ShoppingCart",
-      "color": "#10b981"
-    },
-    {
-      "id": "cat-home",
-      "name": "Hogar y Alquiler",
-      "icon": "Home",
-      "color": "#6366f1"
+      "emoji": "🛒",
+      "color": "#22c55e"
     },
     {
       "id": "cat-dine",
-      "name": "Restaurantes y Ocio",
-      "icon": "Utensils",
-      "color": "#f59e0b"
+      "emoji": "🍽️",
+      "color": "#f97316"
     },
     {
       "id": "cat-transport",
-      "name": "Transporte y Gasolina",
-      "icon": "Car",
+      "emoji": "🚗",
       "color": "#3b82f6"
     },
     {
       "id": "cat-subs",
-      "name": "Suscripciones",
-      "icon": "Smartphone",
-      "color": "#8b5cf6"
+      "emoji": "📺",
+      "color": "#a855f7"
     },
     {
       "id": "cat-bills",
-      "name": "Luz y Fibra",
-      "icon": "Zap",
-      "color": "#ec4899"
+      "emoji": "💡",
+      "color": "#eab308"
+    },
+    {
+      "id": "cat-home",
+      "emoji": "🏠",
+      "color": "#ef4444"
     },
     {
       "id": "cat-income",
-      "name": "Nómina e Ingresos",
-      "icon": "Banknote",
-      "color": "#00df89"
+      "emoji": "💼",
+      "color": "#10b981"
     }
   ],
   "transactions": [
     {
       "id": "tx-1",
       "accountId": "acc-principal",
-      "title": "Compra Mercadona",
-      "amount": -64.20,
+      "amount": -64.2,
       "type": "expense",
       "category": "cat-super",
-      "date": "26 oct",
-      "dayGroup": "Lunes, 26 de octubre",
+      "date": "2026-10-26",
       "paidBy": "Pacho",
-      "scope": "shared",
+      "scope": "personal",
       "isRecurring": false
     },
     {
       "id": "tx-2",
-      "accountId": "acc-principal",
-      "title": "Cena La Dehesa",
-      "amount": -38.50,
+      "accountId": "acc-shared",
+      "amount": -38.5,
       "type": "expense",
       "category": "cat-dine",
-      "date": "25 oct",
-      "dayGroup": "Domingo, 25 de octubre",
+      "date": "2026-10-25",
       "paidBy": "Elena",
       "scope": "shared",
       "isRecurring": false
@@ -132,12 +98,10 @@
     {
       "id": "tx-3",
       "accountId": "acc-principal",
-      "title": "Gasolina Repsol",
-      "amount": -45.00,
+      "amount": -45.0,
       "type": "expense",
       "category": "cat-transport",
-      "date": "24 oct",
-      "dayGroup": "Sábado, 24 de octubre",
+      "date": "2026-10-24",
       "paidBy": "Pacho",
       "scope": "personal",
       "isRecurring": false
@@ -145,12 +109,10 @@
     {
       "id": "tx-4",
       "accountId": "acc-principal",
-      "title": "Spotify Duo",
       "amount": -14.99,
       "type": "expense",
       "category": "cat-subs",
-      "date": "22 oct",
-      "dayGroup": "Jueves, 22 de octubre",
+      "date": "2026-10-22",
       "paidBy": "Pacho",
       "scope": "personal",
       "isRecurring": true
@@ -158,12 +120,10 @@
     {
       "id": "tx-5",
       "accountId": "acc-principal",
-      "title": "Transferencia recibida",
-      "amount": 150.00,
+      "amount": 150.0,
       "type": "income",
       "category": "cat-income",
-      "date": "21 oct",
-      "dayGroup": "Miércoles, 21 de octubre",
+      "date": "2026-10-21",
       "paidBy": "Pacho",
       "scope": "personal",
       "isRecurring": false
@@ -171,69 +131,75 @@
     {
       "id": "tx-6",
       "accountId": "acc-principal",
-      "title": "Fibra 1Gb & Móvil",
-      "amount": -34.90,
+      "amount": -34.9,
       "type": "expense",
       "category": "cat-bills",
-      "date": "19 oct",
-      "dayGroup": "Lunes, 19 de octubre",
+      "date": "2026-10-19",
       "paidBy": "Pacho",
-      "scope": "shared",
+      "scope": "personal",
       "isRecurring": true
     }
   ],
   "upcomingPayments": [
     {
       "id": "up-1",
-      "accountId": "acc-principal",
-      "title": "Alquiler Piso",
-      "amount": -450.00,
-      "dueDate": "01 nov",
-      "periodicity": "Mensual",
-      "icon": "home"
+      "titleKey": "emulator.samples.rent",
+      "amount": -450.0,
+      "dueDate": "2026-10-30",
+      "periodicityKey": "emulator.monthly",
+      "emoji": "🏠"
     },
     {
       "id": "up-2",
-      "accountId": "acc-principal",
-      "title": "Fibra 1Gb & Móvil",
-      "amount": -34.90,
-      "dueDate": "05 nov",
-      "periodicity": "Mensual",
-      "icon": "zap"
+      "titleKey": "emulator.samples.internet",
+      "amount": -34.9,
+      "dueDate": "2026-11-03",
+      "periodicityKey": "emulator.monthly",
+      "emoji": "💡"
     },
     {
       "id": "up-3",
-      "accountId": "acc-principal",
-      "title": "Seguro Coche",
-      "amount": -115.00,
-      "dueDate": "15 nov",
-      "periodicity": "Trimestral",
-      "icon": "car"
+      "titleKey": "emulator.samples.carInsurance",
+      "amount": -115.0,
+      "dueDate": "2026-11-07",
+      "periodicityKey": "emulator.monthly",
+      "emoji": "🚗"
     }
   ],
   "goals": [
     {
       "id": "g-1",
-      "title": "Vacaciones Dehesa",
-      "currentAmount": 350,
+      "nameKey": "emulator.samples.vacation",
+      "emoji": "🏖️",
+      "kind": "savings",
+      "scope": "personal",
+      "savedAmount": 500,
       "targetAmount": 800,
-      "startDate": "01 oct",
-      "endDate": "30 nov 2026",
-      "tag": "Viajes",
-      "scope": "shared"
+      "startDate": "2026-10-01",
+      "endDate": "2026-11-30",
+      "onTrack": true
+    },
+    {
+      "id": "g-2",
+      "nameKey": "emulator.samples.monthlyBudget",
+      "emoji": "🎯",
+      "kind": "budget",
+      "scope": "personal",
+      "targetAmount": 400,
+      "categoryId": "cat-super",
+      "periodicityKey": "emulator.monthly"
+    },
+    {
+      "id": "g-3",
+      "nameKey": "emulator.samples.home",
+      "emoji": "🏡",
+      "kind": "savings",
+      "scope": "shared",
+      "savedAmount": 1840,
+      "targetAmount": 6000,
+      "startDate": "2026-07-01",
+      "endDate": "2027-12-31",
+      "onTrack": false
     }
-  ],
-  "analytics": {
-    "year": "2026",
-    "netBalance": -47.59,
-    "totalIncome": 150.00,
-    "totalExpense": 197.59,
-    "categories": [
-      { "name": "Supermercado", "amount": 64.20, "count": 1, "color": "#10b981" },
-      { "name": "Transporte", "amount": 45.00, "count": 1, "color": "#3b82f6" },
-      { "name": "Restaurantes", "amount": 38.50, "count": 1, "color": "#f59e0b" },
-      { "name": "Fibra & Suministros", "amount": 34.90, "count": 1, "color": "#ec4899" },
-      { "name": "Suscripciones", "amount": 14.99, "count": 1, "color": "#8b5cf6" }
-    ]
-  }
+  ]
 }

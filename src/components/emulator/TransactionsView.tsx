@@ -1,243 +1,173 @@
-import React, { useState, useMemo } from 'react';
-import { useEmulator } from '../../context/EmulatorContext';
+import React, { useMemo, useState } from 'react';
+import { ChevronDown, ChevronLeft, ChevronRight, ListChecks, RefreshCw, Search, SlidersHorizontal } from 'lucide-react';
+import { DEMO_TODAY, useEmulator } from '../../context/EmulatorContext';
 import { useI18n } from '../../context/I18nContext';
-import {
-  ChevronLeft,
-  ChevronRight,
-  ChevronDown,
-  RotateCcw,
-  CheckSquare,
-  Search,
-  RefreshCw,
-  ShoppingBag,
-  Home,
-  Utensils,
-  Car,
-  Smartphone,
-  Zap,
-  Banknote,
-  Target
-} from 'lucide-react';
+import { formatDate } from '../../lib/localeFormat';
+import type { Transaction } from '../../types/emulator';
+import { categoryKey, TransactionRow, useMoney } from './phoneParts';
 
-const CATEGORY_CONFIG: Record<string, { icon: React.ElementType; color: string }> = {
-  'cat-super': { icon: ShoppingBag, color: 'text-emerald-600 dark:text-emerald-400' },
-  'cat-home': { icon: Home, color: 'text-indigo-600 dark:text-indigo-400' },
-  'cat-dine': { icon: Utensils, color: 'text-amber-600 dark:text-amber-400' },
-  'cat-transport': { icon: Car, color: 'text-blue-600 dark:text-blue-400' },
-  'cat-subs': { icon: Smartphone, color: 'text-purple-600 dark:text-purple-400' },
-  'cat-bills': { icon: Zap, color: 'text-pink-600 dark:text-pink-400' },
-  'cat-savings': { icon: Target, color: 'text-cyan-600 dark:text-cyan-400' },
-  'cat-income': { icon: Banknote, color: 'text-pacho-phone-success' },
-};
+type ScopeFilter = 'personal' | 'shared' | 'split';
 
+const SCOPES: { id: ScopeFilter; labelKey: string }[] = [
+  { id: 'personal', labelKey: 'emulator.filterPersonal' },
+  { id: 'shared', labelKey: 'emulator.filterShared' },
+  { id: 'split', labelKey: 'emulator.filterSplit' },
+];
+
+const TOOL_BUTTON =
+  'w-11 h-11 shrink-0 rounded-[12px] border bg-pacho-phone-bgCard flex items-center justify-center transition-colors';
+
+const sumOf = (transactions: Transaction[]) => transactions.reduce((total, tx) => total + tx.amount, 0);
+
+/** Movimientos del mes, agrupados por día. */
 export const TransactionsView: React.FC = () => {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { data } = useEmulator();
-  const [filterScope, setFilterScope] = useState<'all' | 'personal' | 'shared'>('all');
+  const money = useMoney();
+  const [scope, setScope] = useState<ScopeFilter | null>(null);
+  const [onlyRecurring, setOnlyRecurring] = useState(false);
+  const [query, setQuery] = useState('');
 
-  const formatEuro = (val: number) => {
-    return val.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  };
+  const month = DEMO_TODAY.slice(0, 7);
+  const metrics = [
+    {
+      labelKey: 'emulator.incomeTotal',
+      amount: sumOf(data.transactions.filter(tx => tx.type === 'income')),
+      tone: 'text-pacho-phone-success',
+    },
+    {
+      labelKey: 'emulator.spentTotal',
+      amount: -sumOf(data.transactions.filter(tx => tx.type === 'expense')),
+      tone: 'text-pacho-phone-danger',
+    },
+    {
+      labelKey: 'emulator.toPayTotal',
+      amount: -data.upcomingPayments.filter(p => p.dueDate.startsWith(month)).reduce((total, p) => total + p.amount, 0),
+      tone: 'text-pacho-phone-textPrimary',
+    },
+  ];
 
-  const filteredTxs = useMemo(() => {
-    return data.transactions.filter(tx => {
-      if (filterScope === 'personal') return tx.scope === 'personal';
-      if (filterScope === 'shared') return tx.scope === 'shared';
-      return true;
-    });
-  }, [data.transactions, filterScope]);
-
-  const totalIncome = useMemo(() => {
-    return data.transactions
-      .filter(tx => tx.amount > 0)
-      .reduce((sum, tx) => sum + tx.amount, 0);
-  }, [data.transactions]);
-
-  const totalExpense = useMemo(() => {
-    return data.transactions
-      .filter(tx => tx.amount < 0)
-      .reduce((sum, tx) => sum + Math.abs(tx.amount), 0);
-  }, [data.transactions]);
-
-  const totalToPay = useMemo(() => {
-    return data.transactions
-      .filter(tx => tx.scope === 'shared' && tx.paidBy !== data.currentUser.name)
-      .reduce((sum, tx) => sum + Math.abs(tx.amount) / 2, 0);
-  }, [data.transactions, data.currentUser.name]);
+  const days = useMemo(() => {
+    const text = query.trim().toLowerCase();
+    const groups = new Map<string, Transaction[]>();
+    for (const tx of data.transactions) {
+      const account = data.accounts.find(a => a.id === tx.accountId);
+      const haystack = [tx.title, tx.category && t(categoryKey(tx.category)), account && t(account.nameKey), tx.paidBy]
+        .join(' ')
+        .toLowerCase();
+      // La demo no tiene grupos «A pachas»: ese filtro enseña la lista vacía, como en la app.
+      if ((scope && tx.scope !== scope) || (onlyRecurring && !tx.isRecurring) || !haystack.includes(text)) continue;
+      groups.set(tx.date, [...(groups.get(tx.date) ?? []), tx]);
+    }
+    return [...groups];
+  }, [data.transactions, data.accounts, scope, onlyRecurring, query, t]);
 
   return (
-    <div className="flex flex-col gap-3">
-      {/* 1-2. Tarjeta del periodo con sus cifras (.tx-hero-card) */}
-      <div className="bg-pacho-phone-bgCardBrand backdrop-blur-[20px] border border-pacho-phone-border border-t-pacho-phone-edgeBrand rounded-[20px] shadow-phone-sm px-3.5 pt-3 pb-3.5 flex flex-col gap-2.5">
-        <div className="flex items-center justify-center gap-4">
-          <button className="text-pacho-phone-textSecondary hover:text-pacho-phone-textPrimary transition-colors">
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <div className="flex items-center gap-1.5 cursor-pointer px-2.5 py-0.5 rounded-full bg-pacho-phone-bgTertiary border border-pacho-phone-border">
-            <span className="text-sm font-bold text-pacho-phone-textPrimary">Octubre de 2026</span>
-            <ChevronDown className="w-3.5 h-3.5 text-pacho-phone-textSecondary" />
-          </div>
-          <button className="text-pacho-phone-textSecondary hover:text-pacho-phone-textPrimary transition-colors">
-            <ChevronRight className="w-4 h-4" />
-          </button>
+    <div>
+      {/* Resumen del mes (.tx-hero-card) */}
+      <div className="card !rounded-[20px] !border-pacho-phone-edgeBrand px-3.5 pt-3 pb-3.5">
+        <div className="flex items-center justify-between">
+          <MonthArrow>
+            <ChevronLeft size={24} />
+          </MonthArrow>
+          <span className="flex items-center gap-1.5 text-[15.2px] font-bold tracking-[-0.23px]">
+            {formatDate(locale, DEMO_TODAY, 'monthYear')}
+            <ChevronDown size={16} className="text-pacho-phone-textSecondary" aria-hidden="true" />
+          </span>
+          <MonthArrow>
+            <ChevronRight size={24} />
+          </MonthArrow>
         </div>
-
-        <div className="w-full h-px bg-pacho-phone-border opacity-60" />
-
-        <div className="flex items-center justify-between gap-1">
-          <div className="flex-1 min-w-0 flex flex-col items-center text-center px-1 py-0.5">
-            <span className="text-[0.65rem] font-bold text-pacho-phone-textTertiary uppercase tracking-[0.05em] mb-0.5">
-              {t('emulator.incomeTotal')}
-            </span>
-            <span className="max-w-full truncate text-sm font-extrabold text-pacho-phone-success">
-              {formatEuro(totalIncome)} €
-            </span>
-          </div>
-          <div className="w-px h-7 bg-pacho-phone-border opacity-60 shrink-0" />
-          <div className="flex-1 min-w-0 flex flex-col items-center text-center px-1 py-0.5">
-            <span className="text-[0.65rem] font-bold text-pacho-phone-textTertiary uppercase tracking-[0.05em] mb-0.5">
-              {t('emulator.spentTotal')}
-            </span>
-            <span className="max-w-full truncate text-sm font-extrabold text-pacho-phone-danger">
-              {formatEuro(totalExpense)} €
-            </span>
-          </div>
-          <div className="w-px h-7 bg-pacho-phone-border opacity-60 shrink-0" />
-          <div className="flex-1 min-w-0 flex flex-col items-center text-center px-1 py-0.5">
-            <span className="text-[0.65rem] font-bold text-pacho-phone-textTertiary uppercase tracking-[0.05em] mb-0.5">
-              {t('emulator.toPayTotal')}
-            </span>
-            <span className="max-w-full truncate text-sm font-extrabold text-pacho-phone-textPrimary">
-              {formatEuro(totalToPay)} €
-            </span>
-          </div>
+        <div className="my-2.5 h-px bg-pacho-phone-border" />
+        <div className="flex divide-x divide-pacho-phone-border">
+          {metrics.map(({ labelKey, amount, tone }) => (
+            <div key={labelKey} className="flex-1 text-center py-0.5">
+              <p className="text-[12px] leading-[19px] font-bold uppercase tracking-[0.6px] text-pacho-phone-textSecondary">{t(labelKey)}</p>
+              <p className={`mt-0.5 text-[16.3px] leading-[20px] font-extrabold ${tone}`}>{money(amount)}</p>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* 3. Filtros (piel .ui-field) y Refresh */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-        <button className="ui-field px-3 py-1.5 rounded-[14px] text-xs font-medium flex items-center gap-1 shrink-0">
-          <span>Cuenta</span>
-          <ChevronDown className="w-3 h-3 text-pacho-phone-textSecondary" />
-        </button>
-        <button className="ui-field px-3 py-1.5 rounded-[14px] text-xs font-medium flex items-center gap-1 shrink-0">
-          <span>Categoría</span>
-          <ChevronDown className="w-3 h-3 text-pacho-phone-textSecondary" />
-        </button>
-        <button className="ui-field px-3 py-1.5 rounded-[14px] text-xs font-medium flex items-center gap-1 shrink-0">
-          <span>Tipo</span>
-          <ChevronDown className="w-3 h-3 text-pacho-phone-textSecondary" />
-        </button>
-        <button className="ui-field w-8 h-8 rounded-[14px] flex items-center justify-center text-pacho-phone-textAccent shrink-0">
-          <RotateCcw className="w-3.5 h-3.5" />
-        </button>
+      {/* Ámbito (.tx-scope-container): tocar el elegido lo quita */}
+      <div className="mt-[18px] h-10 p-[3px] grid grid-cols-3 rounded-[12px] border border-pacho-phone-border bg-pacho-phone-segmentedTrackBg">
+        {SCOPES.map(({ id, labelKey }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={scope === id}
+            onClick={() => setScope(scope === id ? null : id)}
+            className={`rounded-[8px] text-[13.6px] transition-colors ${
+              scope === id ? 'segmented-pill font-semibold text-pacho-phone-accent' : 'font-medium text-pacho-phone-textSecondary'
+            }`}
+          >
+            {t(labelKey)}
+          </button>
+        ))}
       </div>
 
-      {/* 4. Barra de Selección y Búsqueda */}
-      <div className="flex items-center gap-2">
-        <button className="ui-field px-3 py-2 rounded-[14px] text-xs font-bold flex items-center gap-1.5 shrink-0">
-          <CheckSquare className="w-3.5 h-3.5 text-pacho-phone-textSecondary" />
-          <span>{t('emulator.selectBtn')}</span>
-        </button>
-        <div className="flex-1 relative">
-          <Search className="w-3.5 h-3.5 text-pacho-phone-textSecondary absolute left-3 top-1/2 -translate-y-1/2" />
+      <div className="mt-3 flex gap-2">
+        <label className="relative flex-1 min-w-0">
+          <Search size={24} className="absolute left-2.5 top-2.5 text-pacho-phone-textTertiary" aria-hidden="true" />
           <input
-            type="text"
-            readOnly
+            type="search"
+            value={query}
+            onChange={e => setQuery(e.target.value)}
             placeholder={t('emulator.searchPlaceholder')}
-            className="ui-field w-full pl-8 pr-3 py-1.5 rounded-[14px] text-xs placeholder-pacho-phone-textTertiary focus:outline-none"
+            aria-label={t('emulator.searchPlaceholder')}
+            className="w-full h-11 pl-10 pr-3 rounded-[12px] border border-pacho-phone-border bg-pacho-phone-bgCard text-[15px] text-pacho-phone-textPrimary placeholder:text-pacho-phone-textTertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-pacho-phone-accent"
           />
-        </div>
+        </label>
+        <button
+          type="button"
+          aria-pressed={onlyRecurring}
+          aria-label={t('emulator.filterRecurring')}
+          title={t('emulator.filterRecurring')}
+          onClick={() => setOnlyRecurring(value => !value)}
+          className={`${TOOL_BUTTON} text-pacho-phone-accent ${onlyRecurring ? 'border-pacho-phone-accent' : 'border-pacho-phone-border'}`}
+        >
+          <RefreshCw size={24} />
+        </button>
+        {/* Seleccionar y filtros: de muestra en la demo */}
+        {[ListChecks, SlidersHorizontal].map((Icon, index) => (
+          <span key={index} className={`${TOOL_BUTTON} border-pacho-phone-border`} aria-hidden="true">
+            <Icon size={24} />
+          </span>
+        ))}
       </div>
 
-      {/* 5. Selector Ámbito: Todo / Personal / Compartido (.tx-scope-container .toggle-group) */}
-      <div className="flex p-[3px] rounded-xl bg-pacho-phone-segmentedTrackBg border border-pacho-phone-border">
-        <button
-          onClick={() => setFilterScope('all')}
-          className={`flex-1 min-w-0 py-2 px-3 text-xs font-medium rounded-lg transition-all ${
-            filterScope === 'all'
-              ? 'segmented-pill text-pacho-phone-textPrimary'
-              : 'text-pacho-phone-textSecondary hover:text-pacho-phone-textPrimary'
-          }`}
-        >
-          {t('emulator.filterAll')}
-        </button>
-        <button
-          onClick={() => setFilterScope('personal')}
-          className={`flex-1 min-w-0 py-2 px-3 text-xs font-medium rounded-lg transition-all ${
-            filterScope === 'personal'
-              ? 'segmented-pill text-pacho-phone-textPrimary'
-              : 'text-pacho-phone-textSecondary hover:text-pacho-phone-textPrimary'
-          }`}
-        >
-          {t('emulator.filterPersonal')}
-        </button>
-        <button
-          onClick={() => setFilterScope('shared')}
-          className={`flex-1 min-w-0 py-2 px-3 text-xs font-medium rounded-lg transition-all flex items-center justify-center gap-1 ${
-            filterScope === 'shared'
-              ? 'segmented-pill text-pacho-phone-textPrimary'
-              : 'text-pacho-phone-textSecondary hover:text-pacho-phone-textPrimary'
-          }`}
-        >
-          <img
-            src="/pacho/poses/13_companero.png"
-            alt="Compartido"
-            className="w-3.5 h-3.5 object-contain"
-          />
-          <span>{t('emulator.filterShared')}</span>
-        </button>
-      </div>
-
-      {/* 6. Listado Dinámico */}
-      <div className="flex flex-col gap-3 mt-1">
-        {filteredTxs.map(tx => {
-          const isIncome = tx.amount > 0;
-          const amountClass = isIncome ? 'text-pacho-phone-success' : 'expense';
+      <div className="mt-3 flex flex-col gap-5">
+        {days.length === 0 && (
+          <p className="py-14 text-center text-[14px] text-pacho-phone-textSecondary">{t('emulator.noMovements')}</p>
+        )}
+        {days.map(([date, transactions]) => {
+          const total = sumOf(transactions.filter(tx => tx.type !== 'transfer'));
           return (
-            <div key={tx.id}>
-              <div className="flex items-center justify-between text-xs font-bold mb-1.5 px-0.5">
-                <span className="text-pacho-phone-textSecondary">{tx.dayGroup || tx.date}</span>
-                <span className={`transaction-amount ${amountClass}`}>
-                  {isIncome ? '+' : ''}{formatEuro(tx.amount)} €
+            <section key={date} className="card !rounded-[18px] overflow-hidden">
+              <div className="flex items-center justify-between gap-2 px-3.5 pt-3 pb-2.5 border-b border-pacho-phone-border text-[13.6px] leading-[22px]">
+                <h3 className="font-semibold text-pacho-phone-textSecondary">{formatDate(locale, date, 'full')}</h3>
+                <span className={`font-bold ${total > 0 ? 'text-pacho-phone-success' : 'text-pacho-phone-danger'}`}>
+                  {total > 0 ? '+' : ''}
+                  {money(total)}
                 </span>
               </div>
-              <div className="card p-3 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-pacho-phone-bgTertiary border border-pacho-phone-border flex items-center justify-center shrink-0">
-                    {(() => {
-                      const catCfg = CATEGORY_CONFIG[tx.category] || { icon: ShoppingBag, color: 'text-pacho-phone-textAccent' };
-                      const CategoryIcon = catCfg.icon;
-                      return <CategoryIcon className={`w-5 h-5 ${catCfg.color}`} />;
-                    })()}
-                  </div>
-                  <div className="text-left">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-sm font-medium text-pacho-phone-textPrimary">{tx.title}</span>
-                      {tx.isRecurring && <RefreshCw className="w-3 h-3 text-pacho-phone-textAccent" />}
-                    </div>
-                    <p className="text-[10px] text-pacho-phone-textTertiary mt-0.5 flex items-center gap-1">
-                      <span className="w-3.5 h-3.5 rounded-full bg-pacho-phone-accentGlow text-pacho-phone-textAccent font-bold text-[8px] flex items-center justify-center">
-                        {tx.paidBy[0]}
-                      </span>
-                      <span>{tx.scope === 'shared' ? 'Nuestra' : 'Personal'} · 👤 {tx.paidBy}</span>
-                    </p>
-                  </div>
-                </div>
-                <div className="text-right flex items-center gap-1.5">
-                  <div>
-                    <span className={`transaction-amount text-sm font-bold ${amountClass}`}>
-                      {isIncome ? '+' : ''}{formatEuro(tx.amount)} €
-                    </span>
-                    <p className="text-[10px] text-pacho-phone-textTertiary">{tx.date}</p>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-pacho-phone-textTertiary" />
-                </div>
-              </div>
-            </div>
+              {transactions.map(tx => (
+                <TransactionRow key={tx.id} tx={tx} meta="account" />
+              ))}
+            </section>
           );
         })}
       </div>
     </div>
   );
 };
+
+/** Flecha del mes: la demo solo tiene octubre, así que es decorativa. */
+const MonthArrow: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <span
+    className="w-11 h-11 rounded-full border border-pacho-phone-border bg-pacho-phone-bgGlass flex items-center justify-center"
+    aria-hidden="true"
+  >
+    {children}
+  </span>
+);

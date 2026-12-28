@@ -3,7 +3,6 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useI18n } from '../../context/I18nContext';
 import { usePrefersReducedMotion } from '../../lib/usePrefersReducedMotion';
-import { DashboardView } from '../emulator/DashboardView';
 import { PhoneFrame } from '../landing/PhoneFrame';
 import { APP_URL } from '../landing/ClosingSections';
 import { HERO_SCREENSHOT, POSES } from '../landing/landingMedia';
@@ -100,9 +99,7 @@ export const Hero: React.FC = () => {
             className="lg:col-span-5 flex justify-center"
           >
             <motion.div style={reduced ? undefined : { y: phoneY }} className="relative">
-              <PhoneFrame label={t('hero.phoneLabel')} screenshot={HERO_SCREENSHOT} size="sm">
-                <DashboardView />
-              </PhoneFrame>
+              <PhoneFrame label={t('hero.phoneLabel')} screenshot={HERO_SCREENSHOT} size="sm" eager />
               <img
                 src={POSES.ok.src}
                 width={POSES.ok.width}

@@ -2,13 +2,25 @@ import React, { createContext, useContext, useState } from 'react';
 import initialMockData from '../data/mock-data.json';
 import { Account, Transaction, TransactionType, EmulatorTab, MockDataState } from '../types/emulator';
 
+/** Día en el que transcurre la demo: los movimientos nuevos se apuntan aquí. */
+export const DEMO_TODAY = '2026-10-26';
+
 interface AddTransactionParams {
-  title: string;
+  /** Descripción escrita por la persona (opcional). */
+  title?: string;
+  /** Importe en positivo: el signo lo pone el tipo. */
   amount: number;
   type: TransactionType;
-  accountId?: string;
-  categoryId: string;
+  accountId: string;
+  /** Cuenta que recibe el dinero; solo en transferencias. */
+  targetAccountId?: string;
+  categoryId?: string;
 }
+
+/** Copia nueva de los datos de ejemplo, para que la demo nunca toque el original. */
+const createInitialData = () => structuredClone(initialMockData) as MockDataState;
+
+const addCents = (a: number, b: number) => Number((a + b).toFixed(2));
 
 interface EmulatorContextType {
   data: MockDataState;
@@ -31,7 +43,7 @@ interface EmulatorContextType {
 const EmulatorContext = createContext<EmulatorContextType | undefined>(undefined);
 
 export const EmulatorProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [data, setData] = useState<MockDataState>(() => JSON.parse(JSON.stringify(initialMockData)));
+  const [data, setData] = useState<MockDataState>(createInitialData);
   const [activeAccountId, setActiveAccountId] = useState<string>('acc-principal');
   const [isBalanceHidden, setIsBalanceHidden] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<EmulatorTab>('home');
@@ -68,65 +80,40 @@ export const EmulatorProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setActiveTab(previousTab || 'home');
   };
 
-  const addTransaction = ({
-    title,
-    amount,
-    type,
-    accountId,
-    categoryId,
-  }: AddTransactionParams) => {
-    const targetAccountId = accountId || activeAccount.id;
-    const targetAcc = data.accounts.find(a => a.id === targetAccountId) || activeAccount;
-
-    const absAmount = Math.abs(amount);
-    const signedAmount = type === 'expense' ? -absAmount : absAmount;
-
-    const newTx: Transaction = {
-      id: `tx-${Date.now()}`,
-      accountId: targetAcc.id,
-      title,
-      amount: signedAmount,
-      type,
-      category: categoryId,
-      date: 'Hoy',
-      dayGroup: 'Hoy, 26 de octubre',
-      paidBy: data.currentUser.name,
-      scope: targetAcc.scope,
-    };
-
+  const addTransaction = ({ title, amount, type, accountId, targetAccountId, categoryId }: AddTransactionParams) => {
     setData(prev => {
-      const updatedAccounts = prev.accounts.map(acc => {
-        if (acc.id === targetAcc.id) {
-          const newBalance = Number((acc.balance + signedAmount).toFixed(2));
-          return {
-            ...acc,
-            balance: newBalance,
-          };
-        }
-        return acc;
-      });
-
-      let updatedSafeToSpend = { ...prev.safeToSpend };
-      if (type === 'expense') {
-        const newDaily = Math.max(0, Number((prev.safeToSpend.dailyAmount - absAmount).toFixed(2)));
-        updatedSafeToSpend = {
-          ...prev.safeToSpend,
-          dailyAmount: newDaily,
-          subtitle: `${newDaily.toFixed(2)} € disponibles sin estrés`,
-        };
-      }
+      const signedAmount = type === 'income' ? amount : -amount;
+      const newTx: Transaction = {
+        id: `tx-${Date.now()}`,
+        accountId,
+        title,
+        amount: signedAmount,
+        type,
+        category: categoryId,
+        date: DEMO_TODAY,
+        isNew: true,
+        paidBy: prev.currentUser.name,
+        scope: prev.accounts.find(acc => acc.id === accountId)?.scope ?? 'personal',
+      };
 
       return {
         ...prev,
-        accounts: updatedAccounts,
-        safeToSpend: updatedSafeToSpend,
+        accounts: prev.accounts.map(acc => {
+          if (acc.id === accountId) return { ...acc, balance: addCents(acc.balance, signedAmount) };
+          if (type === 'transfer' && acc.id === targetAccountId) return { ...acc, balance: addCents(acc.balance, amount) };
+          return acc;
+        }),
+        safeToSpend:
+          type === 'expense'
+            ? { dailyAmount: addCents(prev.safeToSpend.dailyAmount, -amount) }
+            : prev.safeToSpend,
         transactions: [newTx, ...prev.transactions],
       };
     });
   };
 
   const resetEmulator = () => {
-    setData(JSON.parse(JSON.stringify(initialMockData)));
+    setData(createInitialData());
     setActiveAccountId('acc-principal');
     setActiveTab('home');
     setPreviousTab('home');

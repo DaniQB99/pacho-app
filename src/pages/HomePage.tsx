@@ -6,9 +6,11 @@ import { ScrollStory } from '../components/landing/ScrollStory';
 import { FeatureSection } from '../components/landing/FeatureSection';
 import { AppCtaLink, CtaSection, EmulatorCta, FaqSection, MobileStickyCta, PrivacySection } from '../components/landing/ClosingSections';
 import { FEATURE_SCREENSHOTS, POSES } from '../components/landing/landingMedia';
+import { ArrowRight } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
+import { Link } from '../components/ui/Link';
 import { usePageMeta } from '../lib/pageMeta';
-import { absoluteUrl } from '../config/site';
+import { SHORTCUTS_ROUTE, absoluteUrl } from '../config/site';
 
 /**
  * Portada por escenas: hero → «Cómo funciona» (escena fija que avanza con el
@@ -53,7 +55,13 @@ export const HomePage: React.FC = () => {
         imageAlt={t('landing.capture.imageAlt')}
         reverse
       >
-        <AppCtaLink className="mt-8 w-full sm:w-auto" />
+        <Link
+          href={SHORTCUTS_ROUTE}
+          className="mt-8 w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-pacho-green hover:bg-pacho-greenBright text-black font-extrabold shadow-xl shadow-pacho-green/25 transition-colors"
+        >
+          <span>{t('landing.capture.cta')}</span>
+          <ArrowRight className="w-5 h-5" aria-hidden="true" />
+        </Link>
       </FeatureSection>
       <FeatureSection
         id="pacho-guia"

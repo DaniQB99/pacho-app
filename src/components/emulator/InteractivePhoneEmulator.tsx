@@ -1,35 +1,37 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useEmulator } from '../../context/EmulatorContext';
 import { useI18n } from '../../context/I18nContext';
+import { fillTemplate } from '../../lib/fillTemplate';
+import { formatMoney } from '../../lib/localeFormat';
+import type { EmulatorTab } from '../../types/emulator';
 import { DashboardView } from './DashboardView';
 import { TransactionsView } from './TransactionsView';
 import { GoalsView } from './GoalsView';
 import { AnalyticsView } from './AnalyticsView';
 import { SettingsView } from './SettingsView';
 import { TransactionModal } from './TransactionModal';
-import {
-  Plus,
-  CheckCircle,
-  RotateCcw,
-  ShieldCheck,
-  LayoutGrid,
-  Settings,
-  Bell,
-  Target,
-  PieChart,
-  ArrowLeftRight,
-  HelpCircle
-} from 'lucide-react';
+import { NavIcon, type NavIconName } from './NavIcon';
+import { HeaderButton } from './phoneParts';
+import { Bell, CheckCircle, ChevronLeft, Info, Plus, RotateCcw, Settings, ShieldCheck } from 'lucide-react';
+
+const TABS: { id: EmulatorTab; icon: NavIconName; labelKey: string }[] = [
+  { id: 'home', icon: 'wallet', labelKey: 'emulator.tabHome' },
+  { id: 'transactions', icon: 'arrows', labelKey: 'emulator.tabMovements' },
+  { id: 'goals', icon: 'target', labelKey: 'emulator.tabGoals' },
+  { id: 'analytics', icon: 'chart', labelKey: 'emulator.tabAnalytics' },
+];
+
+const VIEWS: Record<EmulatorTab, React.FC> = {
+  home: DashboardView,
+  transactions: TransactionsView,
+  goals: GoalsView,
+  analytics: AnalyticsView,
+  settings: SettingsView,
+};
 
 export const InteractivePhoneEmulator: React.FC = () => {
-  const { t } = useI18n();
-  const {
-    data,
-    activeTab,
-    setActiveTab,
-    openSettings,
-    resetEmulator,
-  } = useEmulator();
+  const { t, locale } = useI18n();
+  const { data, activeTab, setActiveTab, openSettings, closeSettings, resetEmulator } = useEmulator();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -38,6 +40,16 @@ export const InteractivePhoneEmulator: React.FC = () => {
     setFeedback(msg);
     setTimeout(() => setFeedback(null), 3000);
   };
+
+  // Cada pantalla se abre desde arriba, como en la app
+  const scrollRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    scrollRef.current?.scrollTo(0, 0);
+  }, [activeTab]);
+
+  const View = VIEWS[activeTab];
+  const activeTabItem = TABS.find(tab => tab.id === activeTab);
+  const openModal = () => setIsModalOpen(true);
 
   return (
     <section id="emulador" className="scroll-mt-20 py-20 lg:py-28 relative overflow-hidden">
@@ -82,7 +94,7 @@ export const InteractivePhoneEmulator: React.FC = () => {
               </p>
 
               <button
-                onClick={() => setIsModalOpen(true)}
+                onClick={openModal}
                 className="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-pacho-green hover:bg-pacho-greenBright text-black font-extrabold text-sm shadow-lg shadow-pacho-green/25 transition-all hover:scale-[1.02]"
               >
                 <Plus className="w-5 h-5" />
@@ -100,12 +112,12 @@ export const InteractivePhoneEmulator: React.FC = () => {
                       {t('emulator.safeToSpend')}
                     </span>
                     <span className="text-[11px] text-slate-500 dark:text-zinc-400">
-                      {data.safeToSpend.dailyAmount.toFixed(2)} € {t('emulator.safeToSpendDaily')}
+                      {formatMoney(locale, Math.max(0, data.safeToSpend.dailyAmount))} {t('emulator.safeToSpendDaily')}
                     </span>
                   </div>
                 </div>
                 <span className="text-xs font-mono font-bold text-pacho-green">
-                  {data.safeToSpend.badge}
+                  {t(data.safeToSpend.dailyAmount < 0 ? 'emulator.overBudget' : 'emulator.onTrack')}
                 </span>
               </div>
             </div>
@@ -117,165 +129,106 @@ export const InteractivePhoneEmulator: React.FC = () => {
 
           {/* Interactive Mobile Device Mockup */}
           <div className="lg:col-span-7 flex justify-center order-1 lg:order-2">
-            {/* Pantalla con las variables de la app (.pacho-phone en src/index.css) */}
-            <div className="pacho-phone w-full max-w-[340px] h-[690px] border-[8px] border-pacho-phone-bezel rounded-[48px] shadow-[0_30px_80px_-20px_rgba(15,23,42,0.45)] dark:shadow-[0_25px_80px_rgba(0,0,0,0.85)] flex flex-col relative overflow-hidden">
-              {/* Phone Notch & Status bar */}
-              <div className="pt-3 px-6 pb-1.5 flex items-center justify-between text-[11px] font-mono text-pacho-phone-textSecondary">
-                <span>09:41</span>
-                <div className="w-20 h-4 bg-black rounded-full" />
-                <span>5G 100%</span>
-              </div>
+            {/* Se dibuja a 390 px, el ancho real, y se reduce al marco (.phone-demo en src/index.css) */}
+            <div className="pacho-phone phone-demo shrink-0 border-[8px] border-pacho-phone-bezel rounded-[48px] shadow-[0_30px_80px_-20px_rgba(15,23,42,0.45)] dark:shadow-[0_25px_80px_rgba(0,0,0,0.85)] relative overflow-hidden">
+              <div className="phone-demo__screen relative flex flex-col">
+                <StatusBar />
 
-              {/* Aviso de éxito (aviso de la app: --success-bg, --success) */}
-              {feedback && (
-                <div className="absolute top-12 left-4 right-4 z-40 p-2.5 rounded-xl auth-toast-success text-xs font-bold shadow-phone-md backdrop-blur-xl flex items-center justify-center gap-2 animate-bounce">
-                  <CheckCircle className="w-4 h-4" />
-                  <span>{feedback}</span>
+                <div role="status" className="absolute top-12 inset-x-4 z-40 pointer-events-none">
+                  {feedback && (
+                    <div className="p-3 rounded-[14px] auth-toast-success text-[14px] font-semibold shadow-phone-md backdrop-blur-xl flex items-center justify-center gap-2">
+                      <CheckCircle size={18} aria-hidden="true" />
+                      {feedback}
+                    </div>
+                  )}
                 </div>
-              )}
 
-              {/* Scrollable Phone Screen Content */}
-              <div className="flex-1 px-4 py-2 overflow-y-auto flex flex-col gap-3 no-scrollbar pb-24">
-                {/* Cabecera de la app (.unified-page-header-*), salvo en Ajustes que tiene la suya */}
-                {activeTab !== 'settings' && (
-                  <div className="flex items-center justify-between pt-1 pb-1">
-                    <div className="flex items-center gap-3">
-                      <div className="relative inline-block">
+                {/* Cabecera (.unified-page-header) */}
+                <div className="shrink-0 h-14 px-4 flex items-center gap-3">
+                  {activeTabItem ? (
+                    <>
+                      <span className="relative shrink-0">
                         <img
                           src={data.currentUser.avatar}
-                          alt={data.currentUser.name}
-                          className="w-10 h-10 rounded-full border border-pacho-phone-border object-contain bg-pacho-phone-bgCard shadow-phone-sm"
+                          alt=""
+                          className="w-11 h-11 rounded-full object-cover object-top bg-pacho-phone-bgCard shadow-phone-sm"
                         />
-                        <span className="absolute -bottom-px -right-px w-[9px] h-[9px] rounded-full bg-pacho-phone-success border-2 border-pacho-phone-appGlowColor" />
+                        <span className="absolute -bottom-px -right-px w-[9px] h-[9px] rounded-full box-content border-2 border-pacho-phone-appGlowColor bg-pacho-phone-success" />
+                      </span>
+                      <h3 className="flex-1 min-w-0 truncate text-[20px] leading-[27px] font-bold tracking-[-0.5px]">
+                        {activeTab === 'home'
+                          ? fillTemplate(t('emulator.greeting'), { name: data.currentUser.name })
+                          : t(activeTabItem.labelKey)}
+                      </h3>
+                      <div className="flex gap-2">
+                        <HeaderButton label={t('emulator.help')}>
+                          <Info size={24} />
+                        </HeaderButton>
+                        <HeaderButton label={t('emulator.notifications')}>
+                          <Bell size={24} />
+                          <span className="absolute top-1 right-0.5 min-w-[19px] h-[18px] px-[5px] rounded-full border border-pacho-phone-bgCard bg-pacho-phone-accent text-pacho-phone-onAccent text-[10.9px] leading-[16px] font-bold">
+                            1
+                          </span>
+                        </HeaderButton>
+                        <HeaderButton label={t('emulator.tabSettings')} onClick={openSettings}>
+                          <Settings size={24} />
+                        </HeaderButton>
+                        {activeTab === 'goals' && (
+                          <HeaderButton label={t('emulator.addExpenseBtn')} onClick={openModal} accent>
+                            <Plus size={24} strokeWidth={2.4} />
+                          </HeaderButton>
+                        )}
                       </div>
-                      <h1 className="text-xl font-black text-pacho-phone-textPrimary tracking-tight">
-                        {activeTab === 'home' && `¡Hola ${data.currentUser.name}!`}
-                        {activeTab === 'transactions' && t('emulator.tabMovements')}
-                        {activeTab === 'goals' && t('emulator.tabGoals')}
-                        {activeTab === 'analytics' && t('emulator.tabAnalytics')}
-                      </h1>
-                    </div>
+                    </>
+                  ) : (
+                    <>
+                      <HeaderButton label={t('emulator.back')} onClick={closeSettings}>
+                        <ChevronLeft size={24} />
+                      </HeaderButton>
+                      <h3 className="flex-1 pr-14 text-center text-[20px] leading-[27px] font-bold tracking-[-0.5px]">
+                        {t('emulator.tabSettings')}
+                      </h3>
+                    </>
+                  )}
+                </div>
 
-                    <div className="flex items-center gap-1.5">
-                      {activeTab === 'goals' && (
+                <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-3.5 pb-[110px]">
+                  <View />
+                </div>
+
+                {/* Barra inferior ([SEC-17]): cápsula de cristal con 4 pestañas y botón «+» aparte */}
+                <div className="absolute bottom-6 inset-x-2.5 z-30 flex items-center gap-2">
+                  <div className="bottom-nav flex-1 min-w-0 h-16 p-[3px] rounded-full flex">
+                    {TABS.map(({ id, icon, labelKey }) => {
+                      const isActive = activeTab === id;
+                      return (
                         <button
-                          className="w-9 h-9 rounded-full bg-pacho-phone-bgCard border border-pacho-phone-border shadow-phone-sm flex items-center justify-center text-pacho-phone-textPrimary hover:border-pacho-phone-borderHover transition-colors"
-                          title="Ayuda"
+                          key={id}
+                          type="button"
+                          onClick={() => setActiveTab(id)}
+                          aria-current={isActive ? 'page' : undefined}
+                          className={`flex-1 min-w-0 rounded-full flex flex-col items-center justify-center gap-0.5 text-[11.3px] leading-[12.4px] font-semibold tracking-[-0.34px] transition-colors ${
+                            isActive ? 'bg-pacho-phone-navBubbleBg text-pacho-phone-accent' : 'text-pacho-phone-textPrimary'
+                          }`}
                         >
-                          <HelpCircle className="w-4 h-4" />
+                          <NavIcon name={icon} active={isActive} />
+                          {t(labelKey)}
                         </button>
-                      )}
-                      <button
-                        className="w-9 h-9 rounded-full bg-pacho-phone-bgCard border border-pacho-phone-border shadow-phone-sm flex items-center justify-center text-pacho-phone-textPrimary hover:border-pacho-phone-borderHover transition-colors"
-                        title="Notificaciones"
-                      >
-                        <Bell className="w-4 h-4" />
-                      </button>
-                      <button
-                        onClick={openSettings}
-                        className="w-9 h-9 rounded-full bg-pacho-phone-bgCard border border-pacho-phone-border shadow-phone-sm flex items-center justify-center text-pacho-phone-textPrimary hover:border-pacho-phone-borderHover transition-colors"
-                        title={t('emulator.tabSettings')}
-                      >
-                        <Settings className="w-4 h-4" />
-                      </button>
-                      {(activeTab === 'transactions' || activeTab === 'goals') && (
-                        <button
-                          onClick={() => setIsModalOpen(true)}
-                          className="w-9 h-9 rounded-full bg-pacho-phone-accent text-white shadow-[0_3px_12px_var(--accent-primary-glow)] flex items-center justify-center hover:brightness-110 transition"
-                          title="Nuevo"
-                        >
-                          <Plus className="w-4 h-4 stroke-[3]" />
-                        </button>
-                      )}
-                    </div>
+                      );
+                    })}
                   </div>
-                )}
-
-                {/* Vista Activa */}
-                {activeTab === 'home' && <DashboardView />}
-                {activeTab === 'transactions' && <TransactionsView />}
-                {activeTab === 'goals' && <GoalsView onOpenNewModal={() => setIsModalOpen(true)} />}
-                {activeTab === 'analytics' && <AnalyticsView />}
-                {activeTab === 'settings' && <SettingsView />}
-              </div>
-
-              {/* Barra inferior de la app ([SEC-17]): cápsula de cristal con 4 pestañas y botón «+» aparte */}
-              <div className="absolute bottom-2 left-2 right-2 flex items-center gap-1.5 z-30">
-                <div className="bottom-nav flex-1 min-w-0 h-14 p-[3px] rounded-full flex items-stretch">
                   <button
-                    onClick={() => setActiveTab('home')}
-                    className={`flex-1 min-w-0 rounded-full flex flex-col items-center justify-center gap-0.5 transition-colors ${
-                      activeTab === 'home'
-                        ? 'bg-pacho-phone-navBubbleBg text-pacho-phone-accent'
-                        : 'text-pacho-phone-textPrimary opacity-90'
-                    }`}
-                    title={t('emulator.tabHome')}
+                    type="button"
+                    onClick={openModal}
+                    aria-label={t('emulator.addExpenseBtn')}
+                    className="w-16 h-16 shrink-0 rounded-full bg-phone-accent-gradient text-pacho-phone-onAccent shadow-phone-nav flex items-center justify-center active:scale-95 transition-transform"
                   >
-                    <LayoutGrid className="w-5 h-5 shrink-0" />
-                    <span className="max-w-full truncate text-[9.5px] font-semibold leading-tight tracking-[-0.03em]">
-                      {t('emulator.tabHome')}
-                    </span>
-                  </button>
-                  <button
-                    onClick={() => setActiveTab('transactions')}
-                    className={`flex-1 min-w-0 rounded-full flex flex-col items-center justify-center gap-0.5 transition-colors ${
-                      activeTab === 'transactions'
-                        ? 'bg-pacho-phone-navBubbleBg text-pacho-phone-accent'
-                        : 'text-pacho-phone-textPrimary opacity-90'
-                    }`}
-                    title={t('emulator.tabMovements')}
-                  >
-                    <ArrowLeftRight className="w-5 h-5 shrink-0" />
-                    <span className="max-w-full truncate text-[9.5px] font-semibold leading-tight tracking-[-0.03em]">
-                      {t('emulator.tabMovements')}
-                    </span>
-                  </button>
-                  <button
-                    onClick={() => setActiveTab('goals')}
-                    className={`flex-1 min-w-0 rounded-full flex flex-col items-center justify-center gap-0.5 transition-colors ${
-                      activeTab === 'goals'
-                        ? 'bg-pacho-phone-navBubbleBg text-pacho-phone-accent'
-                        : 'text-pacho-phone-textPrimary opacity-90'
-                    }`}
-                    title={t('emulator.tabGoals')}
-                  >
-                    <Target className="w-5 h-5 shrink-0" />
-                    <span className="max-w-full truncate text-[9.5px] font-semibold leading-tight tracking-[-0.03em]">
-                      {t('emulator.tabGoals')}
-                    </span>
-                  </button>
-                  <button
-                    onClick={() => setActiveTab('analytics')}
-                    className={`flex-1 min-w-0 rounded-full flex flex-col items-center justify-center gap-0.5 transition-colors ${
-                      activeTab === 'analytics'
-                        ? 'bg-pacho-phone-navBubbleBg text-pacho-phone-accent'
-                        : 'text-pacho-phone-textPrimary opacity-90'
-                    }`}
-                    title={t('emulator.tabAnalytics')}
-                  >
-                    <PieChart className="w-5 h-5 shrink-0" />
-                    <span className="max-w-full truncate text-[9.5px] font-semibold leading-tight tracking-[-0.03em]">
-                      {t('emulator.tabAnalytics')}
-                    </span>
+                    <Plus size={28} />
                   </button>
                 </div>
 
-                {/* Botón «+» (.bottom-nav-add-btn): --accent-gradient y --on-accent */}
-                <button
-                  onClick={() => setIsModalOpen(true)}
-                  className="w-14 h-14 shrink-0 rounded-full bg-phone-accent-gradient text-pacho-phone-onAccent shadow-phone-nav flex items-center justify-center active:scale-95 transition-transform"
-                  title={t('emulator.addExpenseBtn')}
-                >
-                  <Plus className="w-7 h-7" />
-                </button>
+                {isModalOpen && <TransactionModal onClose={() => setIsModalOpen(false)} onSuccess={showToast} />}
               </div>
-
-              {/* Bottom Sheet Modal de Nueva Transacción / Gasto / Ingreso / Transferencia */}
-              <TransactionModal
-                isOpen={isModalOpen}
-                onClose={() => setIsModalOpen(false)}
-                onSuccess={showToast}
-              />
             </div>
           </div>
         </div>
@@ -283,3 +236,19 @@ export const InteractivePhoneEmulator: React.FC = () => {
     </section>
   );
 };
+
+/** Barra de estado del móvil: hora, isla y señal. */
+const StatusBar: React.FC = () => (
+  <div className="relative shrink-0 h-11 px-9 pt-2 flex items-center justify-between text-[16px] font-semibold" aria-hidden="true">
+    <span>9:41</span>
+    <span className="absolute top-2.5 left-1/2 -translate-x-1/2 w-24 h-6 rounded-full bg-black" />
+    <svg width="66" height="13" viewBox="0 0 66 13" fill="currentColor">
+      <path d="M0 9a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v3H0zM4.7 7a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v5h-3zM9.4 4a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v8h-3zM14.1 1a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v11h-3z" />
+      <path d="M29.5 11.8l2-2.2a3 3 0 0 0-4 0z" />
+      <path d="M22.7 4.2a9.8 9.8 0 0 1 13.6 0M25.2 7a6.2 6.2 0 0 1 8.6 0" fill="none" stroke="currentColor" strokeWidth="1.7" />
+      <rect x="42.5" y="0.5" width="20" height="11" rx="3.3" fill="none" stroke="currentColor" strokeOpacity="0.45" />
+      <rect x="44" y="2" width="17" height="8" rx="2" />
+      <rect x="64" y="4" width="1.3" height="4" rx="0.6" opacity="0.5" />
+    </svg>
+  </div>
+);

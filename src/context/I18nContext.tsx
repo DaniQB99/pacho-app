@@ -1,8 +1,9 @@
 import React, { createContext, useContext, useState, useMemo } from 'react';
 import esTranslations from '../locales/es.json';
 import enTranslations from '../locales/en.json';
+import type { SupportedLocale } from '../lib/localeFormat';
 
-type Locale = 'es' | 'en';
+type Locale = SupportedLocale;
 
 type TranslationsDict = Record<string, unknown>;
 
