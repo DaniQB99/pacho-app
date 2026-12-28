@@ -29,13 +29,17 @@ export const SectionLabel: React.FC<{ children: React.ReactNode }> = ({ children
   </span>
 );
 
-/** Pose de Pacho con un halo, como imagen provisional de una sección. */
+/**
+ * Pose de Pacho con un halo, como imagen provisional de una sección. A todo el
+ * ancho para reservar el hueco antes de cargar: si no, la página crece al bajar
+ * y las anclas se quedan cortas.
+ */
 export const PoseFigure: React.FC<{ pose: PoseImage; alt: string; className?: string }> = ({
   pose,
   alt,
   className = 'max-w-[320px] sm:max-w-[380px]',
 }) => (
-  <div className="relative flex justify-center">
+  <div className="relative flex w-full justify-center">
     <div
       className="absolute inset-x-8 top-1/4 bottom-8 rounded-full bg-pacho-green/20 blur-[80px] pointer-events-none"
       aria-hidden="true"
@@ -77,8 +81,8 @@ export const FeatureSection: React.FC<FeatureSectionProps> = ({
         muted ? 'bg-slate-100/70 dark:bg-[#0b0f0e]' : ''
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-        <Reveal className={`flex flex-col items-start ${reverse ? 'lg:order-2' : ''}`}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <Reveal className={`flex flex-col items-start ${reverse ? 'md:order-2' : ''}`}>
           <SectionLabel>{label}</SectionLabel>
           <h2
             id={titleId}
@@ -91,7 +95,7 @@ export const FeatureSection: React.FC<FeatureSectionProps> = ({
           </p>
           {children}
         </Reveal>
-        <Parallax className={`flex justify-center ${reverse ? 'lg:order-1' : ''}`}>
+        <Parallax className={`flex justify-center ${reverse ? 'md:order-1' : ''}`}>
           {screenshot ? (
             <PhoneFrame label={imageAlt} screenshot={screenshot} />
           ) : (

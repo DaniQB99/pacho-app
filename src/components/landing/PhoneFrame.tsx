@@ -7,12 +7,16 @@ import { SCREENSHOT_SIZE, type ScreenshotSet } from './landingMedia';
 const SCREEN_WIDTH = 310;
 const SCREEN_HEIGHT = 674;
 const SCALES = { sm: 0.8, md: 1 } as const;
+const BEZEL = 16;
+/** Cabecera fija (80 px) y un respiro de 16 px arriba y abajo. */
+const FIT_HEIGHT = `min(${SCREEN_HEIGHT + BEZEL}px, calc(100vh - 112px))`;
 
 interface PhoneFrameProps {
   /** Descripción de lo que se ve en la pantalla. */
   label: string;
   screenshot: ScreenshotSet;
-  size?: keyof typeof SCALES;
+  /** `fit`: tamaño `md`, reducido si no cabe en el alto de la ventana. */
+  size?: keyof typeof SCALES | 'fit';
   /** Cárgala ya: solo para la que se ve al abrir la página. */
   eager?: boolean;
   className?: string;
@@ -31,14 +35,21 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({
 }) => {
   const { locale } = useI18n();
   const { theme } = useTheme();
-  const scale = SCALES[size];
-  const width = Math.round(SCREEN_WIDTH * scale);
-  const height = Math.round(SCREEN_HEIGHT * scale);
+  const frameSize =
+    size === 'fit'
+      ? {
+          height: FIT_HEIGHT,
+          width: `calc((${FIT_HEIGHT} - ${BEZEL}px) * ${SCREEN_WIDTH / SCREEN_HEIGHT} + ${BEZEL}px)`,
+        }
+      : {
+          width: Math.round(SCREEN_WIDTH * SCALES[size]) + BEZEL,
+          height: Math.round(SCREEN_HEIGHT * SCALES[size]) + BEZEL,
+        };
 
   return (
     <div
       className={`pacho-phone relative shrink-0 rounded-[44px] border-[8px] border-pacho-phone-bezel shadow-[0_30px_80px_-20px_rgba(15,23,42,0.45)] dark:shadow-[0_30px_80px_-10px_rgba(0,0,0,0.85)] overflow-hidden ${className}`}
-      style={{ width: width + 16, height: height + 16 }}
+      style={frameSize}
     >
       <div className="absolute top-[1.2%] left-1/2 -translate-x-1/2 w-[25%] h-[2.8%] rounded-full bg-black z-20" aria-hidden="true" />
       <img

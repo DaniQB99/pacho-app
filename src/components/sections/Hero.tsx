@@ -24,10 +24,10 @@ export const Hero: React.FC = () => {
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-14 lg:gap-8 items-center">
+        <div className="grid md:grid-cols-12 gap-14 md:gap-8 items-center">
           <motion.div
             style={reduced ? undefined : { opacity: copyOpacity }}
-            className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left"
+            className="md:col-span-7 flex flex-col items-center md:items-start text-center md:text-left"
           >
             <motion.span
               initial={{ opacity: 0, y: -10 }}
@@ -42,7 +42,7 @@ export const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-slate-900 dark:text-white"
+              className="text-4xl sm:text-6xl md:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-slate-900 dark:text-white"
             >
               {t('hero.titleLine1')}{' '}
               <span className="bg-gradient-to-r from-pacho-greenDark via-pacho-green to-emerald-400 bg-clip-text text-transparent">
@@ -63,7 +63,7 @@ export const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="mt-8 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
+              className="mt-8 flex flex-col sm:flex-row md:flex-wrap items-center gap-4 w-full sm:w-auto"
             >
               <a
                 href={APP_URL}
@@ -86,7 +86,7 @@ export const Hero: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.45 }}
-              className="mt-4 text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400"
+              className="mt-4 md:max-w-xs lg:max-w-none text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400"
             >
               {t('hero.microcopy')}
             </motion.p>
@@ -96,7 +96,7 @@ export const Hero: React.FC = () => {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-5 flex justify-center"
+            className="md:col-span-5 flex justify-center"
           >
             <motion.div style={reduced ? undefined : { y: phoneY }} className="relative">
               <PhoneFrame label={t('hero.phoneLabel')} screenshot={HERO_SCREENSHOT} size="sm" eager />
@@ -106,7 +106,7 @@ export const Hero: React.FC = () => {
                 height={POSES.ok.height}
                 alt={t('hero.mascotAlt')}
                 decoding="async"
-                className="absolute -left-16 sm:-left-28 -bottom-6 w-28 sm:w-36 h-auto drop-shadow-2xl"
+                className="absolute -left-16 sm:-left-28 md:-left-16 lg:-left-28 -bottom-6 w-28 sm:w-36 md:w-28 lg:w-36 h-auto drop-shadow-2xl"
               />
             </motion.div>
           </motion.div>

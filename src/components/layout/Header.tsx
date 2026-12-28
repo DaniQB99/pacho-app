@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useI18n } from '../../context/I18nContext';
 import { useTheme } from '../../context/ThemeContext';
 import { Sun, Moon, Globe, Menu, X, ArrowUpRight } from 'lucide-react';
@@ -23,6 +23,16 @@ export const Header: React.FC = () => {
   // Fuera de la portada, las anclas apuntan a la portada (/#seccion).
   const isHome = usePathname() === '/';
   const anchorBase = isHome ? '' : '/';
+
+  // Escape cierra el menú desplegable.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
 
   const toggleLanguage = () => {
     setLocale(locale === 'es' ? 'en' : 'es');
@@ -137,7 +147,7 @@ export const Header: React.FC = () => {
         <nav
           id="menu-movil"
           aria-label={t('nav.mainLabel')}
-          className="lg:hidden px-4 pt-3 pb-6 border-t border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#0c100e] flex flex-col gap-2"
+          className="lg:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain px-4 pt-3 pb-6 border-t border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#0c100e] flex flex-col gap-2"
         >
           {NAV_ITEMS.map((item) => (
             <a
