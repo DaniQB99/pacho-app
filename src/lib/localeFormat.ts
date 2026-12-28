@@ -31,15 +31,10 @@ export function formatDate(locale: SupportedLocale, isoDay: string, style: DateS
   return capitalize(formatter.format(new Date(isoDay)));
 }
 
+/** Periodo como lo escribe la app, con el año solo al final: «1 jun - 30 jun 2027». */
 export function formatDateRange(locale: SupportedLocale, startDay: string, endDay: string): string {
-  return new Intl.DateTimeFormat(LOCALE_TAGS[locale], {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: TIME_ZONE,
-  })
-    .formatRange(new Date(startDay), new Date(endDay))
-    .replace(/\s*–\s*/, ' - '); // Como lo escribe la app
+  const end = new Intl.DateTimeFormat(LOCALE_TAGS[locale], { ...DATE_STYLES.short, year: 'numeric', timeZone: TIME_ZONE });
+  return `${formatDate(locale, startDay, 'short')} - ${end.format(new Date(endDay))}`;
 }
 
 /** Importe en euros: «3036,77 €» en español, «€3,036.77» en inglés. */

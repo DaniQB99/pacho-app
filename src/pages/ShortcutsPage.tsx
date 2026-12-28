@@ -123,7 +123,7 @@ export const ShortcutsPage: React.FC = () => {
                     aria-labelledby={`anadir-${id} atajo-${id}`}
                     className={`mt-auto lg:mt-0 shrink-0 ${SECONDARY_CLASS}`}
                   >
-                    <Plus className="h-4 w-4 text-pacho-greenDark dark:text-pacho-green" aria-hidden="true" />
+                    <Plus className="h-4 w-4 text-pacho-greenInk dark:text-pacho-green" aria-hidden="true" />
                     {t('shortcuts.add')}
                   </a>
                 </article>
@@ -168,7 +168,7 @@ export const ShortcutsPage: React.FC = () => {
                     {t(`shortcuts.steps.${step}.title`)}
                   </h3>
                 </div>
-                <ul className="mt-4 mb-5 flex list-disc flex-col gap-2 pl-5 text-base leading-relaxed text-slate-600 marker:text-pacho-green dark:text-zinc-300">
+                <ul className="mt-4 mb-5 flex list-disc flex-col gap-2 pl-5 text-base leading-relaxed text-slate-600 marker:text-pacho-greenInk dark:marker:text-pacho-green dark:text-zinc-300">
                   {STEP_LINES.map((line) => (
                     <li key={line}>{t(`shortcuts.steps.${step}.${line}`)}</li>
                   ))}
@@ -177,7 +177,7 @@ export const ShortcutsPage: React.FC = () => {
                   type="button"
                   onClick={() => playFrom(VIDEO_CHAPTERS[step])}
                   aria-label={`${t('shortcuts.guide.watch')}: ${t(`shortcuts.steps.${step}.title`)}`}
-                  className="mt-auto min-h-11 inline-flex items-center gap-2 self-start rounded-xl font-semibold text-pacho-greenDark dark:text-pacho-green underline-offset-4 hover:underline"
+                  className="mt-auto min-h-11 inline-flex items-center gap-2 self-start rounded-xl font-semibold text-pacho-greenInk dark:text-pacho-green underline-offset-4 hover:underline"
                 >
                   <Play className="h-4 w-4" aria-hidden="true" />
                   {t('shortcuts.guide.watch')}

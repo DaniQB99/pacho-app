@@ -4,7 +4,7 @@ import { Hero } from '../components/sections/Hero';
 import { InteractivePhoneEmulator } from '../components/emulator/InteractivePhoneEmulator';
 import { ScrollStory } from '../components/landing/ScrollStory';
 import { FeatureSection } from '../components/landing/FeatureSection';
-import { AppCtaLink, CtaSection, EmulatorCta, FaqSection, PrivacySection } from '../components/landing/ClosingSections';
+import { CtaSection, EmulatorCta, FaqSection, PrivacySection } from '../components/landing/ClosingSections';
 import { FEATURE_SCREENSHOTS, POSES } from '../components/landing/landingMedia';
 import { ArrowRight } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
@@ -42,9 +42,7 @@ export const HomePage: React.FC = () => {
         pose={POSES.companions}
         imageAlt={t('landing.audience.imageAlt')}
         muted
-      >
-        <AppCtaLink className="mt-8 w-full sm:w-auto" />
-      </FeatureSection>
+      />
       <FeatureSection
         id="captura"
         label={t('landing.capture.label')}

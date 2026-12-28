@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { useI18n } from '../../context/I18nContext';
 import { usePrefersReducedMotion } from '../../lib/usePrefersReducedMotion';
 import { useMediaQuery } from '../../lib/useMediaQuery';
@@ -32,12 +32,15 @@ const StepPhone: React.FC<{ id: StoryStepId; size?: 'sm' | 'fit' }> = ({ id, siz
 
 /**
  * «Cómo funciona» como escena fija: el texto y la pantalla del móvil avanzan
- * con el scroll y retroceden al subir. En móvil y tablet, en ventanas muy bajas
- * o con menos movimiento se muestra como secciones normales una tras otra (mismo contenido).
+ * con el scroll y retroceden al subir. En tablet, en ventanas muy bajas o con
+ * menos movimiento son secciones normales una tras otra, y en móvil un carrusel
+ * que se pasa con el dedo (mismo contenido).
  */
 export const ScrollStory: React.FC = () => {
   const reduced = usePrefersReducedMotion();
   const isDesktop = useMediaQuery('(min-width: 1024px) and (min-height: 560px)');
+  const isPhone = useMediaQuery('(max-width: 767px)');
+  if (isPhone) return <CarouselStory />;
   return reduced || !isDesktop ? <StackedStory /> : <StickyStory />;
 };
 
@@ -48,10 +51,41 @@ const StoryHeading: React.FC<{ center?: boolean }> = ({ center }) => {
       <SectionLabel>{t('landing.story.label')}</SectionLabel>
       <h2
         id="como-funciona-titulo"
-        className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-slate-900 dark:text-white"
+        className="mt-4 text-balance text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-slate-900 dark:text-white"
       >
         {t('landing.story.title')}
       </h2>
+    </div>
+  );
+};
+
+/** Botones de paso: marcan el activo y saltan a cada uno. */
+const StepDots: React.FC<{ active: number; onSelect: (step: number) => void; className?: string }> = ({
+  active,
+  onSelect,
+  className = '',
+}) => {
+  const { t } = useI18n();
+  return (
+    <div className={`flex items-center gap-2 ${className}`} role="group" aria-label={t('landing.story.label')}>
+      {STEPS.map(({ id }, i) => (
+        <button
+          key={id}
+          type="button"
+          onClick={() => onSelect(i)}
+          aria-label={fillTemplate(t('landing.goToStep'), { title: t(stepKey(id, 'title')) })}
+          aria-current={i === active ? 'step' : undefined}
+          className="group min-h-11 min-w-11 flex items-center justify-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-pacho-green"
+        >
+          <span
+            className={`block h-1.5 rounded-full transition-all duration-300 ${
+              i === active
+                ? 'w-10 bg-pacho-green'
+                : 'w-5 bg-slate-300 group-hover:bg-slate-400 dark:bg-white/15 dark:group-hover:bg-white/30'
+            }`}
+          />
+        </button>
+      ))}
     </div>
   );
 };
@@ -126,7 +160,7 @@ const StickyStory: React.FC = () => {
                     i === active ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
                   }`}
                 >
-                  <p className="text-sm font-bold text-pacho-greenDark dark:text-pacho-green">
+                  <p className="text-sm font-bold text-pacho-greenInk dark:text-pacho-green">
                     {fillTemplate(t('landing.stepOf'), { current: i + 1, total: STEPS.length })} · {t(stepKey(id, 'label'))}
                   </p>
                   <h3 className="mt-2 text-2xl xl:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
@@ -140,26 +174,7 @@ const StickyStory: React.FC = () => {
             </ol>
 
             {/* Progreso de la escena y salto a cada paso (scroll nativo). */}
-            <div className="mt-10 flex items-center gap-2" role="group" aria-label={t('landing.story.label')}>
-              {STEPS.map(({ id }, i) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => goToStep(i)}
-                  aria-label={fillTemplate(t('landing.goToStep'), { title: t(stepKey(id, 'title')) })}
-                  aria-current={i === active ? 'step' : undefined}
-                  className="group min-h-11 min-w-11 flex items-center justify-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-pacho-green"
-                >
-                  <span
-                    className={`block h-1.5 rounded-full transition-all duration-300 ${
-                      i === active
-                        ? 'w-10 bg-pacho-green'
-                        : 'w-5 bg-slate-300 group-hover:bg-slate-400 dark:bg-white/15 dark:group-hover:bg-white/30'
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
+            <StepDots active={active} onSelect={goToStep} className="mt-10" />
             <div className="mt-2 h-0.5 w-full max-w-xs rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden" aria-hidden="true">
               <div
                 className="h-full bg-pacho-green origin-left"
@@ -182,6 +197,67 @@ const StickyStory: React.FC = () => {
   );
 };
 
+/** Móvil: los pasos en un carrusel nativo (scroll-snap), con botones para saltar a cada uno. */
+const CarouselStory: React.FC = () => {
+  const { t } = useI18n();
+  const reduced = usePrefersReducedMotion();
+  const listRef = useRef<HTMLOListElement>(null);
+  const [active, setActive] = useState(0);
+
+  /** Desplazamiento que deja centrado un paso. */
+  const offsetOf = (list: HTMLOListElement, step: number) => {
+    const slide = list.children[step] as HTMLElement;
+    return slide.offsetLeft - (list.clientWidth - slide.offsetWidth) / 2;
+  };
+
+  const onScroll = () => {
+    const list = listRef.current;
+    if (!list) return;
+    const distances = STEPS.map((_, i) => Math.abs(offsetOf(list, i) - list.scrollLeft));
+    setActive(distances.indexOf(Math.min(...distances)));
+  };
+
+  const goToStep = (step: number) => {
+    const list = listRef.current;
+    list?.scrollTo({ left: offsetOf(list, step), behavior: reduced ? 'auto' : 'smooth' });
+  };
+
+  return (
+    <section id="como-funciona" aria-labelledby="como-funciona-titulo" className="scroll-mt-20 py-16 overflow-hidden">
+      <div className="px-4 sm:px-6">
+        <Reveal>
+          <StoryHeading center />
+        </Reveal>
+      </div>
+      <ol
+        ref={listRef}
+        onScroll={onScroll}
+        tabIndex={0}
+        aria-labelledby="como-funciona-titulo"
+        className="relative mt-10 pb-4 flex gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar px-[7vw] focus-visible:outline focus-visible:outline-2 focus-visible:outline-pacho-green"
+      >
+        {STEPS.map(({ id }, i) => (
+          <li key={id} className="w-[86vw] shrink-0 snap-center flex flex-col items-center overflow-hidden rounded-[32px] border border-black/[0.08] bg-white px-1 pt-7 pb-8 text-center dark:border-white/[0.07] dark:bg-[#111614]">
+            <div className="flex-1 px-4">
+              <p className="text-sm font-bold text-pacho-greenInk dark:text-pacho-green">
+                {fillTemplate(t('landing.stepOf'), { current: i + 1, total: STEPS.length })} · {t(stepKey(id, 'label'))}
+              </p>
+              <h3 className="mt-2 text-balance text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                {t(stepKey(id, 'title'))}
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-zinc-300">{t(stepKey(id, 'body'))}</p>
+            </div>
+            <div className="mt-8">
+              <StepPhone id={id} size="sm" />
+            </div>
+          </li>
+        ))}
+      </ol>
+      <StepDots active={active} onSelect={goToStep} className="justify-center" />
+    </section>
+  );
+};
+
 const StackedStory: React.FC = () => {
   const { t } = useI18n();
   return (
@@ -194,7 +270,7 @@ const StackedStory: React.FC = () => {
           {STEPS.map(({ id }, i) => (
             <li key={id} className="grid md:grid-cols-2 gap-10 lg:gap-20 items-center">
               <Reveal className={i % 2 === 1 ? 'md:order-2' : ''}>
-                <p className="text-sm font-bold text-pacho-greenDark dark:text-pacho-green">
+                <p className="text-sm font-bold text-pacho-greenInk dark:text-pacho-green">
                   {fillTemplate(t('landing.stepOf'), { current: i + 1, total: STEPS.length })} · {t(stepKey(id, 'label'))}
                 </p>
                 <h3 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">

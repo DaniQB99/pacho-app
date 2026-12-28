@@ -24,7 +24,7 @@ interface FeatureSectionProps {
 }
 
 export const SectionLabel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span className="inline-flex items-center px-3 py-1 rounded-full bg-pacho-green/10 border border-pacho-green/25 text-pacho-greenDark dark:text-pacho-green text-xs font-bold uppercase tracking-wider">
+  <span className="inline-flex items-center px-3 py-1 rounded-full bg-pacho-green/10 border border-pacho-green/25 text-pacho-greenInk dark:text-pacho-green text-xs font-bold uppercase tracking-wider">
     {children}
   </span>
 );
@@ -77,7 +77,7 @@ export const FeatureSection: React.FC<FeatureSectionProps> = ({
     <section
       id={id}
       aria-labelledby={titleId}
-      className={`scroll-mt-20 py-24 lg:py-32 overflow-hidden transition-colors ${
+      className={`scroll-mt-20 py-16 md:py-24 lg:py-32 overflow-hidden transition-colors ${
         muted ? 'bg-slate-100/70 dark:bg-[#0b0f0e]' : ''
       }`}
     >
@@ -86,7 +86,7 @@ export const FeatureSection: React.FC<FeatureSectionProps> = ({
           <SectionLabel>{label}</SectionLabel>
           <h2
             id={titleId}
-            className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-slate-900 dark:text-white"
+            className="mt-4 text-balance text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-slate-900 dark:text-white"
           >
             {title}
           </h2>

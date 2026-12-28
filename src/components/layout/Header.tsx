@@ -44,7 +44,7 @@ export const Header: React.FC = () => {
     <header className="sticky top-0 z-50 w-full border-b border-black/[0.08] dark:border-white/[0.08] liquid-glass">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Brand */}
-        <a href={isHome ? '#' : '/'} className="flex items-center gap-3 group">
+        <a href={isHome ? '#' : '/'} className="flex items-center gap-2 min-[360px]:gap-3 group">
           <div className="w-10 h-10 rounded-2xl overflow-hidden shadow-lg shadow-pacho-green/20 group-hover:scale-105 transition-transform">
             <img
               src="/pacho-icon-192.png"
@@ -56,10 +56,10 @@ export const Header: React.FC = () => {
             />
           </div>
           <div className="flex flex-col">
-            <span className="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white group-hover:text-pacho-green transition-colors">
+            <span className="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white group-hover:text-pacho-greenInk dark:group-hover:text-pacho-green transition-colors">
               Pacho
             </span>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-pacho-green -mt-1 font-bold">
+            <span className="hidden min-[360px]:block text-[10px] font-mono uppercase tracking-wider text-pacho-greenInk dark:text-pacho-green -mt-1 font-bold">
               Finanzas a pachas
             </span>
           </div>
@@ -71,14 +71,14 @@ export const Header: React.FC = () => {
             <a
               key={item.anchor}
               href={`${anchorBase}#${item.anchor}`}
-              className="min-h-11 inline-flex items-center text-sm font-medium text-slate-600 hover:text-pacho-green dark:text-zinc-400 dark:hover:text-pacho-green transition-colors"
+              className="min-h-11 inline-flex items-center text-sm font-medium text-slate-600 hover:text-pacho-greenInk dark:hover:text-pacho-green dark:text-zinc-400 transition-colors"
             >
               {t(item.key)}
             </a>
           ))}
           <Link
             href={SHORTCUTS_ROUTE}
-            className="min-h-11 inline-flex items-center text-sm font-medium text-slate-600 hover:text-pacho-green dark:text-zinc-400 dark:hover:text-pacho-green transition-colors"
+            className="min-h-11 inline-flex items-center text-sm font-medium text-slate-600 hover:text-pacho-greenInk dark:hover:text-pacho-green dark:text-zinc-400 transition-colors"
           >
             {t('nav.shortcuts')}
           </Link>
@@ -91,9 +91,9 @@ export const Header: React.FC = () => {
             onClick={toggleLanguage}
             aria-label={languageLabel}
             title={languageLabel}
-            className="min-h-11 flex items-center gap-1.5 px-3 rounded-xl text-xs font-semibold border border-black/10 hover:border-pacho-green text-slate-700 hover:text-pacho-green dark:border-white/10 dark:text-zinc-300 dark:hover:border-pacho-green dark:hover:text-pacho-green transition-all"
+            className="min-h-11 flex items-center gap-1.5 px-3 rounded-xl text-xs font-semibold border border-black/10 hover:border-pacho-green text-slate-700 hover:text-pacho-greenInk dark:hover:text-pacho-green dark:border-white/10 dark:text-zinc-300 dark:hover:border-pacho-green transition-all"
           >
-            <Globe className="w-3.5 h-3.5 text-pacho-green" aria-hidden="true" />
+            <Globe className="w-3.5 h-3.5 text-pacho-greenInk dark:text-pacho-green" aria-hidden="true" />
             <span className="uppercase">{locale}</span>
           </button>
 
@@ -102,7 +102,7 @@ export const Header: React.FC = () => {
             onClick={toggleTheme}
             aria-label={themeLabel}
             title={themeLabel}
-            className="w-11 h-11 flex items-center justify-center rounded-xl text-slate-700 hover:text-pacho-green border border-black/10 hover:border-pacho-green dark:border-white/10 dark:text-zinc-400 dark:hover:text-pacho-green transition-all"
+            className="w-11 h-11 flex items-center justify-center rounded-xl text-slate-700 hover:text-pacho-greenInk dark:hover:text-pacho-green border border-black/10 hover:border-pacho-green dark:border-white/10 dark:text-zinc-400 transition-all"
           >
             {theme === 'dark' ? <Sun className="w-4 h-4 text-pacho-gold" /> : <Moon className="w-4 h-4 text-slate-700" />}
           </button>
@@ -124,7 +124,7 @@ export const Header: React.FC = () => {
             href={APP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-11 flex items-center gap-1 px-3.5 rounded-xl bg-pacho-green hover:bg-pacho-greenBright text-black font-bold text-xs shadow-lg shadow-pacho-green/20 transition-colors"
+            className="min-h-11 flex items-center gap-1 whitespace-nowrap px-2.5 min-[360px]:px-3.5 rounded-xl bg-pacho-green hover:bg-pacho-greenBright text-black font-bold text-xs shadow-lg shadow-pacho-green/20 transition-colors"
           >
             <span>{t('nav.openApp')}</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -181,7 +181,7 @@ export const Header: React.FC = () => {
               aria-label={languageLabel}
               className="min-h-11 flex-1 flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold border border-black/10 dark:border-white/10 text-slate-700 dark:text-zinc-300"
             >
-              <Globe className="w-3.5 h-3.5 text-pacho-green" aria-hidden="true" />
+              <Globe className="w-3.5 h-3.5 text-pacho-greenInk dark:text-pacho-green" aria-hidden="true" />
               <span className="uppercase">{locale}</span>
             </button>
             <button

@@ -59,7 +59,7 @@ export const Footer: React.FC = () => {
             </Link>
             <p className="text-base leading-relaxed text-slate-700 dark:text-zinc-300">{t('footer.tagline')}</p>
             <p className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
-              <ShieldCheck className="mt-0.5 w-4 h-4 shrink-0 text-pacho-greenDark dark:text-pacho-green" aria-hidden="true" />
+              <ShieldCheck className="mt-0.5 w-4 h-4 shrink-0 text-pacho-greenInk dark:text-pacho-green" aria-hidden="true" />
               <span>{t('footer.disclaimer')}</span>
             </p>
           </div>

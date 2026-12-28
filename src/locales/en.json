@@ -74,8 +74,8 @@
     },
     "guide": {
       "label": "Your guide",
-      "title": "Pacho walks with you every step",
-      "body": "A character with a beret and satchel who puts a friendly face on your numbers.",
+      "title": "Pacho tells you how you're doing",
+      "body": "It guides you through your first steps and, every day, tells you how much you can spend and whether you've gone over.",
       "imageAlt": "Pacho, wearing glasses, points at some charts"
     },
     "privacy": {
@@ -213,7 +213,10 @@
       "carInsurance": "Car insurance",
       "vacation": "Vacation",
       "monthlyBudget": "Monthly budget",
-      "home": "House deposit"
+      "home": "House deposit",
+      "emergency": "Emergency fund",
+      "bike": "New bike",
+      "transport": "Transport"
     },
     "overBudget": "Over budget",
     "filterSplit": "Split group",
