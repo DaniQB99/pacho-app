@@ -16,6 +16,8 @@ export default {
           green: '#00DF89',
           greenBright: '#00ff95',
           greenDark: '#059669',
+          // Verde para texto e iconos sobre fondo claro (contraste AA); en oscuro se usa green
+          greenInk: '#047857',
           gold: '#d4af37',
           leather: '#7c4d2b',
           expense: '#ef4444',

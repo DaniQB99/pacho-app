@@ -17,7 +17,7 @@ export const Hero: React.FC = () => {
   const copyOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0.25]);
 
   return (
-    <section ref={ref} className="relative pt-12 pb-16 lg:pt-20 lg:pb-24 overflow-hidden">
+    <section ref={ref} className="relative pt-12 pb-8 md:pb-16 lg:pt-20 lg:pb-24 overflow-hidden">
       <div
         className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] h-[380px] bg-pacho-green/15 blur-[140px] rounded-full pointer-events-none -z-10"
         aria-hidden="true"
@@ -33,7 +33,7 @@ export const Hero: React.FC = () => {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-pacho-green/10 border border-pacho-green/25 text-pacho-greenDark dark:text-pacho-green text-xs font-bold uppercase tracking-wider mb-6"
+              className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-pacho-green/10 border border-pacho-green/25 text-pacho-greenInk dark:text-pacho-green text-xs font-bold uppercase tracking-wider mb-6"
             >
               {t('hero.badge')}
             </motion.span>
@@ -45,7 +45,7 @@ export const Hero: React.FC = () => {
               className="text-4xl sm:text-6xl md:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-slate-900 dark:text-white"
             >
               {t('hero.titleLine1')}{' '}
-              <span className="bg-gradient-to-r from-pacho-greenDark via-pacho-green to-emerald-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-pacho-greenDark via-[#00A865] to-[#00A865] dark:via-pacho-green dark:to-emerald-400 bg-clip-text text-transparent">
                 {t('hero.titleLine2')}
               </span>
             </motion.h1>
@@ -79,7 +79,7 @@ export const Hero: React.FC = () => {
                 className="w-full sm:w-auto min-h-12 flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl border border-black/15 bg-black/5 hover:bg-black/10 text-slate-900 dark:border-white/15 dark:bg-white/5 dark:hover:bg-white/10 dark:text-white font-semibold text-sm sm:text-base transition-colors"
               >
                 <span>{t('hero.ctaSecondary')}</span>
-                <ChevronDown className="w-4 h-4 text-pacho-greenDark dark:text-pacho-green" aria-hidden="true" />
+                <ChevronDown className="w-4 h-4 text-pacho-greenInk dark:text-pacho-green" aria-hidden="true" />
               </a>
             </motion.div>
             <motion.p
@@ -112,10 +112,10 @@ export const Hero: React.FC = () => {
           </motion.div>
         </div>
 
-        <div className="mt-12 flex justify-center">
+        <div className="mt-6 md:mt-12 flex justify-center">
           <a
             href="#como-funciona"
-            className="min-h-11 inline-flex items-center gap-2 px-4 rounded-xl text-sm font-medium text-slate-500 hover:text-pacho-greenDark dark:text-zinc-400 dark:hover:text-pacho-green transition-colors"
+            className="min-h-11 inline-flex items-center gap-2 px-4 rounded-xl text-sm font-medium text-slate-500 hover:text-pacho-greenInk dark:text-zinc-400 dark:hover:text-pacho-green transition-colors"
           >
             <span>{t('hero.scrollCue')}</span>
             <ChevronDown className="w-4 h-4 motion-safe:animate-bounce" aria-hidden="true" />

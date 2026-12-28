@@ -8,6 +8,11 @@ const SCREEN_WIDTH = 310;
 const SCREEN_HEIGHT = 674;
 const SCALES = { sm: 0.8, md: 1 } as const;
 const BEZEL = 16;
+/**
+ * Ancho según el hueco (container-type: size): asoma al menos la mitad de la
+ * pantalla y el resto se corta por abajo.
+ */
+const PEEK_WIDTH = 'clamp(150px, 77cqh, min(300px, 92cqw))';
 /** Cabecera fija (80 px) y un respiro de 16 px arriba y abajo. */
 const FIT_HEIGHT = `min(${SCREEN_HEIGHT + BEZEL}px, calc(100vh - 112px))`;
 
@@ -15,8 +20,11 @@ interface PhoneFrameProps {
   /** Descripción de lo que se ve en la pantalla. */
   label: string;
   screenshot: ScreenshotSet;
-  /** `fit`: tamaño `md`, reducido si no cabe en el alto de la ventana. */
-  size?: keyof typeof SCALES | 'fit';
+  /**
+   * `fit`: tamaño `md`, reducido si no cabe en el alto de la ventana.
+   * `peek`: asoma por arriba de un contenedor que lo recorta.
+   */
+  size?: keyof typeof SCALES | 'fit' | 'peek';
   /** Cárgala ya: solo para la que se ve al abrir la página. */
   eager?: boolean;
   className?: string;
@@ -41,10 +49,12 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({
           height: FIT_HEIGHT,
           width: `calc((${FIT_HEIGHT} - ${BEZEL}px) * ${SCREEN_WIDTH / SCREEN_HEIGHT} + ${BEZEL}px)`,
         }
-      : {
-          width: Math.round(SCREEN_WIDTH * SCALES[size]) + BEZEL,
-          height: Math.round(SCREEN_HEIGHT * SCALES[size]) + BEZEL,
-        };
+      : size === 'peek'
+        ? { width: PEEK_WIDTH, aspectRatio: `${SCREEN_WIDTH + BEZEL} / ${SCREEN_HEIGHT + BEZEL}` }
+        : {
+            width: Math.round(SCREEN_WIDTH * SCALES[size]) + BEZEL,
+            height: Math.round(SCREEN_HEIGHT * SCALES[size]) + BEZEL,
+          };
 
   return (
     <div

@@ -69,14 +69,14 @@ export const InteractivePhoneEmulator: React.FC = () => {
   };
 
   return (
-    <section id="emulador" className="scroll-mt-20 py-20 lg:py-28 relative overflow-hidden">
+    <section id="emulador" className="scroll-mt-20 py-16 md:py-20 lg:py-28 relative overflow-hidden">
       {/* Background radial glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-pacho-green/10 blur-[150px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pacho-green/10 border border-pacho-green/20 text-pacho-green text-xs font-semibold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pacho-green/10 border border-pacho-green/20 text-pacho-greenInk dark:text-pacho-green text-xs font-semibold uppercase tracking-wider mb-3">
             {t('emulator.badge')}
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -93,7 +93,7 @@ export const InteractivePhoneEmulator: React.FC = () => {
           <div className="md:col-span-5 flex flex-col gap-6 order-2 md:order-1">
             <div className="p-6 md:p-4 lg:p-6 rounded-3xl pacho-card liquid-glass flex flex-col gap-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono uppercase tracking-wider text-pacho-green font-bold">
+                <span className="text-xs font-mono uppercase tracking-wider text-pacho-greenInk dark:text-pacho-green font-bold">
                   {t('emulator.liveActions')}
                 </span>
                 <button
@@ -121,25 +121,25 @@ export const InteractivePhoneEmulator: React.FC = () => {
               {/* Status Pill Indicator */}
               <div className="p-4 rounded-2xl bg-black/5 border border-black/10 dark:bg-white/5 dark:border-white/10 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-pacho-green/15 flex items-center justify-center text-pacho-green">
+                  <div className="w-8 h-8 rounded-xl bg-pacho-green/15 flex items-center justify-center text-pacho-greenInk dark:text-pacho-green">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
                     <span className="text-xs font-bold text-slate-900 dark:text-white block">
                       {t('emulator.safeToSpend')}
                     </span>
-                    <span className="text-[11px] text-slate-500 dark:text-zinc-400">
+                    <span className="text-xs text-slate-600 dark:text-zinc-400">
                       {formatMoney(locale, Math.max(0, data.safeToSpend.dailyAmount))} {t('emulator.safeToSpendDaily')}
                     </span>
                   </div>
                 </div>
-                <span className="shrink-0 whitespace-nowrap text-xs font-mono font-bold text-pacho-green">
+                <span className="shrink-0 whitespace-nowrap text-xs font-mono font-bold text-pacho-greenInk dark:text-pacho-green">
                   {t(data.safeToSpend.dailyAmount < 0 ? 'emulator.overBudget' : 'emulator.onTrack')}
                 </span>
               </div>
             </div>
 
-            <p className="text-[11px] text-slate-500 dark:text-zinc-500 text-center md:text-left">
+            <p className="text-xs text-slate-600 dark:text-zinc-500 text-center md:text-left">
               {t('emulator.resetWarning')}
             </p>
           </div>

@@ -180,6 +180,40 @@
       "onTrack": true
     },
     {
+      "id": "g-4",
+      "nameKey": "emulator.samples.emergency",
+      "emoji": "🛟",
+      "kind": "savings",
+      "scope": "personal",
+      "savedAmount": 1350,
+      "targetAmount": 3000,
+      "startDate": "2026-06-01",
+      "endDate": "2027-06-30",
+      "onTrack": true
+    },
+    {
+      "id": "g-5",
+      "nameKey": "emulator.samples.bike",
+      "emoji": "🚲",
+      "kind": "savings",
+      "scope": "personal",
+      "savedAmount": 180,
+      "targetAmount": 450,
+      "startDate": "2026-09-01",
+      "endDate": "2027-01-31",
+      "onTrack": true
+    },
+    {
+      "id": "g-6",
+      "nameKey": "emulator.samples.transport",
+      "emoji": "🚗",
+      "kind": "budget",
+      "scope": "personal",
+      "targetAmount": 80,
+      "categoryId": "cat-transport",
+      "periodicityKey": "emulator.monthly"
+    },
+    {
       "id": "g-2",
       "nameKey": "emulator.samples.monthlyBudget",
       "emoji": "🎯",

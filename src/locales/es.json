@@ -74,8 +74,8 @@
     },
     "guide": {
       "label": "Tu guía",
-      "title": "Pacho te acompaña en cada paso",
-      "body": "Un personaje con boina y zurrón que pone cara amable a tus números.",
+      "title": "Pacho te dice cómo vas",
+      "body": "Te guía en tus primeros pasos y, cada día, te dice cuánto puedes gastar y si te has pasado.",
       "imageAlt": "Pacho, con gafas, señala unos gráficos"
     },
     "privacy": {
@@ -121,7 +121,7 @@
   },
   "emulator": {
     "badge": "Emulador Interactivo",
-    "title": "Pruébala tú mismo ahora mismo",
+    "title": "Pruébala ahora mismo",
     "subtitle": "Interactúa con la experiencia real de Pacho. Cambia de tarjeta, registra movimientos y consulta tu margen diario seguro. Cero registro, 100% en tu navegador.",
     "liveActions": "Acciones en vivo",
     "reset": "Reiniciar",
@@ -213,7 +213,10 @@
       "carInsurance": "Seguro Coche",
       "vacation": "Vacaciones",
       "monthlyBudget": "Gasto del mes",
-      "home": "Entrada del piso"
+      "home": "Entrada del piso",
+      "emergency": "Fondo de emergencia",
+      "bike": "Bici nueva",
+      "transport": "Transporte"
     },
     "overBudget": "Te has pasado",
     "filterSplit": "A pachas",

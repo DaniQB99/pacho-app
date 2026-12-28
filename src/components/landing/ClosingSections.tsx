@@ -14,15 +14,15 @@ const PRIVACY_POINTS = ['p1', 'p2', 'p3', 'p4'] as const;
 
 const FAQ_KEYS = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'] as const;
 
-/** CTA reutilizable a la app real, con el mismo estilo que el del hero. */
-export const AppCtaLink: React.FC<{ className?: string }> = ({ className = '' }) => {
+/** CTA a la app real, con el mismo estilo que el del hero. */
+const AppCtaLink: React.FC<{ className?: string }> = ({ className = '' }) => {
   const { t } = useI18n();
   return (
     <a
       href={APP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={`min-h-12 inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-pacho-green hover:bg-pacho-greenBright text-black font-extrabold shadow-xl shadow-pacho-green/25 transition-colors ${className}`}
+      className={`min-h-12 inline-flex items-center justify-center gap-2 px-4 sm:px-7 py-3.5 rounded-2xl bg-pacho-green hover:bg-pacho-greenBright text-black font-extrabold shadow-xl shadow-pacho-green/25 transition-colors ${className}`}
     >
       <span>{t('landing.sectionCta')}</span>
       <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
@@ -34,7 +34,7 @@ export const AppCtaLink: React.FC<{ className?: string }> = ({ className = '' })
 export const EmulatorCta: React.FC = () => {
   const { t } = useI18n();
   return (
-    <section aria-labelledby="emulador-cta-titulo" className="pb-20 lg:pb-28">
+    <section aria-labelledby="emulador-cta-titulo" className="pb-16 md:pb-20 lg:pb-28">
       <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-[40px] px-6 py-12 sm:px-12 text-center pacho-card">
           <div
@@ -66,7 +66,7 @@ export const EmulatorCta: React.FC = () => {
 export const FaqSection: React.FC = () => {
   const { t } = useI18n();
   return (
-    <section id="faq" aria-labelledby="faq-titulo" className="scroll-mt-20 py-24 lg:py-32 bg-slate-100/70 dark:bg-[#0b0f0e]">
+    <section id="faq" aria-labelledby="faq-titulo" className="scroll-mt-20 py-16 md:py-24 lg:py-32 bg-slate-100/70 dark:bg-[#0b0f0e]">
       <Reveal className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start">
           <SectionLabel>{t('landing.faq.label')}</SectionLabel>
@@ -83,7 +83,7 @@ export const FaqSection: React.FC = () => {
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-bold text-slate-900 dark:text-white [&::-webkit-details-marker]:hidden">
                 <span>{t(`landing.faq.${key}`)}</span>
                 <ChevronDown
-                  className="w-5 h-5 shrink-0 text-pacho-greenDark dark:text-pacho-green transition-transform group-open:rotate-180"
+                  className="w-5 h-5 shrink-0 text-pacho-greenInk dark:text-pacho-green transition-transform group-open:rotate-180"
                   aria-hidden="true"
                 />
               </summary>
@@ -92,9 +92,6 @@ export const FaqSection: React.FC = () => {
               </p>
             </details>
           ))}
-        </div>
-        <div className="mt-10 flex justify-center">
-          <AppCtaLink className="w-full sm:w-auto" />
         </div>
       </Reveal>
     </section>
@@ -118,14 +115,14 @@ export const PrivacySection: React.FC = () => {
       <ul className="mt-8 flex flex-col gap-4 max-w-xl">
         {PRIVACY_POINTS.map((key) => (
           <li key={key} className="flex items-start gap-3 text-slate-700 dark:text-zinc-200">
-            <ShieldCheck className="w-5 h-5 mt-0.5 shrink-0 text-pacho-greenDark dark:text-pacho-green" aria-hidden="true" />
+            <ShieldCheck className="w-5 h-5 mt-0.5 shrink-0 text-pacho-greenInk dark:text-pacho-green" aria-hidden="true" />
             <span className="text-base leading-relaxed">{t(`landing.privacy.points.${key}`)}</span>
           </li>
         ))}
       </ul>
       <Link
         href={LEGAL_ROUTES.privacy}
-        className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl px-1 font-semibold text-pacho-greenDark hover:text-pacho-green dark:text-pacho-green dark:hover:text-pacho-greenBright underline-offset-4 hover:underline"
+        className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl px-1 font-semibold text-pacho-greenInk hover:text-pacho-greenInk dark:hover:text-pacho-green dark:text-pacho-green dark:hover:text-pacho-greenBright underline-offset-4 hover:underline"
       >
         <span>{t('landing.privacy.policyLink')}</span>
         <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -138,7 +135,7 @@ export const PrivacySection: React.FC = () => {
 export const CtaSection: React.FC = () => {
   const { t } = useI18n();
   return (
-    <section id="empieza" aria-labelledby="empieza-titulo" className="scroll-mt-20 py-24 lg:py-32">
+    <section id="empieza" aria-labelledby="empieza-titulo" className="scroll-mt-20 py-16 md:py-24 lg:py-32">
       <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-[40px] px-6 py-16 sm:px-12 text-center pacho-card">
           <div
@@ -171,7 +168,7 @@ export const CtaSection: React.FC = () => {
                 className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl border border-black/15 bg-black/5 hover:bg-black/10 text-slate-900 dark:border-white/15 dark:bg-white/5 dark:hover:bg-white/10 dark:text-white font-semibold transition-colors"
               >
                 <span>{t('landing.cta.secondary')}</span>
-                <ArrowRight className="w-4 h-4 text-pacho-greenDark dark:text-pacho-green" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 text-pacho-greenInk dark:text-pacho-green" aria-hidden="true" />
               </a>
             </div>
             <p className="mt-5 text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400">

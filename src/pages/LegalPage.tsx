@@ -196,7 +196,7 @@ const LegalPage: React.FC<{ docKey: LegalKey }> = ({ docKey }) => {
         <div className={COLUMN}>
           <Link
             href="/"
-            className={`inline-flex min-h-11 items-center gap-2 text-sm font-medium ${secondary} hover:text-pacho-greenDark dark:hover:text-pacho-green transition-colors motion-reduce:transition-none`}
+            className={`inline-flex min-h-11 items-center gap-2 text-sm font-medium ${secondary} hover:text-pacho-greenInk dark:hover:text-pacho-green transition-colors motion-reduce:transition-none`}
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             {t('legal.backHome')}
