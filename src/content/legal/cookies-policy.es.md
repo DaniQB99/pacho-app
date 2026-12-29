@@ -47,7 +47,7 @@ No guarda cookies en tu navegador. Según Vercel, estos datos no se vinculan a n
 La base legal es tu consentimiento (art. 6.1.a del RGPD). Si la rechazas, Pacho funciona igual.
 
 ## 4. Cómo cambiar de opinión
-Pulsa «Configurar cookies», en Ajustes o al final de la página. Puedes retirar tu permiso cuando quieras, y es tan fácil como darlo.
+Pulsa «Configurar cookies», en los Ajustes de Pacho o bajo su pantalla de acceso, cuando aparezca. Puedes retirar tu permiso cuando quieras, y es tan fácil como darlo.
 
 También puedes borrar estos datos desde los ajustes de tu navegador, en la sección de privacidad o datos de sitios. Si los borras, se cerrará tu sesión y Pacho olvidará tus preferencias en ese dispositivo.
 
