@@ -156,9 +156,6 @@ export const ShortcutsPage: React.FC = () => {
           >
             <source src={`${videoPath}.mp4`} type="video/mp4" />
           </video>
-          <p className="mt-3 mx-auto max-w-xl text-center text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
-            {t('shortcuts.guide.videoNote')}
-          </p>
 
           <ol className="mt-10 grid gap-4 lg:grid-cols-3">
             {STEPS.map((step, index) => (

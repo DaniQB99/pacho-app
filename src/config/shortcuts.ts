@@ -24,4 +24,4 @@ export const SHORTCUTS_VIDEO = {
 export type VideoFormat = keyof typeof SHORTCUTS_VIDEO;
 
 /** Segundo del vídeo en que empieza cada paso. */
-export const VIDEO_CHAPTERS = { add: 3.2, connect: 11, use: 29.6 } as const;
+export const VIDEO_CHAPTERS = { add: 3.2, connect: 14.2, use: 24.8 } as const;
