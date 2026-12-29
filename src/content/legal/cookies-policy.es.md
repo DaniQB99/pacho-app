@@ -14,16 +14,19 @@ La ley no exige pedirte permiso para lo imprescindible para darte el servicio qu
 
 Para que funcione la app:
 - pacho_cookie_consent. Cookie de Pacho que guarda tu decisión sobre las cookies. Dura 1 año; después te volvemos a preguntar. También te volvemos a preguntar si esta política cambia de forma importante.
-- wallet-ia-auth. Almacenamiento local que mantiene tu sesión abierta con Supabase. Se borra al cerrar sesión.
-- wallet-ia-auth-code-verifier. Dato temporal para completar el acceso con Google o GitHub.
+- pacho-auth. Almacenamiento local que mantiene tu sesión abierta con Supabase. Se borra al cerrar sesión.
+- pacho-auth-code-verifier. Dato temporal para completar el acceso con Google o GitHub.
+- wallet-ia-auth y wallet-ia-auth-code-verifier. Nombres anteriores de los dos datos de arriba; pueden aparecer en dispositivos sin actualizar y tienen la misma finalidad.
 - pacho.oauthLegalNotice. Almacenamiento de sesión con una marca temporal que recuerda que acabas de continuar con Google o GitHub, para registrar tu aceptación legal cuando vuelves. Se borra al cerrar la pestaña. En la app móvil se guarda en el almacén seguro del dispositivo (Keychain en iOS, Keystore en Android), junto al token de sesión.
 - pacho:postAuthRedirect. Almacenamiento local que te devuelve a la página en la que estabas tras iniciar sesión. Caduca en 24 horas.
 - pacho_last_recurring_check_… Almacenamiento de sesión que evita repetir la comprobación de gastos recurrentes. Se borra al cerrar la pestaña.
+- pacho.captureMemory:…, pacho.captureOrigin:… y pacho.captureLink.lastAccountId:… Almacenamiento local de la captura automática de pagos, solo si la usas: recuerdan, por usuario y para como mucho 50 movimientos, la tarjeta o cuenta de cada pago, de qué fuente vino y la última cuenta enlazada. Se borran al cerrar sesión y al eliminar la cuenta.
 - Caché de la app. Guarda los archivos de la web y hasta 40 imágenes, como las fotos de perfil, para que cargue más rápido. Los archivos se renuevan con cada versión y las imágenes duran hasta 30 días. No guarda tus saldos ni tus movimientos.
 
 Para recordar lo que eliges, en almacenamiento local y hasta que lo borres:
 - Tema, idioma y moneda: pacho_theme, pacho_locale y pacho_currency.
 - Ocultar saldos: wallet_hide_card_balance.
+- Cuentas en las que has elegido mostrar los 4 últimos dígitos de la tarjeta: pacho.cardShowLast4:…
 - Cuentas que eliges para el cálculo de gasto disponible y para tus metas: pacho_safe_spend_accounts_… y pacho_goal_accounts_…
 - Emojis recientes y pestaña preferida: pacho_recent_emojis y pacho_emoji_preferred_tab.
 - Guías y novedades que ya has visto: pacho_onboarding_…, pacho_intro_…, pacho_goals_intro_seen, pacho_goal_explainer_seen y pacho_whats_new_seen_version.
@@ -48,7 +51,7 @@ Pulsa «Configurar cookies», en Ajustes o al final de la página. Puedes retira
 
 También puedes borrar estos datos desde los ajustes de tu navegador, en la sección de privacidad o datos de sitios. Si los borras, se cerrará tu sesión y Pacho olvidará tus preferencias en ese dispositivo.
 
-Cerrar sesión no borra tus preferencias ni las guías vistas. Si usas un dispositivo compartido, borra los datos del sitio al terminar.
+Cerrar sesión no borra tus preferencias ni las guías vistas, pero sí los datos de la captura automática de pagos que se guardan en el dispositivo. Si usas un dispositivo compartido, borra los datos del sitio al terminar.
 
 ## 5. Quién más interviene
 - Supabase recibe los datos de tu sesión para identificarte.
