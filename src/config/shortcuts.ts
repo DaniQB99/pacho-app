@@ -12,7 +12,7 @@ export const SHORTCUT_LINKS: Record<ShortcutId, string> = {
   income: 'https://www.icloud.com/shortcuts/14b7661aff04486a983e27948b247633',
 };
 
-/** Ventana «Captura de pagos» de la app, donde se crea la clave. */
+/** Ventana «Captura de pagos» de la app, donde se copia o se crea la clave. */
 export const CAPTURE_SETUP_URL = 'https://pacho-app.vercel.app/settings/capture';
 
 /** Vídeo paso a paso: horizontal, y vertical para pantallas estrechas. Va sin sonido, con el texto en pantalla. */

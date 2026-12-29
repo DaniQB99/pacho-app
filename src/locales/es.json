@@ -325,7 +325,7 @@
     "qrAlt": "Código QR que abre esta página en el móvil",
     "qrCaption": "Ábrela en tu iPhone",
     "add": "Añadir a mi iPhone",
-    "openCapture": "Crear mi clave en Pacho",
+    "openCapture": "Abrir Captura de pagos",
     "quickNote": "Gasto rápido e Ingreso rápido usan la misma clave. En su lista, cambia «Tarjeta 1» y «Tarjeta 2» por los nombres de tus cuentas en Pacho.",
     "items": {
       "auto": {
@@ -346,19 +346,20 @@
       "label": "Paso a paso",
       "title": "Añádelo, conéctalo y úsalo",
       "videoLabel": "Vídeo sin sonido: cómo añadir, conectar y usar el atajo de Pacho",
+      "videoNote": "El vídeo crea la clave a mano, en «Más opciones». Úsalo así si añadiste el atajo desde esta página.",
       "watch": "Ver este paso"
     },
     "steps": {
       "add": {
         "title": "Añádelo",
-        "l1": "Abre esta página en tu iPhone.",
-        "l2": "Toca «Añadir a mi iPhone».",
+        "l1": "En Pacho, abre Ajustes › Captura de pagos.",
+        "l2": "Toca «Añadir a Atajos»: la clave se copia sola.",
         "l3": "En Atajos, toca «Añadir atajo»."
       },
       "connect": {
         "title": "Conéctalo",
-        "l1": "En Pacho, abre Ajustes › Captura de pagos › Más opciones. Toca «Crear clave» y cópiala.",
-        "l2": "Abre «Automatización Pacho» en Atajos y pega la clave en el recuadro vacío.",
+        "l1": "Vuelve a Pacho y toca «Abrir el atajo».",
+        "l2": "Pega la clave en el recuadro vacío.",
         "l3": "Enciende «Activación»: al añadirlo viene apagada."
       },
       "use": {

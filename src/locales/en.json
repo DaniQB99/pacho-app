@@ -325,7 +325,7 @@
     "qrAlt": "QR code that opens this page on your phone",
     "qrCaption": "Open it on your iPhone",
     "add": "Add to my iPhone",
-    "openCapture": "Create my key in Pacho",
+    "openCapture": "Open Payment capture",
     "quickNote": "Quick expense and Quick income use the same key. In their list, replace “Tarjeta 1” and “Tarjeta 2” with the names of your accounts in Pacho.",
     "items": {
       "auto": {
@@ -346,19 +346,20 @@
       "label": "Step by step",
       "title": "Add it, connect it, use it",
       "videoLabel": "Silent video: how to add, connect and use the Pacho shortcut",
+      "videoNote": "The video creates the key by hand, under “More options”. Do it that way if you added the shortcut from this page.",
       "watch": "Watch this step"
     },
     "steps": {
       "add": {
         "title": "Add it",
-        "l1": "Open this page on your iPhone.",
-        "l2": "Tap “Add to my iPhone”.",
+        "l1": "In Pacho, open Settings › Payment capture.",
+        "l2": "Tap “Add to Shortcuts”: the key is copied for you.",
         "l3": "In Shortcuts, tap “Add Shortcut”."
       },
       "connect": {
         "title": "Connect it",
-        "l1": "In Pacho, open Settings › Payment capture › More options. Tap “Create key” and copy it.",
-        "l2": "Open “Automatización Pacho” in Shortcuts and paste the key into the empty box.",
+        "l1": "Go back to Pacho and tap “Open the shortcut”.",
+        "l2": "Paste the key into the empty box.",
         "l3": "Turn on “Enabled”: it comes switched off."
       },
       "use": {
